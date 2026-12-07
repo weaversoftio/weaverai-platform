@@ -3,7 +3,10 @@
 
 # Global settings
 # imageRegistry: the OCI registry the platform images are pulled from. The default is the
-# placeholder host of the bundled Zot registry; override it (or WEAVERAI_REGISTRY_HOST) to use your own.
+# placeholder host of the bundled Zot registry; the installer rewrites it to your registry
+# (Zot / YourRegistry modes) or to docker.io/weaversoft (InternetAccess mode).
+# Public images: docker.io/weaversoft/weaverai_platform-backend and -frontend.
+# For a plain `helm install` without the installer, set: --set global.imageRegistry=docker.io/weaversoft
 global:
   imageRegistry: "weaverai-registry.local"
   imagePullSecrets: []
@@ -17,7 +20,7 @@ backend:
     # with pullPolicy IfNotPresent the node reuses whatever it already cached under
     # that tag, so pushing a rebuilt "latest" to the registry changes nothing and the
     # old code keeps running with no error anywhere.
-    tag: "1.9.0"
+    tag: "0.0.1"
     pullPolicy: IfNotPresent
 
   replicaCount: 1
@@ -144,7 +147,7 @@ frontend:
   image:
     repository: weaverai_platform-frontend
     # Immutable tag — see the note on backend.image.tag above.
-    tag: "1.9.0"
+    tag: "0.0.1"
     pullPolicy: IfNotPresent
 
   replicaCount: 1

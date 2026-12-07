@@ -50,6 +50,9 @@ DEFAULT_REGISTRY_HOST="${WEAVERAI_REGISTRY_HOST:-weaverai-registry.local}"
 # Catalog/bundle YAMLs carry this placeholder token for the registry host; it is
 # rewritten to the real REGISTRY_HOST at install time. Do not change it.
 REGISTRY_PLACEHOLDER="weaverai-registry.local"
+# Public registry the WeaverAI platform images (backend/frontend) are published to.
+# Used in InternetAccess mode; Zot/YourRegistry modes mirror them into your registry.
+PUBLIC_PLATFORM_REGISTRY="${WEAVERAI_PUBLIC_REGISTRY:-docker.io/weaversoft}"
 REGISTRY_USER=""
 REGISTRY_PASSWORD=""
 REGISTRY_INSECURE=false
@@ -1192,6 +1195,9 @@ rewrite_images_for_component() {
             [[ -f "${yaml_file}" ]] || continue
             sed -i "s|${REGISTRY_PLACEHOLDER}|${REGISTRY_HOST}|g" "${yaml_file}"
         done
+    elif [[ "${component}" == "weaverai" && -f "${dst_dir}/values.yaml" ]]; then
+        # InternetAccess: pull the platform's own images straight from the public registry.
+        sed -i -E "s|^([[:space:]]*imageRegistry:[[:space:]]*)\"?${REGISTRY_PLACEHOLDER}\"?[[:space:]]*$|\1\"${PUBLIC_PLATFORM_REGISTRY}\"|" "${dst_dir}/values.yaml"
     fi
     return 0
 }

@@ -112,11 +112,18 @@ sudo ./Installation/install-k8s.sh
 cd Installation/core && sudo ./install.sh       # --help lists unattended options
 ```
 
+**Platform images** are public on Docker Hub:
+[`weaversoft/weaverai_platform-backend`](https://hub.docker.com/r/weaversoft/weaverai_platform-backend) and
+[`weaversoft/weaverai_platform-frontend`](https://hub.docker.com/r/weaversoft/weaverai_platform-frontend).
+In **InternetAccess** registry mode the installer pulls them directly. For the **Zot** or **YourRegistry** modes,
+run `./Installation/fetch-platform-images.sh` before building the core bundle so they are mirrored into your registry.
+
 Configuration is done with environment variables. The most common ones:
 
 | Variable | Purpose | Default |
 |----------|---------|---------|
 | `WEAVERAI_REGISTRY_HOST` | OCI registry host that images are pulled from and pushed to | `weaverai-registry.local` |
+| `WEAVERAI_PUBLIC_REGISTRY` | Public registry for the platform images (InternetAccess mode, `fetch-platform-images.sh`) | `docker.io/weaversoft` |
 | `BACKUP_FLAG`, `SKILLS_FLAG`, `ASSISTANT_FLAG`, `APPPILOT_FLAG` | Turn optional subsystems on | off |
 
 The full list is in [docs/architecture/feature-flags.md](docs/architecture/feature-flags.md).

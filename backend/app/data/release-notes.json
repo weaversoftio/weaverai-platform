@@ -1,6 +1,28 @@
 {
   "releases": [
     {
+      "version": "0.0.1",
+      "date": "2026-12-07",
+      "title": "First open-source release",
+      "highlights": [
+        "WeaverAI Platform is now open source under the Apache License 2.0"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Public source on GitHub (weaversoftio/weaverai-platform) with documentation, contribution guide and security policy"
+        },
+        {
+          "type": "added",
+          "text": "Platform images published on Docker Hub: weaversoft/weaverai_platform-backend and weaversoft/weaverai_platform-frontend"
+        },
+        {
+          "type": "changed",
+          "text": "InternetAccess install mode pulls the platform images from Docker Hub; fetch-platform-images.sh mirrors them for Zot and YourRegistry installs"
+        }
+      ]
+    },
+    {
       "version": "1.9.0",
       "date": "2026-10-06",
       "title": "AppPilot",
