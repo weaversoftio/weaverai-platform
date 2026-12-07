@@ -1,0 +1,29 @@
+.whatsnew-modal {
+  max-width: 620px;
+  width: 95%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.whatsnew-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--bg-sunken);
+}
+
+/* The popup shows a single card edge-to-edge; drop its extra border/padding. */
+.whatsnew-body .release-card {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.whatsnew-modal .modal-actions {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

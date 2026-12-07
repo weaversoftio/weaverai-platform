@@ -1,0 +1,34 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app: headlamp
+    component: headlamp
+    managed-by: weaverai-platform
+  name: headlamp-route
+spec:
+  hostnames:
+  - $HTTPROUTE_HOSTNAME
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  rules:
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: headlamp
+      port: 80
+      weight: 1
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - X-Frame-Options
+        set:
+        - name: Content-Security-Policy
+          value: "frame-ancestors 'self' http://*.$BASE_DOMAIN https://*.$BASE_DOMAIN"
+    matches:
+    - path:
+        type: PathPrefix
+        value: /

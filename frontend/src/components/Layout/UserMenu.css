@@ -1,0 +1,144 @@
+.user-menu {
+  position: relative;
+}
+
+.user-menu-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.35); /* theme-static: ring on brand bar */
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2); /* theme-static: veil on brand bar */
+  color: var(--accent-contrast);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.user-menu-btn:hover,
+.user-menu-btn[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.32); /* theme-static: veil on brand bar */
+}
+
+.user-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 1000;
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.user-menu-head {
+  padding: 8px 10px 10px;
+}
+
+.user-menu-name {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-email {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Same look as the value on the Theme row: muted text at the end. */
+.user-menu-role {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.user-menu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--border);
+}
+
+.user-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+button.user-menu-item:hover,
+button.user-menu-item:focus-visible {
+  background: var(--bg-hover, rgba(127, 127, 127, 0.15));
+}
+
+.user-menu-item-static {
+  cursor: default;
+}
+
+.user-menu-value {
+  color: var(--text-muted);
+}
+
+.user-menu-new {
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #ff5252; /* theme-static: notification status */
+  color: #fff; /* theme-static: text on a status badge */
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.user-menu-danger {
+  color: var(--danger-fg, #ef4444);
+}
+
+/* The V1/V2 pill lives on a surface here, not on the brand bar. */
+.user-menu-panel .ui-switch {
+  background: var(--bg-hover, rgba(127, 127, 127, 0.15));
+}
+
+.user-menu-panel .ui-switch-btn {
+  color: var(--text-primary);
+}
+
+.user-menu-panel .ui-switch-btn:hover {
+  background: rgba(127, 127, 127, 0.2); /* theme-static: neutral veil */
+}
+
+.user-menu-panel .ui-switch-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}

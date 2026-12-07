@@ -1,0 +1,26 @@
+# Public route to nyxus-api (sign-in, /api/v1/*): https://$HTTPROUTE_HOSTNAME through the platform gateway (TLS from the
+# gateway's wildcard certificate). The chart's NetworkPolicy admits only the gateway pods to nyxus-api 8088.
+# X-Frame-Options removal (F-WAIP-03) comes from the pipeline key gateway_response_headers, applied with this file.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: nyxus-route
+  labels:
+    app: nyxus
+    managed-by: weaverai-platform
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+    namespace: platform
+  hostnames:
+  - "$HTTPROUTE_HOSTNAME"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: nyxus-api
+      port: 8088

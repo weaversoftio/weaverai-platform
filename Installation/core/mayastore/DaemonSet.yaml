@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nvme-tcp-module-loader
+spec:
+  selector:
+    matchLabels:
+      app: nvme-tcp-module-loader
+  template:
+    metadata:
+      labels:
+        app: nvme-tcp-module-loader
+    spec:
+      priorityClassName: system-node-critical
+      hostPID: true
+      hostNetwork: true
+      containers:
+        - name: loader
+          image: weaverai-registry.local/library/debian:bookworm-slim
+          securityContext:
+            privileged: true
+          command: ["bash","-lc"]
+          args:
+            - |
+              set -euo pipefail
+              apt-get update >/dev/null
+              apt-get install -y --no-install-recommends kmod util-linux zstd file >/dev/null
+              echo "[container] ready"
+
+              # Run everything in the host's mount namespace so modprobe sees host /lib/modules properly
+              nsenter -t 1 -m -u -i -n -p -- bash -lc '
+                set -euo pipefail
+                echo "[host] kernel: $(uname -r)"
+                test -d /lib/modules/$(uname -r) || { echo "[host] missing /lib/modules/$(uname -r)"; exit 1; }
+
+                echo "[host] nvme-tcp candidates:"
+                ls -1 /lib/modules/$(uname -r)/kernel/drivers/nvme/host/ 2>/dev/null | grep -i tcp || true
+
+                if command -v modinfo >/dev/null 2>&1; then
+                  modinfo -F vermagic nvme_tcp 2>/dev/null || true
+                fi
+
+                modprobe nvme_core || true
+                modprobe nvme_fabrics || true
+                modprobe nvme_tcp
+
+                echo "[host] loaded modules:"
+                lsmod | egrep "nvme_tcp|nvme_fabrics|nvme_core" || true
+              '
+
+              sleep infinity

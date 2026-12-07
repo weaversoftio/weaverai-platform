@@ -1,0 +1,92 @@
+# ===========================================
+#  Garage – platform-optimized deployment
+# ===========================================
+image:
+  repository: weaverai-registry.local/dxflrs/amd64_garage
+  tag: v2.1.0
+  pullPolicy: IfNotPresent
+
+# initContainer image: chart default is bare "busybox", which air-gapped nodes cannot pull.
+initImage:
+  repository: weaverai-registry.local/busybox
+  tag: stable
+
+
+commonLabels: 
+  app.kubernetes.io/part-of: storage
+  expose: "true"            
+
+persistence:
+  enabled: true
+  meta:
+    size: "2Gi"
+  data:
+    size: "2Gi"
+
+deployment:
+  kind: StatefulSet
+  replicaCount: 1
+
+monitoring:
+  metrics:
+    enabled: true
+
+# Explicitly define service ports to include Admin API
+service:
+  type: ClusterIP
+
+garage:
+  replicationFactor: 1
+  kubernetesSkipCrd: true
+  dbEngine: "lmdb"
+  blockSize: 1048576
+  consistencyMode: "consistent"
+  compressionLevel: 1
+  rpcBindAddr: "[::]:3901"
+  bootstrapPeers: []
+  s3:
+    api:
+      region: "garage"
+      rootDomain: ".s3.garage.tld"
+    web:
+      rootDomain: ".web.garage.tld"
+      index: "index.html"
+  
+  # Custom garage.toml to include admin tokens
+  garageTomlString: |
+    metadata_dir = "/mnt/meta"
+    data_dir = "/mnt/data"
+    db_engine = "lmdb"
+    block_size = 1048576
+    replication_factor = 1
+    consistency_mode = "consistent"
+    compression_level = 1
+    rpc_bind_addr = "[::]:3901"
+    rpc_secret = "__RPC_SECRET_REPLACE__"
+    bootstrap_peers = []
+
+    [kubernetes_discovery]
+    namespace = "{{ .Release.Namespace }}"
+    service_name = "{{ include "garage.fullname" . }}"
+    skip_crd = true
+
+    [s3_api]
+    s3_region = "garage"
+    api_bind_addr = "[::]:3900"
+    root_domain = ".s3.garage.tld"
+
+    [s3_web]
+    bind_addr = "[::]:3902"
+    root_domain = ".web.garage.tld"
+    index = "index.html"
+
+    [admin]
+    api_bind_addr = "[::]:3903"
+    admin_token = "$GARAGE_ADMIN_TOKEN"
+    metrics_token = "$GARAGE_METRICS_TOKEN"
+
+# We use 'environment' instead of 'extraEnv' because the chart uses .Values.environment
+environment:
+  # Removed GARAGE_ADMIN__ADMIN_TOKEN to avoid conflict with chart-generated secret
+  - name: GARAGE_ADMIN__METRICS_TOKEN
+    value: "$GARAGE_METRICS_TOKEN"

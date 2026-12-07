@@ -1,0 +1,20 @@
+﻿# Allows large Model Gallery archive uploads through the Gateway
+# (browser -> NGINX Gateway Fabric -> weaverai-platform-backend).
+# Earlier values (200m body, 60s body timeout) cause 504s on multi-GiB imports
+# even when HTTPRoute request timeouts are raised.
+apiVersion: gateway.nginx.org/v1alpha1
+kind: ClientSettingsPolicy
+metadata:
+  name: weaversoft-upload-limit
+  namespace: platform
+spec:
+  targetRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  body:
+    # Match backend MODEL_UPLOAD_DIRECT_ARCHIVE_MAX_BYTES default (100 GiB).
+    maxSize: "100g"
+    # Time to receive the full request body (gallery import can take hours).
+    # NGF CRD only allows ≤4 digits in the duration number — use hours, not 21600s.
+    timeout: "6h"

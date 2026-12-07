@@ -1,0 +1,20 @@
+# values-operator.yaml
+replicaCount: 1
+
+operatorImageRepository: weaverai-registry.local/percona/percona-postgresql-operator
+imagePullPolicy: Always
+
+watchNamespace: ""
+
+watchAllNamespaces: true
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 200m
+    memory: 256Mi
+
+disableTelemetry: true
+logLevel: "INFO"

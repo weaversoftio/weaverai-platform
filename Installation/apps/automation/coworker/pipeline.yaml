@@ -1,0 +1,160 @@
+description: "CoWorker — dashboard with Postgres, FastAPI backend, and nginx-served web UI for desktop client integration."
+
+app_name: "CoWorker"
+
+version: "0.2.2"
+
+has_ui: true
+
+logo: "logos/logo.svg"
+
+gateway_response_headers:
+  remove:
+    - "X-Frame-Options"
+  set:
+    - name: "Content-Security-Policy"
+      # Allow iframe from the Platform UI (same base domain).
+      value: "frame-ancestors 'self' https://*.$BASE_DOMAIN http://*.$BASE_DOMAIN $WEAVERAI_PLATFORM_ORIGIN;"
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for CoWorker"
+    default: "CHANGE_ME_COWORKER_POSTGRES_PASSWORD"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where CoWorker will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname for CoWorker (must match a Gateway listener)"
+    default: "coworker.example.com"
+    required: true
+  IMAGE_REGISTRY:
+    description: "Container registry hostname for coworker images and busybox/postgres (e.g. weaverai-registry.local)"
+    default: "weaverai-registry.local"
+    required: true
+  IMAGE_TAG:
+    description: "Image tag for coworker-api/coworker-web"
+    default: "latest"
+    required: true
+  POSTGRES_USER:
+    description: "PostgreSQL username"
+    default: "CHANGE_ME_COWORKER_POSTGRES_PASSWORD"
+    required: true
+  POSTGRES_PASSWORD:
+    description: "PostgreSQL password (also used in the API database URL)"
+    default: "CHANGE_ME_COWORKER_POSTGRES_PASSWORD"
+    required: true
+    sensitive: true
+  ADMIN_EMAIL:
+    description: "CoWorker admin login email"
+    default: "admin@example.com"
+    required: true
+  ADMIN_PASSWORD:
+    description: "CoWorker admin login password"
+    default: "change-me-admin-password"
+    required: true
+    sensitive: true
+  JWT_SECRET:
+    description: "JWT signing secret (may contain / and other special characters)"
+    default: "change-me-jwt-secret"
+    required: true
+    sensitive: true
+  S3_ENDPOINT_URL:
+    description: "Publicly-reachable Garage S3 endpoint. Empty → fall back to /downloads/."
+    default: ""
+    required: false
+  S3_BUCKET:
+    description: "Garage bucket holding installer files. Empty disables presigned URLs."
+    default: ""
+    required: false
+  S3_ACCESS_KEY:
+    description: "Access key id from <bucket>-bucket-secret (created by createBucket.sh)."
+    default: ""
+    required: false
+    sensitive: true
+  S3_SECRET_KEY:
+    description: "Secret key paired with S3_ACCESS_KEY."
+    default: ""
+    required: false
+    sensitive: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: exec_command
+    script: |
+      set -e
+      # Use | as sed delimiter so registry paths / URLs may contain /.
+      sed -i "s|AUTO_REPLACE_PUBLIC_API_BASE|https://${HTTPROUTE_HOSTNAME}|g" "$VALUES_FILE"
+      sed -i "s|AUTO_REPLACE_IMAGE_REGISTRY|${IMAGE_REGISTRY}|g" "$VALUES_FILE"
+      sed -i "s|AUTO_REPLACE_IMAGE_TAG|${IMAGE_TAG}|g" "$VALUES_FILE"
+      sed -i "s|AUTO_REPLACE_S3_ENDPOINT_URL|${S3_ENDPOINT_URL:-}|g" "$VALUES_FILE"
+      sed -i "s|AUTO_REPLACE_S3_BUCKET|${S3_BUCKET:-}|g" "$VALUES_FILE"
+      sed -i "s|AUTO_REPLACE_S3_ACCESS_KEY|${S3_ACCESS_KEY:-}|g" "$VALUES_FILE"
+      sed -i "s|AUTO_REPLACE_S3_SECRET_KEY|${S3_SECRET_KEY:-}|g" "$VALUES_FILE"
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: rollout
+    deployment: coworker-api
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  # API SYNC_ADMIN_PASSWORD_FROM_ENV only updates password_hash for ADMIN_EMAIL;
+  # it does not rename a seeded admin@example.com row. Align DB email, then restart API.
+  - task: exec_command
+    script: |
+      set -e
+      ADMIN_EMAIL_SQL=$(printf "%s" "$ADMIN_EMAIL" | sed "s/'/''/g")
+      echo "Waiting for dashboard_users table..."
+      for i in $(seq 1 60); do
+        if kubectl -n "$NAMESPACE" exec deploy/coworker-postgres -- \
+          psql -U "$POSTGRES_USER" -d coworker_dashboard -tAc \
+          "SELECT to_regclass('public.dashboard_users');" 2>/dev/null | grep -q dashboard_users; then
+          break
+        fi
+        sleep 5
+      done
+      echo "Setting dashboard_users.email to install-form ADMIN_EMAIL..."
+      kubectl -n "$NAMESPACE" exec deploy/coworker-postgres -- \
+        psql -U "$POSTGRES_USER" -d coworker_dashboard -v ON_ERROR_STOP=1 -c \
+        "UPDATE dashboard_users
+         SET email = '${ADMIN_EMAIL_SQL}'
+         WHERE email IS DISTINCT FROM '${ADMIN_EMAIL_SQL}'
+           AND (
+             email = 'admin@example.com'
+             OR lower(role) = 'admin'
+             OR (SELECT count(*) FROM dashboard_users) = 1
+           );"
+      kubectl -n "$NAMESPACE" exec deploy/coworker-postgres -- \
+        psql -U "$POSTGRES_USER" -d coworker_dashboard -c \
+        "SELECT id, email, role FROM dashboard_users;"
+      echo "Restarting coworker-api so ADMIN_PASSWORD sync applies..."
+      kubectl -n "$NAMESPACE" rollout restart deployment/coworker-api
+      kubectl -n "$NAMESPACE" rollout status deployment/coworker-api --timeout=300s
+
+  - task: rollout
+    deployment: coworker-web
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

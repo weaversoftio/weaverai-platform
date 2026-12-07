@@ -1,0 +1,40 @@
+description: "Redis is an in-memory data structure store, used as a database, cache, and message broker."
+
+app_name: "Redis"
+
+version: "7.0.12"
+
+vars:
+  OPERATOR_RELEASE_NAME:
+    description: "Helm release name for Redis Operator"
+    default: "redis-operator"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Redis will be installed"
+    default: "platform"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  - task: apply_chart
+    release_name: $OPERATOR_RELEASE_NAME
+    chart: redis-operator/redis-operator-0.22.2.tgz
+    namespace: $NAMESPACE
+    values_file: redis-operator/redis-operator-values.yaml
+    wait: true
+
+  - task: apply_yaml
+    file: redis/redis-standalone.yaml
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: redis/redis-standalone.yaml
+    namespace: $NAMESPACE
+    delete: true
+  
+  - task: delete_release
+    release_name: $OPERATOR_RELEASE_NAME
+    namespace: $NAMESPACE

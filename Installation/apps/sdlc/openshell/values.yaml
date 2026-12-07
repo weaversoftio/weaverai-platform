@@ -1,0 +1,77 @@
+# NVIDIA OpenShell gateway 0.1.2 on WAIP: values for chart-0.1.2.tgz (the vendored upstream chart, unmodified;
+# source weaverai-nyxus/deploy/openshell/vendor/helm-chart-0.1.2.tgz, sha256 b9250541…ff04). These are the
+# values proven on WAIP staging (weaverai-nyxus/deploy/openshell/staging-values.yaml) with pipeline vars ($UPPER).
+# No secrets here. Every image comes from Zot (weaverai-registry.local), pinned by digest (the digest wins over the
+# tag), and is listed inline below so the WAIP bundler mirrors it.
+global:
+  image:
+    registry: weaverai-registry.local/nvidia
+    tag: "0.1.2"
+    pullPolicy: IfNotPresent
+gateway:
+  image: {digest: "sha256:2fe4dad9118e14ab80a8258b545ea6e6cd74c3469e24ad4e6610f964d98913a2"}
+supervisor:
+  image: {digest: "sha256:d7b5264bb6bc56f4796e6fa3617b8e4a8d785be0b7293542efd8cc250b0fb67a"}
+sandboxRuntime:
+  image: {digest: "sha256:bf4797b6c511f2d8ba02955dbba4bf76c1f0dd6d83531420c5408d5f1fb9d72f"}
+# Default workload image = the NYXUS sandbox image (python 3.11, pytest, ruff, git, /opt/nyxus-tools). The
+# controller also passes it explicitly (openshell.image in the nyxus component) on every create; other clients
+# (the openshell-mcp MCP Store entry) rely on this default. Keep it equal to the nyxus release's openshell.image:
+# the previous default (@sha256:4a9dd097…, tag 20260929-s1) no longer pulls from Zot ("Target.MediaType must be
+# set"). The digest decides the image; the tag is left empty.
+sandbox:
+  image:
+    repository: weaverai-registry.local/nyxus-sandbox
+    tag: ""
+    digest: "sha256:9de86858a53ee91d659ee0312cbda0dc2518c11278b5d12990afcc3b3d5ec9a0"
+
+# Offline rendering only. The Agent Sandbox CRD and controller are installed by this component's pipeline in the
+# step right before the chart, and the rollout steps catch a broken gateway; with the preflight on, the WAIP bundler's
+# `helm template` (no cluster) would fail and mirror no image.
+agentSandbox:
+  preflight:
+    enabled: false
+
+podSecurityContext:
+  fsGroup: 1000
+  seccompProfile: {type: RuntimeDefault}
+securityContext:
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  allowPrivilegeEscalation: false
+  capabilities: {drop: [ALL]}
+  seccompProfile: {type: RuntimeDefault}
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 1Gi}
+
+server:
+  telemetryEnabled: false                       # airgap: no anonymous telemetry from the gateway or supervisors
+  sandboxNamespace: "$SANDBOX_NAMESPACE"        # PSA restricted, deny-all, quota, LimitRange (nyxus chart)
+  workspaceStorageClass: "$STORAGE_CLASS"       # per-sandbox workspace PVC; "" = the cluster default
+  workspaceDefaultStorageSize: 2Gi              # = openshell.workspaceSizeGi of the nyxus component
+  policyValidationFailureMode: fail_closed
+  auth:
+    allowUnauthenticatedUsers: false
+  tls:                                          # chart defaults: server TLS + mTLS (certgen); users also need OIDC
+    enableMtls: true
+  oidc:
+    issuer: "$KEYCLOAK_ISSUER_URL"              # must equal openshell.oidc.issuer of the nyxus component
+    audience: openshell
+    rolesClaim: realm_access.roles
+    adminRole: openshell-admin                  # granted only while the nyxus bootstrap Job runs
+    userRole: openshell-user                    # the nyxus controller's service account
+
+networkPolicy:
+  enabled: true
+
+# Not read by the chart: the full references of every image this component runs, for the WAIP bundler's image sweep
+# (it cannot rebuild a reference from the split registry/digest keys above, and the Agent Sandbox controller comes
+# from a manifest, not the chart). Keep in step with the digests above and agent-sandbox-v1.0.4.yaml.
+waipMirror:
+  images:
+    - weaverai-registry.local/nvidia/openshell/gateway:0.1.2@sha256:2fe4dad9118e14ab80a8258b545ea6e6cd74c3469e24ad4e6610f964d98913a2
+    - weaverai-registry.local/nvidia/openshell/supervisor:0.1.2@sha256:d7b5264bb6bc56f4796e6fa3617b8e4a8d785be0b7293542efd8cc250b0fb67a
+    - weaverai-registry.local/nvidia/openshell/sandbox:0.1.2@sha256:bf4797b6c511f2d8ba02955dbba4bf76c1f0dd6d83531420c5408d5f1fb9d72f
+    - weaverai-registry.local/agent-sandbox/agent-sandbox-controller:v1.0.4@sha256:c241245d7ff0068784ec0423f35efeb77c70ab08592533ca5b0cd7c36f8b2020

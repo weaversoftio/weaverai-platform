@@ -1,0 +1,86 @@
+.assistant-message {
+  display: flex;
+  max-width: 88%;
+}
+
+.assistant-message-user {
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.assistant-message-assistant {
+  align-self: flex-start;
+  margin-right: auto;
+}
+
+.assistant-message-text {
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.assistant-message-user .assistant-message-text {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-bottom-right-radius: 4px;
+}
+
+.assistant-message-assistant .assistant-message-text {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.assistant-message-error .assistant-message-text {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border-color: var(--danger-border);
+}
+
+.assistant-message-placeholder {
+  color: var(--text-muted);
+}
+
+.assistant-message-markdown p {
+  margin: 0 0 8px 0;
+}
+
+.assistant-message-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.assistant-message-markdown pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 6px;
+  padding: 8px;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+.assistant-message-markdown code {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 12px;
+}
+
+.assistant-message-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.assistant-message-markdown ul,
+.assistant-message-markdown ol {
+  margin: 0 0 8px 0;
+  padding-left: 20px;
+}
+
+.assistant-message-markdown a {
+  color: var(--accent);
+}

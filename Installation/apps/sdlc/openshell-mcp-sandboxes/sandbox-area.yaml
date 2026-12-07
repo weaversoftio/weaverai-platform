@@ -1,0 +1,93 @@
+# Limits and Kubernetes network rules of the MCP sandbox namespace (one List, so the file stays one YAML document).
+# - Each container: at most 4 CPU / 8Gi memory / 8Gi scratch. Containers that set nothing (the supervisors) get
+#   500m / 256Mi. Each workspace volume: at most 8Gi.
+# - The whole namespace: 10 CPU / 20Gi of limits, 10 pods and 5 volumes, so about 2 big sandboxes at once.
+# - Network: everything is denied. Workloads accept only their supervisor on 5500 and send nothing themselves (their
+#   traffic leaves through the supervisor). The supervisors may reach this gateway, DNS and their workload. The
+#   internet (80/443, public addresses only) is opened by the Calico rule in supervisor-fence.yaml, which also closes
+#   the allow-all NetworkPolicy the gateway gives supervisors at run time.
+# Every pipeline variable sits in block style: the WAIP installer reads a variable followed by a closing brace as
+# the braced form and swallows the brace, which breaks a flow map.
+apiVersion: v1
+kind: List
+items:
+  - apiVersion: v1
+    kind: LimitRange
+    metadata:
+      name: sandbox-limits
+      namespace: $SANDBOX_NAMESPACE
+    spec:
+      limits:
+        - type: Container
+          default: {cpu: 500m, memory: 256Mi, ephemeral-storage: 256Mi}
+          defaultRequest: {cpu: 50m, memory: 64Mi, ephemeral-storage: 64Mi}
+          max: {cpu: "4", memory: 8Gi, ephemeral-storage: 8Gi}
+        - type: PersistentVolumeClaim
+          max: {storage: 8Gi}
+  - apiVersion: v1
+    kind: ResourceQuota
+    metadata:
+      name: sandbox-quota
+      namespace: $SANDBOX_NAMESPACE
+    spec:
+      hard:
+        limits.cpu: "10"
+        limits.memory: 20Gi
+        limits.ephemeral-storage: 20Gi
+        pods: "10"
+        persistentvolumeclaims: "5"
+        requests.storage: 20Gi
+  - apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: sandbox-deny-all
+      namespace: $SANDBOX_NAMESPACE
+    spec:
+      podSelector: {}
+      policyTypes: [Ingress, Egress]
+  - apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: sandbox-workloads
+      namespace: $SANDBOX_NAMESPACE
+    spec:
+      podSelector:
+        matchLabels: {openshell.ai/boundary-role: workload}
+      policyTypes: [Ingress, Egress]
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels: {openshell.ai/boundary-role: supervisor}
+          ports:
+            - {protocol: TCP, port: 5500}
+  - apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: sandbox-supervisor-egress
+      namespace: $SANDBOX_NAMESPACE
+    spec:
+      podSelector:
+        matchLabels: {openshell.ai/boundary-role: supervisor}
+      policyTypes: [Egress]
+      egress:
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: $NAMESPACE
+              podSelector:
+                matchLabels: {app.kubernetes.io/name: openshell}
+          ports:
+            - {protocol: TCP, port: 8080}
+        - to:
+            - namespaceSelector:
+                matchLabels: {kubernetes.io/metadata.name: kube-system}
+              podSelector:
+                matchLabels: {k8s-app: kube-dns}
+          ports:
+            - {protocol: UDP, port: 53}
+            - {protocol: TCP, port: 53}
+        - to:
+            - podSelector:
+                matchLabels: {openshell.ai/boundary-role: workload}
+          ports:
+            - {protocol: TCP, port: 5500}

@@ -1,0 +1,40 @@
+global:
+  imageRegistry: "weaverai-registry.local"   # optional, but avoids surprises if chart sets docker.io globally
+
+image:
+  registry: weaverai-registry.local
+  repository: flowiseai/flowise
+  tag: "3.0.3"
+  pullPolicy: IfNotPresent
+
+
+# ------------------------
+# Labels
+# ------------------------
+commonLabels:
+  owner: "dcs-team"
+
+# ------------------------
+# Service exposure via Kyverno
+# ------------------------
+service:
+  type: ClusterIP
+  annotations:
+    expose: "true"
+  ports:
+    http: 3500
+
+# ------------------------
+# Flowise container port
+# ------------------------
+flowise:
+  port: 3500
+
+containerPorts:
+  http: 3500
+
+# ------------------------
+# Persistence (off)
+# ------------------------
+persistence:
+  enabled: false

@@ -1,0 +1,70 @@
+# kube-prometheus-stack Helm values overrides.
+#
+# This platform's own installer (Installation/install-k8s.sh) typically produces a
+# small single-node kubeadm cluster, not the multi-node production cluster this
+# chart's upstream defaults (10d Prometheus retention, no resource limits anywhere,
+# Alertmanager enabled) were sized for. Every override below exists to keep the
+# stack's own footprint from starving the workloads it's meant to monitor.
+
+# Alertmanager isn't part of what this platform's monitoring tool domain needs
+# (the Assistant reads metrics straight from Prometheus's HTTP API; alerting rules
+# are a separate, not-yet-built feature) and it's one more StatefulSet + PVC this
+# platform's typically-small clusters don't need to carry. Disabled rather than
+# left running unused.
+alertmanager:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    # Short retention window: this is a live-telemetry source for the Assistant's
+    # monitoring tools (current + recent-history usage), not a long-term metrics
+    # warehouse. 6h keeps the on-disk TSDB small enough to run on emptyDir
+    # (storageSpec is left at the chart default of {}, i.e. no PVC) without
+    # risking node disk pressure on a small cluster.
+    retention: 6h
+    resources:
+      requests:
+        cpu: 200m
+        memory: 400Mi
+      limits:
+        cpu: 500m
+        memory: 768Mi
+
+prometheusOperator:
+  # The chart's own suggested conservative values (commented out upstream);
+  # pinned here explicitly rather than left unbounded.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 100Mi
+    limits:
+      cpu: 200m
+      memory: 200Mi
+
+grafana:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+
+# node-exporter runs as a DaemonSet (one pod per node); keep each instance light.
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi

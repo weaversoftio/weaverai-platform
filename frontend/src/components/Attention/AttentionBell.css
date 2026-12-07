@@ -1,0 +1,154 @@
+.attention {
+  position: relative;
+}
+
+.attention-btn {
+  position: relative;
+}
+
+.attention-badge {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 2px solid var(--accent);
+  border-radius: 9px;
+  box-sizing: content-box;
+  color: #fff; /* theme-static: text on a status badge */
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.attention-badge-red {
+  background: #ef4444; /* theme-static: failing status */
+}
+
+.attention-badge-yellow {
+  background: #f59e0b; /* theme-static: warning status */
+}
+
+.attention-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 1000;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.attention-head {
+  padding: 12px 14px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attention-empty {
+  margin: 0;
+  padding: 8px 14px 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.attention-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attention-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.attention-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.attention-item-red .attention-dot {
+  background: var(--danger-fg);
+}
+
+.attention-item-yellow .attention-dot {
+  background: var(--warning-border);
+}
+
+.attention-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.attention-title {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-detail {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-link {
+  flex: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.attention-link:hover,
+.attention-foot:hover {
+  text-decoration: underline;
+}
+
+.attention-foot {
+  display: block;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.attention-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.attention-ask {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.attention-ask:hover {
+  text-decoration: underline;
+}

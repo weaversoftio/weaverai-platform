@@ -1,0 +1,40 @@
+# Trivy Operator Helm values overrides — tuned for the small single-node clusters
+# this platform's own installer typically produces.
+
+operator:
+  # Trivy-operator runs one scan Job per unique (image, resource) pair it discovers,
+  # capped at this many running concurrently. Upstream default is 10. On a small
+  # single-node cluster, 10 concurrent `trivy` scan-job pods (each downloads/uses
+  # its own vulnerability DB copy) can starve real workloads for CPU/memory.
+  #
+  # Tradeoff: lowering this means scans queue rather than start immediately — a
+  # freshly-deployed image can take minutes, not seconds, before its
+  # VulnerabilityReport CR exists. Security-audit tooling built against this must
+  # report "pending scan" distinctly from "clean" (no findings after a completed
+  # scan) rather than conflating the two.
+  scanJobsConcurrentLimit: 2
+
+  # Explicit (not left to the chart default): the platform's SBOM Security Center
+  # (/api/sbom "Import cluster workloads") reads the SbomReport CRs this produces.
+  sbomGenerationEnabled: true
+
+# Trivy operator's own controller pod (not the per-image scan jobs).
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+# Per-image scan job resources. Upstream's own defaults (100m/500m cpu,
+# 100M/500M mem) are already conservative; pinned here explicitly rather than
+# left to drift with future chart defaults.
+trivy:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 100Mi
+    limits:
+      cpu: 500m
+      memory: 500Mi

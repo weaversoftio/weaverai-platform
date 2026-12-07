@@ -1,0 +1,139 @@
+description: "DCS (Document Compliance System) - Full suite including Django API, Admin Panel, and Compliance Tool."
+
+app_name: "DCS"
+
+has_ui: true
+
+# Excluded from the default common-bs bootstrap (its images live in a private
+# registry that isn't present in internet-mode installs). Install manually if needed.
+auto_install: false
+
+vars:
+  NAMESPACE:
+    description: "Kubernetes namespace where DCS will be installed"
+    default: "apps"
+    required: true
+  BACKEND_RELEASE:
+    description: "Release name for DCS Django API"
+    default: "dcs-api"
+  FRONTEND_RELEASE:
+    description: "Release name for DCS Admin Panel"
+    default: "dcs"
+  TOOL_RELEASE:
+    description: "Release name for DCS Compliance Tool"
+    default: "compliance-tool"
+  DCS_API_HOSTNAME:
+    description: "Hostname used by DCS API HTTPRoute"
+    default: "dcs-api.example.com"
+    required: true
+  DCS_UI_HOSTNAME:
+    description: "Hostname used by DCS UI HTTPRoute"
+    default: "dcs.example.com"
+    required: true
+  DCS_TOOL_HOSTNAME:
+    description: "Hostname used by DCS Tool HTTPRoute"
+    default: "dcs-tool.example.com"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  # 1. Backend API (Core)
+  - task: apply_chart
+    release_name: $BACKEND_RELEASE
+    chart: "dcs-django-chart/chart-dev.tgz"
+    namespace: $NAMESPACE
+    values_file: "dcs-django-chart/values.yaml"
+    wait: false
+
+  # Inject the platform Garage S3 key into the dcs-api Secret (sourced from the
+  # garage-credentials Secret the garage component publishes) before the pods
+  # settle, so DCS never boots with empty/hardcoded bucket creds.
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      AK=$(kubectl get secret garage-credentials -n "$NAMESPACE" -o jsonpath='{.data.access_key}' 2>/dev/null || echo "")
+      SK=$(kubectl get secret garage-credentials -n "$NAMESPACE" -o jsonpath='{.data.secret_key}' 2>/dev/null || echo "")
+      if [ -z "$AK" ] || [ -z "$SK" ]; then
+        echo "WARNING: garage-credentials not found in $NAMESPACE; install the 'garage' component first." >&2
+      else
+        # .data values are already base64 in both secrets, so copy them through verbatim.
+        kubectl patch secret "$BACKEND_RELEASE" -n "$NAMESPACE" --type merge \
+          -p "{\"data\":{\"BUCKET_ACCESS_KEY\":\"$AK\",\"BUCKET_SECRET_KEY\":\"$SK\"}}"
+        for d in "$BACKEND_RELEASE" "$BACKEND_RELEASE-celery" "$BACKEND_RELEASE-celery-beat"; do
+          kubectl rollout restart deployment/"$d" -n "$NAMESPACE" 2>/dev/null || true
+        done
+        echo "DCS bucket credentials injected from garage-credentials"
+      fi
+
+  - task: rollout
+    deployment: $BACKEND_RELEASE
+    namespace: $NAMESPACE
+    timeout: 300s
+  - task: apply_yaml
+    file: "dcs-django-chart/httproute.yaml"
+    namespace: $NAMESPACE
+
+  # 2. Frontend Admin Panel (UI)
+  - task: apply_chart
+    release_name: $FRONTEND_RELEASE
+    chart: "compliance-page-chart/chart-dev.tgz"
+    namespace: $NAMESPACE
+    values_file: "compliance-page-chart/values.yaml"
+    wait: false
+
+  - task: rollout
+    deployment: $FRONTEND_RELEASE
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "compliance-page-chart/httproute.yaml"
+    namespace: $NAMESPACE
+
+  # 3. Compliance Tool (CLI)
+  - task: apply_chart
+    release_name: $TOOL_RELEASE
+    chart: "compliance-tool-chart/chart-dev.tgz"
+    namespace: $NAMESPACE
+    values_file: "compliance-tool-chart/values.yaml"
+    wait: true
+
+  - task: rollout
+    deployment: $TOOL_RELEASE
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "compliance-tool-chart/httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "compliance-page-chart/httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $FRONTEND_RELEASE
+    namespace: $NAMESPACE
+
+  - task: apply_yaml
+    file: "dcs-django-chart/httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $BACKEND_RELEASE
+    namespace: $NAMESPACE
+
+  - task: apply_yaml
+    file: "compliance-tool-chart/httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $TOOL_RELEASE
+    namespace: $NAMESPACE
+

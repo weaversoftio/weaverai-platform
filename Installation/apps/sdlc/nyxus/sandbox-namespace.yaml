@@ -1,0 +1,16 @@
+# The NYXUS sandbox namespace, created before the chart: the chart's pre-install bootstrap Job writes the
+# supervisors' TLS Secret into it before the chart's own objects exist. The Helm ownership metadata makes this
+# release ADOPT the namespace (Helm >= 3.2). The OpenShell component applies the same manifest (its gateway chart
+# needs the namespace too); keep both copies identical. Pod Security `restricted` (the chart enforces the same).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: $SANDBOX_NAMESPACE
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nyxus
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+  annotations:
+    meta.helm.sh/release-name: $RELEASE_NAME
+    meta.helm.sh/release-namespace: $NAMESPACE

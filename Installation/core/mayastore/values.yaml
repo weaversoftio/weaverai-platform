@@ -1,0 +1,166 @@
+# ===============================
+#  Mayastor – Single-Node Configuration
+#  Optimized for single-node clusters
+# ===============================
+
+# Global image registry for all subcharts
+global:
+  imageRegistry: weaverai-registry.local
+
+# Image registry configuration - use local registry
+image:
+  registry: weaverai-registry.local
+  repo: openebs
+  tag: v2.9.3
+  pullPolicy: IfNotPresent
+
+# CSI configuration
+csi:
+  # CSI sidecar images - use local registry
+  image:
+    registry: weaverai-registry.local
+    repo: sig-storage
+    pullPolicy: IfNotPresent
+    provisionerTag: v5.2.0
+    attacherTag: v4.8.1
+    snapshotterTag: v8.2.0
+    snapshotControllerTag: v8.2.0
+    registrarTag: v2.13.0
+    resizerTag: v1.13.2
+  # CSI Controller + Node configuration
+
+# Init containers
+base:
+  initContainers:
+    enabled: true
+    image:
+      registry: weaverai-registry.local
+      namespace: openebs
+      name: alpine-sh
+      tag: 4.2.0
+      pullPolicy: IfNotPresent
+  metrics:
+    enabled: false
+
+# etcd image (subchart)
+etcd:
+  image:
+    registry: weaverai-registry.local
+    repository: openebs/etcd
+    tag: 3.5.6-debian-11-r10
+  volumePermissions:
+    enabled: true
+    image:
+      registry: weaverai-registry.local
+      repository: openebs/alpine-bash
+      tag: 4.2.0
+
+# LocalPV provisioner (subchart)
+localpv-provisioner:
+  localpv:
+    image:
+      registry: weaverai-registry.local
+      repository: openebs/provisioner-localpv
+      tag: 4.3.0
+  helperPod:
+    image:
+      registry: weaverai-registry.local
+      repository: openebs/alpine-bash
+      tag: 4.2.0
+
+# Disable telemetry + callhome
+obs:
+  enabled: false
+  callhome:
+    enabled: false
+  stats:
+    enabled: false
+
+# Disable observability
+loki:
+  enabled: false
+alloy:
+  enabled: false
+
+# Disable eventing/NATS
+eventing:
+  enabled: false
+nats:
+  nats:
+    jetstream:
+      enabled: false
+
+  controller:
+    # No node selector - runs on single node
+    nodeSelector: {}
+    tolerations: []
+
+  node:
+    # CSI node driver runs on all nodes (no restrictions for single node)
+    nodeSelector: {}
+    tolerations: []
+
+# --------------------------------
+# Agents (core + HA)
+# --------------------------------
+agents:
+  core:
+    # No node selector - runs on single node
+    nodeSelector: {}
+    tolerations: []
+
+  ha:
+    enabled: false
+    # No node selector - runs on single node
+    nodeSelector: {}
+    tolerations: []
+
+# --------------------------------
+# ETCD – Single replica for single-node
+# --------------------------------
+etcd:
+  replicaCount: 1
+  # No node selector - runs on single node
+  nodeSelector: {}
+  tolerations: []
+
+# --------------------------------
+# IO-ENGINE
+# --------------------------------
+io_engine:
+  # No node selector - runs on single node
+  nodeSelector: {}
+  # Remove CPU/core pinning for single node (let system manage)
+  # cpuCount and coreList not set - let system manage CPU allocation
+  tolerations: []
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "256Mi"
+    limits:
+      cpu: "2000m"
+      memory: "512Mi"
+
+# --------------------------------
+# Diskpool Operator
+# --------------------------------
+diskpool:
+  # No node selector - runs on single node
+  nodeSelector: {}
+  tolerations: []
+
+# --------------------------------
+# REST API
+# --------------------------------
+rest:
+  # No node selector - runs on single node
+  nodeSelector: {}
+  tolerations: []
+
+# --------------------------------
+# LOCAL PV PROVISIONER
+# --------------------------------
+localpvProvisioner:
+  # No node selector - runs on single node
+  nodeSelector: {}
+  tolerations: []

@@ -1,0 +1,95 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: n8n-route
+  labels:
+    app: n8n
+    managed-by: weaverai-platform
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  hostnames:
+  - "$HTTPROUTE_HOSTNAME"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - X-Frame-Options
+        set:
+        - name: Content-Security-Policy
+          value: "frame-ancestors 'self' http://*.$BASE_DOMAIN https://*.$BASE_DOMAIN"
+    backendRefs:
+    - name: n8n
+      port: 5678
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: n8n-webhook-route
+  labels:
+    app: n8n-webhook
+    managed-by: weaverai-platform
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  hostnames:
+  - "n8n-webhook.$BASE_DOMAIN"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - X-Frame-Options
+        set:
+        - name: Content-Security-Policy
+          value: "frame-ancestors 'self' http://*.$BASE_DOMAIN https://*.$BASE_DOMAIN"
+    # Regular (single-instance) mode: webhooks are served by the main n8n service,
+    # no separate n8n-webhook deployment/service exists.
+    backendRefs:
+    - name: n8n
+      port: 5678
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: n8n-mcp-webhook-route
+  labels:
+    app: n8n-mcp-webhook
+    managed-by: weaverai-platform
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  hostnames:
+  - "n8n-mcp-webhook.$BASE_DOMAIN"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - X-Frame-Options
+        set:
+        - name: Content-Security-Policy
+          value: "frame-ancestors 'self' http://*.$BASE_DOMAIN https://*.$BASE_DOMAIN"
+    # Regular (single-instance) mode: MCP webhooks are served by the main n8n service.
+    backendRefs:
+    - name: n8n
+      port: 5678

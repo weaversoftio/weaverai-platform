@@ -1,0 +1,5262 @@
+{
+ "generated_from": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+ "providers": {
+  "anthropic": [
+   {
+    "id": "claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-4-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-4-5-20251001",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-mythos-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-mythos-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-mythos-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-5-20251101",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-6-20260205",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-7-20260416",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-5-20250929",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-5-5",
+    "mode": "chat"
+   }
+  ],
+  "azure": [
+   {
+    "id": "ada",
+    "mode": "embedding"
+   },
+   {
+    "id": "apac/gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "command-r-plus",
+    "mode": "chat"
+   },
+   {
+    "id": "computer-use-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "container",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/computer-use-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4.1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4.1-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4o-2024-05-13",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-4o-mini-2024-07-18",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5-mini-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5-nano-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.1-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.2",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.2-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.3-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.4",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.4-2026-03-05",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.4-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.4-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.5-2026-04-23",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.5-2026-04-24",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.6",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-5.6-terra",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-6-astra",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o1-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o1-mini-2024-09-12",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o1-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o3-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o3-deep-research",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o3-mini-2025-01-31",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/o4-mini-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "eu/text-embedding-3-large",
+    "mode": "embedding"
+   },
+   {
+    "id": "eu/text-embedding-3-small",
+    "mode": "embedding"
+   },
+   {
+    "id": "eu/text-embedding-ada-002",
+    "mode": "embedding"
+   },
+   {
+    "id": "global-standard/gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "global-standard/gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "global-standard/gpt-4o-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "global/gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "global/gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "global/gpt-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-3.5-turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-35-turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-35-turbo-16k",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-35-turbo-16k-0613",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-0125-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-0613",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-1106-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-32k",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-32k-0613",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-turbo-2024-04-09",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-turbo-vision-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-mini-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-nano-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.5-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-2024-05-13",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-audio-preview-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-2024-07-18",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-audio-preview-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-4o-mini-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gpt-4o-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-4o-transcribe-diarize",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-5",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-mini-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-nano-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.1-2025-11-13",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.1-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.2",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.2-2025-12-11",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.2-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.3-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-2026-03-05",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-mini-2026-03-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-nano-2026-03-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.5",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.5-2026-04-23",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.5-2026-04-24",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-luna-2026-07-09",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-sol-2026-07-09",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-terra-2026-07-09",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-astra",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-astra-2026-09-03",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-luna-2026-09-22",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-sol-2026-09-22",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6.1-sol-2026-09-29",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-1.5",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-1.5-2026-02-23",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-2025-08-28",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-mini-2025-10-06",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-image-1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-1-mini",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-1.5",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-1.5-2025-12-16",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2-2026-04-21",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2.5-flare",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2.5-sunburst",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-live-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-realtime-whisper",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "mistral-large-2402",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "model-router",
+    "mode": "chat"
+   },
+   {
+    "id": "o1",
+    "mode": "chat"
+   },
+   {
+    "id": "o1-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "o1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "o1-mini-2024-09-12",
+    "mode": "chat"
+   },
+   {
+    "id": "o3",
+    "mode": "chat"
+   },
+   {
+    "id": "o3-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "o3-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "o3-mini-2025-01-31",
+    "mode": "chat"
+   },
+   {
+    "id": "o4-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "o4-mini-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "speech/azure-stt",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "speech/azure-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "speech/azure-tts-hd",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "text-embedding-3-large",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-3-small",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-ada-002",
+    "mode": "embedding"
+   },
+   {
+    "id": "tts-1",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "tts-1-hd",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "us-gov/gpt-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov/o3-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov/text-embedding-3-large",
+    "mode": "embedding"
+   },
+   {
+    "id": "us-gov/text-embedding-3-small",
+    "mode": "embedding"
+   },
+   {
+    "id": "us/computer-use-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4.1",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4.1-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4.1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4.1-mini-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4.1-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4.1-nano-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4o-2024-05-13",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-4o-mini-2024-07-18",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5-mini-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5-nano-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.1-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.2",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.2-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.3-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.4",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.4-2026-03-05",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.4-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.4-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.5-2026-04-23",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.5-2026-04-24",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.6",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-5.6-terra",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-6-astra",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "us/gpt-chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o1-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o1-mini-2024-09-12",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o1-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o3-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o3-deep-research",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o3-mini-2025-01-31",
+    "mode": "chat"
+   },
+   {
+    "id": "us/o4-mini-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "us/text-embedding-3-large",
+    "mode": "embedding"
+   },
+   {
+    "id": "us/text-embedding-3-small",
+    "mode": "embedding"
+   },
+   {
+    "id": "us/text-embedding-ada-002",
+    "mode": "embedding"
+   },
+   {
+    "id": "whisper",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "whisper-1",
+    "mode": "audio_transcription"
+   }
+  ],
+  "bedrock": [
+   {
+    "id": "ai21.j2-mid-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ai21.j2-ultra-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ai21.jamba-1-5-large-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "ai21.jamba-1-5-mini-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "ai21.jamba-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.nova-2-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.nova-2-multimodal-embeddings-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "amazon.nova-2-pro-preview-20251202-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.nova-canvas-v1:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "amazon.nova-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.nova-micro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.nova-premier-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.nova-pro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.rerank-v1:0",
+    "mode": "rerank"
+   },
+   {
+    "id": "amazon.titan-embed-g1-text-02",
+    "mode": "embedding"
+   },
+   {
+    "id": "amazon.titan-embed-image-v1",
+    "mode": "embedding"
+   },
+   {
+    "id": "amazon.titan-embed-text-v1",
+    "mode": "embedding"
+   },
+   {
+    "id": "amazon.titan-embed-text-v2:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "amazon.titan-image-generator-v1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "amazon.titan-image-generator-v2",
+    "mode": "image_generation"
+   },
+   {
+    "id": "amazon.titan-image-generator-v2:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "amazon.titan-text-express-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.titan-text-lite-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "amazon.titan-text-premier-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-3-5-haiku-20241022-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-3-7-sonnet-20240620-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-3-7-sonnet-20250219-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-3-opus-20240229-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-haiku-4-5@20251001",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-mythos-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-mythos-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-4-1-20250805-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-4-5-20251101-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-4-6-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-sonnet-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/1-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/1-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/1-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/6-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/6-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/6-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-northeast-1/qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-south-1/qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-2/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-2/qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-3/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-3/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-3/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-3/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "ap-southeast-3/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.amazon.nova-2-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.amazon.nova-2-pro-preview-20251202-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.amazon.nova-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.amazon.nova-micro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.amazon.nova-pro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-mythos-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-sonnet-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "apac.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-mythos-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-opus-4-6-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "au.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "ca-central-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "ca-central-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "cohere.command-light-text-v14",
+    "mode": "chat"
+   },
+   {
+    "id": "cohere.command-text-v14",
+    "mode": "chat"
+   },
+   {
+    "id": "cohere.embed-english-v3",
+    "mode": "embedding"
+   },
+   {
+    "id": "cohere.embed-multilingual-v3",
+    "mode": "embedding"
+   },
+   {
+    "id": "cohere.embed-v4:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "cohere.rerank-v3-5:0",
+    "mode": "rerank"
+   },
+   {
+    "id": "deepseek.r1-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek.v3-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/1-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/1-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/1-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/6-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/6-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/6-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-central-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-north-1/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-north-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-north-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-north-1/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-south-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-south-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-south-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-1/qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/nvidia.nemotron-super-3-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-2/qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-3/mistral.mistral-7b-instruct-v0:2",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-3/mistral.mistral-large-2402-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu-west-3/mistral.mixtral-8x7b-instruct-v0:1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.amazon.nova-2-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.amazon.nova-2-pro-preview-20251202-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.amazon.nova-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.amazon.nova-micro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.amazon.nova-pro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-3-5-haiku-20241022-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-3-5-sonnet-20240620-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-3-5-sonnet-20241022-v2:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-3-opus-20240229-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-4-1-20250805-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-4-5-20251101-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-4-6-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-sonnet-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.meta.llama3-2-1b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.meta.llama3-2-3b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.mistral.pixtral-large-2502-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "eu.twelvelabs.marengo-embed-2-7-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "eu.twelvelabs.marengo-embed-3-0-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "eu.twelvelabs.pegasus-1-2-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.amazon.nova-2-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-mythos-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-opus-4-5-20251101-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-opus-4-6-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-sonnet-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.cohere.embed-v4:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "global.moonshotai.kimi-k3",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-5.4",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-5.5",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-5.6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-5.6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-5.6-terra",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-6-astra",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "global.openai.gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "global.twelvelabs.pegasus-1-2-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.twelvelabs.pegasus-1-5-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "global.xai.grok-4.6",
+    "mode": "chat"
+   },
+   {
+    "id": "global.xai.grok-4.7",
+    "mode": "chat"
+   },
+   {
+    "id": "global.zai.glm-5.3",
+    "mode": "chat"
+   },
+   {
+    "id": "google.gemma-3-12b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "google.gemma-3-27b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "google.gemma-3-4b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "in.moonshotai.kimi-k3",
+    "mode": "chat"
+   },
+   {
+    "id": "invoke/anthropic.claude-3-5-sonnet-20240620-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "jp.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "max-x-max/50-steps/stability.stable-diffusion-xl-v0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "max-x-max/max-steps/stability.stable-diffusion-xl-v0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "meta.llama2-13b-chat-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama2-70b-chat-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-1-405b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-1-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-1-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-2-11b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-2-1b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-2-3b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-2-90b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama4-maverick-17b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "meta.llama4-scout-17b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "minimax.minimax-m2",
+    "mode": "chat"
+   },
+   {
+    "id": "minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.devstral-2-123b",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.magistral-small-2509",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.ministral-3-14b-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.ministral-3-3b-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.ministral-3-8b-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.mistral-7b-instruct-v0:2",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.mistral-large-2402-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.mistral-large-2407-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.mistral-large-3-675b-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.mistral-small-2402-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.mixtral-8x7b-instruct-v0:1",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.pixtral-large-2502-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.voxtral-mini-3b-2507",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral.voxtral-small-24b-2507",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshot.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai.kimi-k3",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia.nemotron-nano-12b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia.nemotron-nano-3-30b",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia.nemotron-nano-9b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia.nemotron-super-3-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "openai.gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "openai.gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "openai.gpt-oss-120b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "openai.gpt-oss-20b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "openai.gpt-oss-safeguard-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "openai.gpt-oss-safeguard-20b",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-235b-a22b-2507-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-32b-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-coder-30b-a3b-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-coder-480b-a35b-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen.qwen3-vl-235b-a22b",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "sa-east-1/qwen.qwen3-next-80b-a3b",
+    "mode": "chat"
+   },
+   {
+    "id": "stability.sd3-5-large-v1:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "stability.sd3-large-v1:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "stability.stable-image-core-v1:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "stability.stable-image-core-v1:1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "stability.stable-image-ultra-v1:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "stability.stable-image-ultra-v1:1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "twelvelabs.marengo-embed-2-7-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "twelvelabs.marengo-embed-3-0-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "twelvelabs.pegasus-1-2-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "twelvelabs.pegasus-1-5-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/1-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/1-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/1-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/6-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/6-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/6-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/mistral.mistral-7b-instruct-v0:2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/mistral.mistral-large-2402-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/mistral.mixtral-8x7b-instruct-v0:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-1/zai.glm-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-2/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-2/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-2/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-2/moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-2/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-east-2/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/amazon.nova-pro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/amazon.titan-embed-text-v1",
+    "mode": "embedding"
+   },
+   {
+    "id": "us-gov-east-1/amazon.titan-embed-text-v2:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "us-gov-east-1/amazon.titan-text-express-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/amazon.titan-text-lite-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/amazon.titan-text-premier-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/nvidia.nemotron-nano-12b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/nvidia.nemotron-nano-3-30b",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/nvidia.nemotron-nano-9b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/nvidia.nemotron-super-3-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/openai.gpt-oss-120b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-east-1/openai.gpt-oss-20b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/amazon.nova-2-multimodal-embeddings-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "us-gov-west-1/amazon.nova-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/amazon.nova-micro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/amazon.nova-pro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/amazon.titan-embed-text-v1",
+    "mode": "embedding"
+   },
+   {
+    "id": "us-gov-west-1/amazon.titan-embed-text-v2:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "us-gov-west-1/amazon.titan-text-express-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/amazon.titan-text-lite-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/amazon.titan-text-premier-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/nvidia.nemotron-nano-12b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/nvidia.nemotron-nano-3-30b",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/nvidia.nemotron-nano-9b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/nvidia.nemotron-super-3-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/openai.gpt-oss-120b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov-west-1/openai.gpt-oss-20b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.nvidia.nemotron-nano-12b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.nvidia.nemotron-nano-3-30b",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.nvidia.nemotron-nano-9b-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.nvidia.nemotron-super-3-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.openai.gpt-oss-120b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.openai.gpt-oss-20b-1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-gov.xai.grok-4.6",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-1/meta.llama3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-1/meta.llama3-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/1-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/1-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/1-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/6-month-commitment/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/6-month-commitment/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/6-month-commitment/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/anthropic.claude-instant-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/anthropic.claude-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/anthropic.claude-v2:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/minimax.minimax-m2.1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/minimax.minimax-m2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/mistral.mistral-7b-instruct-v0:2",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/mistral.mistral-large-2402-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/mistral.mixtral-8x7b-instruct-v0:1",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/moonshotai.kimi-k2-thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/moonshotai.kimi-k2.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/qwen.qwen3-coder-next",
+    "mode": "chat"
+   },
+   {
+    "id": "us-west-2/zai.glm-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.amazon.nova-2-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.amazon.nova-2-pro-preview-20251202-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.amazon.nova-canvas-v1:0",
+    "mode": "image_generation"
+   },
+   {
+    "id": "us.amazon.nova-lite-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.amazon.nova-micro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.amazon.nova-pro-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-3-5-haiku-20241022-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-3-5-sonnet-20240620-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-3-opus-20240229-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-mythos-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-mythos-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-mythos-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-4-1-20250805-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-4-5-20251101-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-4-6-v1",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.cohere.embed-v4:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "us.deepseek.r1-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.deepseek.v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-1-405b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-1-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-1-8b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-2-11b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-2-1b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-2-3b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-2-90b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama3-3-70b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama4-maverick-17b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.meta.llama4-scout-17b-instruct-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.mistral.pixtral-large-2502-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.moonshotai.kimi-k3",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-5.4",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-5.5",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-5.6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-5.6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-5.6-terra",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-6-astra",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "us.openai.gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "us.twelvelabs.marengo-embed-2-7-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "us.twelvelabs.marengo-embed-3-0-v1:0",
+    "mode": "embedding"
+   },
+   {
+    "id": "us.twelvelabs.pegasus-1-2-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.twelvelabs.pegasus-1-5-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.writer.palmyra-x4-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.writer.palmyra-x5-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "us.xai.grok-4.6",
+    "mode": "chat"
+   },
+   {
+    "id": "us.xai.grok-4.7",
+    "mode": "chat"
+   },
+   {
+    "id": "us.zai.glm-5.3",
+    "mode": "chat"
+   },
+   {
+    "id": "writer.palmyra-vision-7b",
+    "mode": "chat"
+   },
+   {
+    "id": "writer.palmyra-x4-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "writer.palmyra-x5-v1:0",
+    "mode": "chat"
+   },
+   {
+    "id": "zai.glm-4.7",
+    "mode": "chat"
+   },
+   {
+    "id": "zai.glm-4.7-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "zai.glm-5",
+    "mode": "chat"
+   }
+  ],
+  "cohere": [
+   {
+    "id": "c4ai-aya-expanse-32b",
+    "mode": "chat"
+   },
+   {
+    "id": "command-a-03-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "command-a-plus-05-2026",
+    "mode": "chat"
+   },
+   {
+    "id": "command-nightly",
+    "mode": "completion"
+   },
+   {
+    "id": "command-r-08-2024",
+    "mode": "chat"
+   },
+   {
+    "id": "command-r-plus-08-2024",
+    "mode": "chat"
+   },
+   {
+    "id": "command-r7b-12-2024",
+    "mode": "chat"
+   },
+   {
+    "id": "embed-english-light-v3.0",
+    "mode": "embedding"
+   },
+   {
+    "id": "embed-english-v3.0",
+    "mode": "embedding"
+   },
+   {
+    "id": "embed-multilingual-light-v3.0",
+    "mode": "embedding"
+   },
+   {
+    "id": "embed-multilingual-v3.0",
+    "mode": "embedding"
+   },
+   {
+    "id": "embed-v4.0",
+    "mode": "embedding"
+   },
+   {
+    "id": "embed-v5.0-fast",
+    "mode": "embedding"
+   },
+   {
+    "id": "embed-v5.0-pro",
+    "mode": "embedding"
+   },
+   {
+    "id": "rerank-english-v3.0",
+    "mode": "rerank"
+   },
+   {
+    "id": "rerank-multilingual-v3.0",
+    "mode": "rerank"
+   },
+   {
+    "id": "rerank-v3.5",
+    "mode": "rerank"
+   },
+   {
+    "id": "rerank-v4.0-fast",
+    "mode": "rerank"
+   },
+   {
+    "id": "rerank-v4.0-pro",
+    "mode": "rerank"
+   }
+  ],
+  "deepseek": [
+   {
+    "id": "deepseek-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-coder",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-r1",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-reasoner",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-v3",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-v3.2",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-v4-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-v4-flash-vision-exp",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-v4-pro",
+    "mode": "chat"
+   }
+  ],
+  "gemini": [
+   {
+    "id": "deep-research-max-preview-04-2026",
+    "mode": "chat"
+   },
+   {
+    "id": "deep-research-preview-04-2026",
+    "mode": "chat"
+   },
+   {
+    "id": "deep-research-pro-preview-12-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.0-flash-exp-image-generation",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-2.5-computer-use-preview-10-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash-preview-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-2.5-pro",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-pro-preview-tts",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3-flash-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3-pro-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3-pro-image-preview",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-image-preview",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-flash-lite-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-lite-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-flash-tts-preview",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-3.1-pro-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-pro-preview-customtools",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.5-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.5-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.5-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gemini-3.5-transcribe-live",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gemini-3.6-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.7-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.8-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.8-flash-lite-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-3.8-flash-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-embedding-001",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-embedding-2",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-embedding-2-preview",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-exp-1114",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-exp-1206",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-flash-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-flash-lite-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-gemma-2-27b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-gemma-2-9b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-nano-banana-2.1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-omni-1.1-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-omni-flash-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-pro-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-robotics-er-2-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-robotics-er-2-streaming-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemma-3-27b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "gemma-4-26b-a4b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "gemma-4-31b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "imagen-3.0-fast-generate-001",
+    "mode": "image_generation"
+   },
+   {
+    "id": "imagen-3.0-generate-001",
+    "mode": "image_generation"
+   },
+   {
+    "id": "learnlm-1.5-pro-experimental",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-3-clip-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-3-pro-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-3.5",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-3.5-clip-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-3.5-pro-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-realtime-exp",
+    "mode": "chat"
+   },
+   {
+    "id": "nano-banana-pro-preview",
+    "mode": "image_generation"
+   }
+  ],
+  "groq": [
+   {
+    "id": "canopylabs/orpheus-arabic-saudi",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "canopylabs/orpheus-v1-english",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "llama-guard-3-8b",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/llama-prompt-guard-2-22m",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/llama-prompt-guard-2-86m",
+    "mode": "chat"
+   },
+   {
+    "id": "openai/gpt-oss-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "openai/gpt-oss-20b",
+    "mode": "chat"
+   },
+   {
+    "id": "openai/gpt-oss-safeguard-20b",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen/qwen3.8-27b",
+    "mode": "chat"
+   },
+   {
+    "id": "whisper-large-v3",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "whisper-large-v3-turbo",
+    "mode": "audio_transcription"
+   }
+  ],
+  "mistral": [
+   {
+    "id": "codestral-2508",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral-embed",
+    "mode": "embedding"
+   },
+   {
+    "id": "codestral-embed-2505",
+    "mode": "embedding"
+   },
+   {
+    "id": "codestral-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral-mamba-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "devstral-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "devstral-medium-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "devstral-small-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "glm-5-2",
+    "mode": "chat"
+   },
+   {
+    "id": "labs-leanstral-1-5",
+    "mode": "chat"
+   },
+   {
+    "id": "labs-leanstral-1-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "magistral-medium-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "magistral-small-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-14b-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-14b-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-3-14b-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-3-3b-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-3-8b-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-3b-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-3b-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-8b-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "ministral-8b-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-code-agent-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-code-fim-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-code-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-embed",
+    "mode": "embedding"
+   },
+   {
+    "id": "mistral-embed-2312",
+    "mode": "embedding"
+   },
+   {
+    "id": "mistral-large-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-3",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-4",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-4-0",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-2604",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-3",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-3-5",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-3.5",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-small",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-small-2603",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-small-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-tiny",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-vibe-cli-fast",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-vibe-cli-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-vibe-cli-with-tools",
+    "mode": "chat"
+   },
+   {
+    "id": "open-mistral-nemo",
+    "mode": "chat"
+   },
+   {
+    "id": "pixtral-large-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "voxtral-mini-2602",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "voxtral-mini-latest",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "voxtral-mini-realtime-2602",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "voxtral-mini-realtime-latest",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "voxtral-mini-transcribe-realtime-2602",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "voxtral-mini-transcribe-realtime-latest",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "voxtral-mini-tts-2603",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "voxtral-mini-tts-latest",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "voxtral-small-2507",
+    "mode": "chat"
+   },
+   {
+    "id": "voxtral-small-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-glm-5",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-glm-5-2",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-glm-5-3",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-glm-latest",
+    "mode": "chat"
+   }
+  ],
+  "ollama": [
+   {
+    "id": "codegeex4",
+    "mode": "chat"
+   },
+   {
+    "id": "codegemma",
+    "mode": "completion"
+   },
+   {
+    "id": "codellama",
+    "mode": "completion"
+   },
+   {
+    "id": "deepseek-coder-v2-base",
+    "mode": "completion"
+   },
+   {
+    "id": "deepseek-coder-v2-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-coder-v2-lite-base",
+    "mode": "completion"
+   },
+   {
+    "id": "deepseek-coder-v2-lite-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-v3.1:671b-cloud",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-oss:120b-cloud",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-oss:20b-cloud",
+    "mode": "chat"
+   },
+   {
+    "id": "internlm2_5-20b-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "llama2",
+    "mode": "chat"
+   },
+   {
+    "id": "llama2-uncensored",
+    "mode": "completion"
+   },
+   {
+    "id": "llama2:13b",
+    "mode": "chat"
+   },
+   {
+    "id": "llama2:70b",
+    "mode": "chat"
+   },
+   {
+    "id": "llama2:7b",
+    "mode": "chat"
+   },
+   {
+    "id": "llama3",
+    "mode": "chat"
+   },
+   {
+    "id": "llama3.1",
+    "mode": "chat"
+   },
+   {
+    "id": "llama3:70b",
+    "mode": "chat"
+   },
+   {
+    "id": "llama3:8b",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral",
+    "mode": "completion"
+   },
+   {
+    "id": "mistral-7B-Instruct-v0.1",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-7B-Instruct-v0.2",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-instruct-2407",
+    "mode": "chat"
+   },
+   {
+    "id": "mixtral-8x22B-Instruct-v0.1",
+    "mode": "chat"
+   },
+   {
+    "id": "mixtral-8x7B-Instruct-v0.1",
+    "mode": "chat"
+   },
+   {
+    "id": "orca-mini",
+    "mode": "completion"
+   },
+   {
+    "id": "qwen3-coder:480b-cloud",
+    "mode": "chat"
+   },
+   {
+    "id": "vicuna",
+    "mode": "completion"
+   }
+  ],
+  "openai": [
+   {
+    "id": "chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "chatgpt-image-latest",
+    "mode": "image_generation"
+   },
+   {
+    "id": "computer-use-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "container",
+    "mode": "chat"
+   },
+   {
+    "id": "daybreak-blue-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "daybreak-red-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-3.5-turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-3.5-turbo-0125",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-3.5-turbo-0613",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-3.5-turbo-1106",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4-0613",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4.1-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4.1-mini-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4.1-nano-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:gpt-4o-mini-2024-07-18",
+    "mode": "chat"
+   },
+   {
+    "id": "ft:o4-mini-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-3.5-turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-3.5-turbo-0125",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-3.5-turbo-1106",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-3.5-turbo-16k",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-0613",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-1106-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4-turbo-2024-04-09",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-mini-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4.1-nano-2025-04-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-2024-05-13",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-2024-08-06",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-2024-11-20",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-audio-preview-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-audio-preview-2025-06-03",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-2024-07-18",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-audio-preview-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-search-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-mini-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-4o-mini-transcribe-2025-03-20",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-4o-mini-transcribe-2025-12-15",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-4o-mini-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gpt-4o-mini-tts-2025-03-20",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gpt-4o-mini-tts-2025-12-15",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gpt-4o-search-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-4o-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-4o-transcribe-diarize",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-5",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-chat",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-mini-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-nano-2025-08-07",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-search-api",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5-search-api-2025-10-14",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.1-2025-11-13",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.1-chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.2",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.2-2025-12-11",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.2-chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.3-chat-latest",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-2026-03-05",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-mini-2026-03-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-nano",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.4-nano-2026-03-17",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.5",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.5-2026-04-23",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.5-cyber",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-cyber",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-astra",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-luna",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-1.5",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-2025-08-28",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-audio-mini-2025-12-15",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-image-1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-1-mini",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-1.5",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-1.5-2025-12-16",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2-2026-04-21",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2.5-flare",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2.5-flare-2026-09-08",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2.5-sunburst",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-image-2.5-sunburst-2026-09-08",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gpt-live-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-realtime-whisper",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gpt-rosalind-discovery",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-rosalind-research",
+    "mode": "chat"
+   },
+   {
+    "id": "gpt-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "o1",
+    "mode": "chat"
+   },
+   {
+    "id": "o1-2024-12-17",
+    "mode": "chat"
+   },
+   {
+    "id": "o3",
+    "mode": "chat"
+   },
+   {
+    "id": "o3-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "o3-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "o3-mini-2025-01-31",
+    "mode": "chat"
+   },
+   {
+    "id": "o4-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "o4-mini-2025-04-16",
+    "mode": "chat"
+   },
+   {
+    "id": "text-embedding-3-large",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-3-small",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-ada-002",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-ada-002-v2",
+    "mode": "embedding"
+   },
+   {
+    "id": "tts-1",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "tts-1-1106",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "tts-1-hd",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "tts-1-hd-1106",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "whisper-1",
+    "mode": "audio_transcription"
+   }
+  ],
+  "openai_compatible": [],
+  "together_ai": [
+   {
+    "id": "BAAI/bge-base-en-v1.5",
+    "mode": "embedding"
+   },
+   {
+    "id": "MiniMaxAI/MiniMax-M2.7",
+    "mode": "chat"
+   },
+   {
+    "id": "MiniMaxAI/MiniMax-M3",
+    "mode": "chat"
+   },
+   {
+    "id": "NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO",
+    "mode": "chat"
+   },
+   {
+    "id": "Prism-ML/Ternary-Bonsai-27B",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/QwQ-32B",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2-1.5B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2-72B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2-VL-72B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2.5-14B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2.5-72B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2.5-72B-Instruct-Turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2.5-7B-Instruct-Turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3-Coder-Next-FP8",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3-Next-80B-A3B-Thinking",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3-VL-32B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.5-397B-A17B",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.5-9B",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.6-Plus",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.7-Max",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.7-Plus",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.8-2.4T-A95B",
+    "mode": "chat"
+   },
+   {
+    "id": "Qwen/Qwen3.8-Flash",
+    "mode": "chat"
+   },
+   {
+    "id": "Salesforce/Llama-Rank-V1",
+    "mode": "rerank"
+   },
+   {
+    "id": "arcee-ai/trinity-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "arize-ai/qwen-2-1.5b-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-R1-0528",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V3",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V3.1",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/deepseek-coder-33b-instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "google/gemma-2-27b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "google/gemma-4-31B-it",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Llama-3-8b-chat-hf",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Llama-3.1-405B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Llama-3.2-1B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Llama-3.2-3B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3-70B-Instruct-Turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3.1-8B",
+    "mode": "completion"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+    "mode": "chat"
+   },
+   {
+    "id": "meta-models/Muse-Glimmer-30B",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/Ministral-3-14B-Instruct-2512",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/Mistral-7B-Instruct-v0.1",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai/Kimi-K2-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai/Kimi-K2.5-fp4",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai/Kimi-K2.6",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai/Kimi-K2.7-Code",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai/Kimi-K3",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+    "mode": "chat"
+   },
+   {
+    "id": "nvidia/nemotron-3-ultra-550b-a55b",
+    "mode": "chat"
+   },
+   {
+    "id": "openai/gpt-oss-120b",
+    "mode": "chat"
+   },
+   {
+    "id": "openai/gpt-oss-20b",
+    "mode": "chat"
+   },
+   {
+    "id": "thinkingmachines/Inkling",
+    "mode": "chat"
+   },
+   {
+    "id": "together-ai-21.1b-41b",
+    "mode": "chat"
+   },
+   {
+    "id": "together-ai-4.1b-8b",
+    "mode": "chat"
+   },
+   {
+    "id": "together-ai-41.1b-80b",
+    "mode": "chat"
+   },
+   {
+    "id": "together-ai-8.1b-21b",
+    "mode": "chat"
+   },
+   {
+    "id": "together-ai-81.1b-110b",
+    "mode": "chat"
+   },
+   {
+    "id": "together-ai-embedding-151m-to-350m",
+    "mode": "embedding"
+   },
+   {
+    "id": "together-ai-embedding-up-to-150m",
+    "mode": "embedding"
+   },
+   {
+    "id": "together-ai-up-to-4b",
+    "mode": "chat"
+   },
+   {
+    "id": "together/Tev1-4B-experimental",
+    "mode": "chat"
+   },
+   {
+    "id": "togethercomputer/CodeLlama-34b-Instruct",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-4.5-Air-FP8",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-4.6",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-4.7",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-5",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-5.1",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-5.2",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-5.3",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/GLM-5.3-Flash",
+    "mode": "chat"
+   }
+  ],
+  "vertex_ai": [
+   {
+    "id": "chirp",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "chirp_2",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "chirp_3",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "claude-3-5-haiku",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-5-haiku@20241022",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-5-sonnet",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-5-sonnet@20240620",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-haiku",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-haiku@20240307",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-opus",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-opus@20240229",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-sonnet",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-3-sonnet@20240229",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-fable-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-fable-5-1",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-fable-5-1@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-fable-5@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-4-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-4-5@20251001",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-haiku-5-5@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-5@20251101",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-6@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-7",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-7@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-8",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-4-8@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-5-5@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-opus-5@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-5@20250929",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-6",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-4-6@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-5-5",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-5-5@default",
+    "mode": "chat"
+   },
+   {
+    "id": "claude-sonnet-5@default",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral-2",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral-2501",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral-2@001",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral@2405",
+    "mode": "chat"
+   },
+   {
+    "id": "codestral@latest",
+    "mode": "chat"
+   },
+   {
+    "id": "deep-research-pro-preview-12-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/deepseek-r1-0528-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/deepseek-v3.1-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "deepseek-ai/deepseek-v3.2-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.0-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.0-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-computer-use-preview-10-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash-lite-preview-09-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash-preview-09-2025",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-flash-preview-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-2.5-flash-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-2.5-pro",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-pro-preview-tts",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-2.5-pro-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-3-flash-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3-pro-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3-pro-image-preview",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3-pro-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-flash-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-image-preview",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-flash-lite-image",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-3.1-flash-lite-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-flash-tts-preview",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-3.1-pro-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.1-pro-preview-customtools",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.5-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.5-flash-lite",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.5-transcribe",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gemini-3.5-transcribe-live",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gemini-3.5-transcribe-live-preview",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gemini-3.5-transcribe-preview",
+    "mode": "audio_transcription"
+   },
+   {
+    "id": "gemini-3.6-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.7-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.8-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.8-flash-cyber",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-3.8-flash-lite-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-3.8-flash-tts",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "gemini-embedding-001",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-embedding-2",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-embedding-2-preview",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-flash-experimental",
+    "mode": "embedding"
+   },
+   {
+    "id": "gemini-nano-banana-2.1",
+    "mode": "image_generation"
+   },
+   {
+    "id": "gemini-omni-1.1-flash",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-omni-1.1-flash-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-omni-flash-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemini-robotics-er-1.5-preview",
+    "mode": "chat"
+   },
+   {
+    "id": "gemma-4-26b-a4b-it",
+    "mode": "chat"
+   },
+   {
+    "id": "google/gemma-4-26b-a4b-it-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "jamba-1.5",
+    "mode": "chat"
+   },
+   {
+    "id": "jamba-1.5-large",
+    "mode": "chat"
+   },
+   {
+    "id": "jamba-1.5-large@001",
+    "mode": "chat"
+   },
+   {
+    "id": "jamba-1.5-mini",
+    "mode": "chat"
+   },
+   {
+    "id": "jamba-1.5-mini@001",
+    "mode": "chat"
+   },
+   {
+    "id": "lyria-002",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "lyria-3-clip-preview",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "lyria-3-pro-preview",
+    "mode": "audio_speech"
+   },
+   {
+    "id": "medlm-large",
+    "mode": "chat"
+   },
+   {
+    "id": "medlm-medium",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-3.1-405b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-3.1-70b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-3.1-8b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-3.2-90b-vision-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-3.3-70b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-4-maverick-17b-128e-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-4-maverick-17b-16e-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-4-scout-17b-128e-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama-4-scout-17b-16e-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama3-405b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama3-70b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "meta/llama3-8b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "minimaxai/minimax-m2-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large-2411",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large@2407",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large@2411-001",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-large@latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-3",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-medium-3@001",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-nemo@2407",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-nemo@latest",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-small-2503",
+    "mode": "chat"
+   },
+   {
+    "id": "mistral-small-2503@001",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/codestral-2",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/codestral-2@001",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/mistral-medium-3",
+    "mode": "chat"
+   },
+   {
+    "id": "mistralai/mistral-medium-3@001",
+    "mode": "chat"
+   },
+   {
+    "id": "moonshotai/kimi-k2-thinking-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "multimodalembedding",
+    "mode": "embedding"
+   },
+   {
+    "id": "multimodalembedding@001",
+    "mode": "embedding"
+   },
+   {
+    "id": "openai/gpt-oss-120b-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "openai/gpt-oss-20b-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen/qwen3-235b-a22b-instruct-2507-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen/qwen3-coder-480b-a35b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen/qwen3-next-80b-a3b-instruct-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "qwen/qwen3-next-80b-a3b-thinking-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "text-embedding-004",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-005",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-large-exp-03-07",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-embedding-preview-0409",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-multilingual-embedding-002",
+    "mode": "embedding"
+   },
+   {
+    "id": "text-unicorn",
+    "mode": "completion"
+   },
+   {
+    "id": "text-unicorn@001",
+    "mode": "completion"
+   },
+   {
+    "id": "virtual-try-on-001",
+    "mode": "image_generation"
+   },
+   {
+    "id": "xai/grok-4.1-fast-non-reasoning",
+    "mode": "chat"
+   },
+   {
+    "id": "xai/grok-4.1-fast-reasoning",
+    "mode": "chat"
+   },
+   {
+    "id": "xai/grok-4.20-non-reasoning",
+    "mode": "chat"
+   },
+   {
+    "id": "xai/grok-4.20-reasoning",
+    "mode": "chat"
+   },
+   {
+    "id": "xai/grok-4.3",
+    "mode": "chat"
+   },
+   {
+    "id": "xai/grok-4.6",
+    "mode": "chat"
+   },
+   {
+    "id": "xai/grok-4.7",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/glm-4.7-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/glm-5-maas",
+    "mode": "chat"
+   },
+   {
+    "id": "zai-org/glm-5.2-maas",
+    "mode": "chat"
+   }
+  ]
+ }
+}

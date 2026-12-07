@@ -1,0 +1,161 @@
+{
+  "common": {
+    "language": "שפה"
+  },
+  "auth": {
+    "login": {
+      "title": "כניסה ל-WeaverAI",
+      "docTitle": "כניסה ל-WeaverAI",
+      "loadingOptions": "אפשרויות הכניסה בטעינה...",
+      "signInWithSso": "כניסה עם SSO",
+      "orLocalAccount": "או השתמשו בחשבון מקומי",
+      "username": "שם משתמש",
+      "password": "סיסמה",
+      "signingIn": "מתבצעת כניסה...",
+      "signIn": "כניסה",
+      "signInLocally": "כניסה מקומית",
+      "failed": "הכניסה נכשלה",
+      "noMethods": "לא הוגדרו שיטות כניסה.",
+      "localHint": "הכניסה המקומית משתמשת בחשבון המנהל הראשוני (או במשתמשים אחרים במסד הנתונים של הפלטפורמה). אסימוני הרענון נשמרים עד 24 שעות.",
+      "or": "או",
+      "logoAlt": "WAIP WeaverAI Platform",
+      "byline": "מאת Weaversoft"
+    }
+  },
+  "shell": {
+    "sidebar": {
+      "searchPlaceholder": "חיפוש אפליקציות...",
+      "searchLabel": "חיפוש אפליקציות",
+      "sections": {
+        "cluster": "קלאסטר",
+        "serving": "הגשת מודלים",
+        "apps": "אפליקציות",
+        "skills": "כישורים"
+      },
+      "overview": "סקירה",
+      "sectionOverviewTitle": "סקירת {{section}}",
+      "monitoring": "ניטור",
+      "modelMonitoringTitle": "ניטור מודלים",
+      "modelGallery": "גלריית מודלים",
+      "models": "מודלים",
+      "huggingFace": "HuggingFace",
+      "operator": "Operator",
+      "liteLlm": "LiteLLM",
+      "installed": "מותקנים",
+      "marketplace": "שוק",
+      "sources": "מקורות",
+      "accessUi": "גישה לממשק של {{name}}",
+      "collapseSection": "כיווץ {{section}}",
+      "expandSection": "הרחבת {{section}}",
+      "collapseSidebar": "כיווץ סרגל הצד",
+      "expandSidebar": "הרחבת סרגל הצד",
+      "collapse": "כיווץ",
+      "noApps": "לא נמצאו אפליקציות"
+    },
+    "topbar": {
+      "logoAlt": "הלוגו של WeaverAI",
+      "search": "חיפוש",
+      "searchTitle": "חיפוש (Ctrl/Cmd+F)",
+      "openInNewTab": "פתיחה בלשונית חדשה",
+      "headerSearchPlaceholder": "חיפוש אפליקציות, Pods, מודלים, כישורים…"
+    },
+    "account": {
+      "roleAdmin": "מנהל",
+      "roleViewer": "צופה",
+      "menuLabel": "תפריט חשבון: {{name}} ({{role}})",
+      "menuTitle": "{{name}} ({{role}})",
+      "theme": "ערכת נושא",
+      "themeSystem": "מערכת",
+      "themeLight": "בהירה",
+      "themeDark": "כהה",
+      "design": "עיצוב",
+      "sendFeedback": "שליחת משוב",
+      "management": "ניהול",
+      "logOut": "יציאה",
+      "whatsNew": "מה חדש",
+      "newBadge": "חדש"
+    },
+    "logout": {
+      "title": "לצאת מהמערכת?",
+      "message": "תצטרכו להיכנס שוב כדי לגשת לפלטפורמה.",
+      "confirm": "יציאה",
+      "cancel": "ביטול"
+    },
+    "uiVersion": {
+      "classicTitle": "עיצוב קלאסי (V1)",
+      "modernTitle": "עיצוב חדש (V2)",
+      "groupLabel": "גרסת עיצוב"
+    },
+    "operations": {
+      "uploading": "העלאה",
+      "extracting": "חילוץ",
+      "verifying": "אימות",
+      "finalizing": "סיום",
+      "hide": "הסתרת ההודעה",
+      "failedImport": "ייבוא המודל {{model}} נכשל",
+      "failedImportWithError": "ייבוא המודל <model/> נכשל — <error/>",
+      "progress": "{{phase}} של המודל {{model}}",
+      "progressWithSize": "{{phase}} של המודל {{model}} ({{size}} MiB)",
+      "more": "עוד {{count}}"
+    },
+    "feedback": {
+      "title": "שליחת משוב",
+      "lead": "ספרו לנו מה לתקן או לבנות בהמשך.",
+      "type": "סוג",
+      "types": {
+        "bug": "באג",
+        "idea": "רעיון",
+        "question": "שאלה"
+      },
+      "message": "הודעה",
+      "messagePlaceholder": "מה קרה, או מה תרצו לראות?",
+      "replyEmail": "אימייל לתשובה",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "הזינו כתובת אימייל תקינה.",
+      "emailHint": "נשיב לכתובת הזו.",
+      "includeContext": "לצרף עמוד, גרסה ודפדפן",
+      "includeContextHint": "שולח את נתיב העמוד, גרסת הפלטפורמה והדפדפן שלכם.",
+      "close": "סגירה",
+      "cancel": "ביטול",
+      "send": "שליחה",
+      "sending": "בשליחה...",
+      "sendDisabledTitle": "כתבו הודעה וכתובת אימייל תקינה",
+      "errors": {
+        "rateLimit": "נשלח יותר מדי משוב לאחרונה. נסו שוב מאוחר יותר.",
+        "validation": "בדקו את ההודעה ואת כתובת האימייל.",
+        "server": "השרת לא הצליח לשמור את המשוב. נסו שוב.",
+        "network": "לא ניתן להגיע לשרת. הטקסט נשמר; נסו שוב."
+      },
+      "thanks": "תודה!",
+      "sentConfirmation": "קיבלנו את המשוב שלכם ונחזור אליכם בכתובת <strong>{{email}}</strong>."
+    },
+    "search": {
+      "placeholder": "חיפוש בקלאסטרים, שירותים, מסדי נתונים, מודלים...",
+      "noMatches": "לא נמצאו תוצאות",
+      "types": {
+        "cluster": "קלאסטר",
+        "database": "מסד נתונים",
+        "service": "שירות",
+        "modelDeployment": "פריסת מודל",
+        "serving": "הגשה",
+        "category": "קטגוריה",
+        "component": "רכיב",
+        "skill": "כישור"
+      }
+    },
+    "attention": {
+      "none": "שום דבר לא דורש תשומת לב",
+      "summary_one": "פריט אחד דורש תשומת לב",
+      "summary_two": "שני פריטים דורשים תשומת לב",
+      "summary_other": "{{count}} פריטים דורשים תשומת לב",
+      "heading": "דורש תשומת לב",
+      "empty": "הכול תקין, שום דבר לא דורש תשומת לב.",
+      "ask": "שאלה",
+      "askTitle": "שאלו את העוזר",
+      "askAbout": "שאלו את העוזר על {{title}}",
+      "view": "הצגה",
+      "viewItem": "הצגת {{title}}",
+      "openOverview": "פתיחת הסקירה"
+    }
+  }
+}

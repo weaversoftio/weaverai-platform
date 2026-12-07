@@ -1,0 +1,119 @@
+# ========================================
+# Large binaries & installer artifacts
+# ========================================
+Installation/core/registry/weaverai-installer.sh
+Installation/core/registry/zot-linux-amd64
+Installation/dist/registry/weaverai-installer.sh
+Installation/dist/registry/zot-linux-amd64
+
+# Local install/runtime artifacts
+.zot-bypass-backups/
+# Keycloak OIDC client file written at install time (also matched by *.env)
+Installation/core/keycloak/keycloak-oidc.env
+backend/weaverai.db
+backend/app/gateway/litellm/logos/
+nginx-ssl/
+frontend/selfsigned.crt
+
+
+# ========================================
+# Python
+# ========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+/dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+.venv-fresh/
+.Python
+*.env
+# ========================================
+# Node.js / Frontend
+# ========================================
+node_modules/
+frontend/dist/
+frontend/build/
+.eslintcache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================================
+# Docker
+# ========================================
+*.tar
+docker-compose.override.yml
+
+# ========================================
+# IDE & Editors
+# ========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ========================================
+# OS files
+# ========================================
+.DS_Store
+Thumbs.db
+*.tmp
+
+# ========================================
+# Environment & secrets
+# ========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+certs/**
+
+# Installation/dist: helper scripts are tracked; bundles and the self-extractor are generated
+Installation/dist/*
+!Installation/dist/create_sa.sh
+!Installation/dist/AppsBundle_installer.sh
+Installation/dist/*.tar.gz
+Installation/dist/Installation
+
+playwright-mcp
+
+# Extra local virtualenvs
+.venv*/
+
+# Local MCP client config - holds personal bearer tokens, never commit
+.mcp.json
+
+# ========================================
+# Local junk / accidentally staged
+# ========================================
+# Playwright MCP scratch output
+.playwright-mcp/
+# SQLite databases (runtime state, not source)
+*.db
+# Self-signed certs (generated locally)
+*.crt
+nginx-ssl/
+install_logs.txt
+
+# PR security-scan outputs (ci/security/)
+security-reports/
+.trivy-cache/
+
+# Seed skills are copied here at runtime from Installation/apps/_shared/skills
+Installation/apps/skills/
+
+# Local AI-assistant config
+.claude/
+CLAUDE.local.md

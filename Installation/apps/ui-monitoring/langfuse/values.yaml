@@ -1,0 +1,166 @@
+global:
+  imageRegistry: "weaverai-registry.local"
+  security:
+    allowInsecureImages: true
+
+langfuse:
+  salt:
+    value: "$LANGFUSE_SALT"
+  encryptionKey:
+    value: "$LANGFUSE_ENCRYPTION_KEY"
+  nextauth:
+    # Filled by install pipeline sed from HTTPROUTE_HOSTNAME / BASE_DOMAIN.
+    url: "https://AUTO_REPLACE_HTTPROUTE_HOSTNAME"
+    secret:
+      value: "$LANGFUSE_NEXTAUTH_SECRET"
+
+  ingress:
+    enabled: false
+  
+  image:
+    repository: weaverai-registry.local/langfuse/langfuse
+    tag: 3.147.0
+    pullPolicy: IfNotPresent
+  
+  additionalEnv:
+    - name: REDIS_HOST
+      value: "langfuse-redis-primary"
+    - name: REDIS_PORT
+      value: "6379"
+    - name: LANGFUSE_CSP_RELAX_FRAME_ANCESTORS
+      value: "true"
+    - name: LANGFUSE_CSP_FRAME_ANCESTORS
+      value: "'self' https://weaverai.AUTO_REPLACE_BASE_DOMAIN"
+    - name: CSP_FRAME_ANCESTORS
+      value: "'self' https://weaverai.AUTO_REPLACE_BASE_DOMAIN"
+
+  web:
+    image:
+      repository: weaverai-registry.local/langfuse/langfuse
+      tag: 3.147.0
+      pullPolicy: IfNotPresent
+    service:
+      port: 3300
+      annotations:
+        expose: "true"
+
+  worker:
+    image:
+      repository: weaverai-registry.local/langfuse/langfuse-worker
+      tag: 3.147.0
+      pullPolicy: IfNotPresent
+
+  resources:
+    limits:
+      cpu: "1"
+      memory: "2Gi"
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+
+postgresql:
+  deploy: true
+  image:
+    registry: weaverai-registry.local
+    repository: bitnamilegacy/postgresql
+    tag: 16.4.0
+    pullPolicy: IfNotPresent
+  auth:
+    username: langfuse
+    password: "$LANGFUSE_SERVICES_PASSWORD"
+    database: langfuse
+    postgresPassword: "$LANGFUSE_SERVICES_PASSWORD"
+  primary:
+    resources:
+      limits:
+        cpu: "300m"
+        memory: "256Mi"
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+    persistence:
+      enabled: true
+      size: 1Gi
+
+clickhouse:
+  deploy: true
+  image:
+    registry: weaverai-registry.local
+    repository: bitnamilegacy/clickhouse
+    tag: 24.8.3
+    pullPolicy: IfNotPresent
+  auth:
+    username: langfuse
+    password: "$LANGFUSE_SERVICES_PASSWORD"
+  resourcesPreset: "none"
+  resources:
+    limits:
+      cpu: "1"
+      memory: "1.5Gi"
+    requests:
+      cpu: "200m"
+      memory: "1Gi"
+  persistence:
+    enabled: true
+    size: 2Gi
+  replicaCount: 1
+  zookeeper:
+    image:
+      registry: weaverai-registry.local
+      repository: bitnamilegacy/zookeeper
+      tag: 3.9.3-debian-12-r8
+      pullPolicy: IfNotPresent
+    replicaCount: 1
+    resources:
+      limits:
+        cpu: "200m"
+        memory: "512Mi"
+      requests:
+        cpu: "100m"
+        memory: "256Mi"
+    persistence:
+      enabled: true
+      size: 1Gi
+
+redis:
+  deploy: true
+  port: 6379
+  image:
+    registry: weaverai-registry.local
+    repository: bitnamilegacy/valkey
+    tag: 8.0.2
+    pullPolicy: IfNotPresent
+  auth:
+    password: "$LANGFUSE_SERVICES_PASSWORD"
+  primary:
+    resources:
+      limits:
+        cpu: "100m"
+        memory: "128Mi"
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+    persistence:
+      enabled: true
+      size: 1Gi
+
+s3:
+  deploy: true
+  image:
+    registry: weaverai-registry.local
+    repository: bitnamilegacy/minio
+    tag: 2024.9.22
+    pullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+  auth:
+    rootUser: minio
+    rootPassword: "$LANGFUSE_SERVICES_PASSWORD"
+  persistence:
+    enabled: true
+    size: 2Gi

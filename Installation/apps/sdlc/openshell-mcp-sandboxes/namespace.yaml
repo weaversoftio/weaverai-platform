@@ -1,0 +1,20 @@
+# The OpenShell gateway namespace. Pod Security `baseline`, not `restricted`: the gateway chart's certgen Job and
+# StatefulSet do not meet `restricted` in 0.1.2 (upstream #3215; WAIP staging finding 4). `warn`/`audit` stay at
+# `restricted` so the gap stays visible.
+# Placement of the gateway pod (GATEWAY_NODE_SELECTOR / GATEWAY_TOLERATIONS): read by the API server's PodNodeSelector
+# and PodTolerationRestriction admission plugins; empty and [] (the defaults) place nothing.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: $NAMESPACE
+  annotations:
+    scheduler.alpha.kubernetes.io/node-selector: "$GATEWAY_NODE_SELECTOR"
+    scheduler.alpha.kubernetes.io/defaultTolerations: '$GATEWAY_TOLERATIONS'
+  labels:
+    app.kubernetes.io/part-of: openshell
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: latest

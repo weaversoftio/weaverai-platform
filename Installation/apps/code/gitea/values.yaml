@@ -1,0 +1,91 @@
+global:
+  imageRegistry: weaverai-registry.local
+  # Map public hostnames to Gateway VIP when in-cluster DNS cannot resolve them (Keycloak OIDC discovery).
+  hostAliases:
+    - ip: "$GATEWAY_LB_IP"
+      hostnames:
+        - "$HTTPROUTE_HOSTNAME"
+        - "$KEYCLOAK_AUTH_HOSTNAME"
+
+image:
+  registry: weaverai-registry.local
+  repository: gitea/gitea
+  tag: "1.25.5"
+  rootless: true
+  pullPolicy: IfNotPresent
+
+service:
+  http:
+    type: ClusterIP
+    port: 3000
+    clusterIP: ""
+  ssh:
+    type: ClusterIP
+    port: 22
+
+ingress:
+  enabled: false
+
+persistence:
+  enabled: true
+  create: true
+  mount: true
+  size: 20Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClass: null
+
+gitea:
+  admin:
+    username: gitea_admin
+    password: "$GITEA_ADMIN_PASSWORD"
+    email: "admin@AUTO_REPLACE_HOSTNAME"
+
+  config:
+    server:
+      DOMAIN: AUTO_REPLACE_HOSTNAME
+      ROOT_URL: "https://AUTO_REPLACE_HOSTNAME"
+      DISABLE_SSH: true
+    database:
+      DB_TYPE: sqlite3
+    session:
+      PROVIDER: memory
+    cache:
+      ADAPTER: memory
+    queue:
+      TYPE: level
+    # Without this, Actions workflow runs are created but never scheduled --
+    # agent-built apps' CI silently queues forever with no way to build/deploy.
+    # See act-runner.yaml for the runner that actually executes these runs.
+    actions:
+      ENABLED: true
+      DEFAULT_ACTIONS_URL: github
+    service:
+      DISABLE_REGISTRATION: true
+      SHOW_REGISTRATION_BUTTON: false
+      ALLOW_ONLY_EXTERNAL_REGISTRATION: false
+      REQUIRE_SIGNIN_VIEW: true
+    oauth2_client:
+      ENABLE_AUTO_REGISTRATION: true
+      ACCOUNT_LINKING: auto
+      USERNAME: preferred_username
+      OPENID_CONNECT_SCOPES: profile email
+  # OAuth source is wired at install when Keycloak returns credentials (see pipeline.yaml).
+  oauth:
+    - name: keycloak
+      provider: openidConnect
+      existingSecret: gitea-oauth-keycloak
+      autoDiscoverUrl: "$GATEWAY_SCHEME://$KEYCLOAK_AUTH_HOSTNAME/realms/$KEYCLOAK_REALM/.well-known/openid-configuration"
+
+# Disable bundled databases — using SQLite for a lightweight single-node setup
+postgresql-ha:
+  enabled: false
+
+postgresql:
+  enabled: false
+
+valkey-cluster:
+  enabled: false
+
+valkey:
+  enabled: false

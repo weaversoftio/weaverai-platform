@@ -1,0 +1,44 @@
+# Open Terminal (terminals Helm chart 0.5.0) — WeaverAI catalog defaults
+# Upstream: https://github.com/open-webui/helm-charts/tree/main/charts/terminals
+
+enabled: true
+
+# Stable service names: open-terminal-orchestrator, open-terminal-operator
+fullnameOverride: "open-terminal"
+
+# Leave empty to auto-generate a random 32-char key (stored in open-terminal-api-key secret)
+apiKey: "$TERMINALS_API_KEY"
+
+crd:
+  install: true
+
+terminalDefaults:
+  persistence:
+    enabled: true
+    size: "2Gi"
+    storageClass: ""
+
+operator:
+  image:
+    repository: weaverai-registry.local/open-webui/terminals-operator
+    tag: "0.2.0"
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+
+orchestrator:
+  image:
+    repository: weaverai-registry.local/open-webui/terminals
+    tag: "0.2.0"
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8080
+    containerPort: 8080
+  backend: kubernetes-operator
+  terminalImage: "weaverai-registry.local/open-webui/open-terminal:0.11.34-slim"
+  terminalImagePullPolicy: IfNotPresent
+  idleTimeoutMinutes: 30
+
+networkPolicy:
+  enabled: false

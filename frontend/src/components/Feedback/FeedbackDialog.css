@@ -1,0 +1,125 @@
+.feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5); /* theme-static: modal scrim */
+}
+
+.feedback-dialog {
+  width: 460px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.feedback-dialog h3 {
+  margin: 0 0 4px;
+}
+
+.feedback-subtitle {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.feedback-dialog label {
+  display: block;
+  margin: 12px 0 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.feedback-dialog select,
+.feedback-dialog textarea,
+.feedback-dialog input[type='email'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.feedback-dialog select:focus,
+.feedback-dialog textarea:focus,
+.feedback-dialog input[type='email']:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-focus-ring, rgba(0, 120, 212, 0.25)); /* theme-static: focus ring */
+}
+
+.feedback-dialog textarea {
+  resize: vertical;
+}
+
+.feedback-count {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: end;
+}
+
+.feedback-count--warn {
+  color: var(--warning-fg);
+}
+
+.feedback-hint,
+.feedback-field-error {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.feedback-hint {
+  color: var(--text-muted);
+}
+
+.feedback-hint--check {
+  margin-top: 2px;
+  padding-inline-start: 24px;
+}
+
+.feedback-field-error {
+  color: var(--danger-fg, #ef4444);
+}
+
+.feedback-done {
+  text-align: center;
+}
+
+.feedback-done-icon {
+  display: block;
+  margin: 4px auto 8px;
+}
+
+.feedback-dialog .feedback-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.feedback-error {
+  margin-top: 10px;
+  color: var(--danger-fg, #ef4444);
+  font-size: 13px;
+}
+
+.feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

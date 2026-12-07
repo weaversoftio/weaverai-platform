@@ -1,0 +1,151 @@
+# AppPilot CI — image build (kaniko) + platform deploy.
+#
+# Rules for clusters without internet egress (do NOT violate):
+# - Image build happens ONLY via kaniko + the app Dockerfile (runs-on: kaniko).
+# - NEVER add actions/setup-node, npm install, or npm run build as workflow steps —
+#   the runner cannot download Node from the internet and will hang forever.
+# - NEVER switch Dockerfile FROM lines to docker.io / node:*-alpine / nginx:alpine;
+#   use the seeded weaverai-registry.local bases.
+# - Prefer editing app source (src/, package.json). Leave this workflow alone unless
+#   you are fixing registry/deploy secrets wiring.
+#
+# Sibling file build.yml is an identical push pipeline (agents often look for
+# "build.yml"). concurrency below ensures only one of the two runs to completion.
+name: build
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: apppilot-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # kaniko: daemonless image build. The runner's k8s executor runs with
+    # privileged=false, so there's no docker daemon for a plain `docker build`/
+    # `docker push` — see gitea-runner/values.yaml's runner labels.
+    runs-on: kaniko
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and push image
+        env:
+          # REGISTRY_* secrets are set by apppilot app_create. Prefer B64
+          # dockerconfig so kaniko auth cannot break on shell/JSON escaping.
+          REGISTRY_HOST: ${{ secrets.REGISTRY_HOST }}
+          REGISTRY_DOCKERCONFIG_B64: ${{ secrets.REGISTRY_DOCKERCONFIG_B64 }}
+          REGISTRY_DOCKERCONFIG: ${{ secrets.REGISTRY_DOCKERCONFIG }}
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${REGISTRY_HOST:?REGISTRY_HOST secret is empty}"
+          IMAGE="${REGISTRY_HOST}/apps/${{ github.event.repository.name }}:${{ github.sha }}"
+          mkdir -p /kaniko/.docker
+          if [ -n "${REGISTRY_DOCKERCONFIG_B64:-}" ]; then
+            echo "$REGISTRY_DOCKERCONFIG_B64" | base64 -d > /kaniko/.docker/config.json
+          elif [ -n "${REGISTRY_DOCKERCONFIG:-}" ]; then
+            printf '%s' "$REGISTRY_DOCKERCONFIG" > /kaniko/.docker/config.json
+          else
+            : "${REGISTRY_USERNAME:?REGISTRY_USERNAME secret is empty}"
+            : "${REGISTRY_PASSWORD:?REGISTRY_PASSWORD secret is empty}"
+            AUTH="$(printf '%s:%s' "$REGISTRY_USERNAME" "$REGISTRY_PASSWORD" | base64 | tr -d '\n')"
+            printf '{"auths":{"%s":{"username":"%s","password":"%s","auth":"%s"},"https://%s":{"username":"%s","password":"%s","auth":"%s"}}}' \
+              "$REGISTRY_HOST" "$REGISTRY_USERNAME" "$REGISTRY_PASSWORD" "$AUTH" \
+              "$REGISTRY_HOST" "$REGISTRY_USERNAME" "$REGISTRY_PASSWORD" "$AUTH" \
+              > /kaniko/.docker/config.json
+          fi
+          echo "Building then pushing ${IMAGE} (dockerconfig bytes=$(wc -c < /kaniko/.docker/config.json))"
+          echo "NOTE: 'Pushing' below is kaniko's destination line — the tag is only published if the Dockerfile build succeeds."
+          export DOCKER_CONFIG=/kaniko/.docker
+          /kaniko/executor \
+            --context "dir://$(pwd)" \
+            --dockerfile Dockerfile \
+            --destination "$IMAGE" \
+            --skip-tls-verify \
+            --insecure \
+            --insecure-pull
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install / upgrade on WeaverAI Platform (AppPilot)
+        env:
+          # Written by app_create from the AppPilot pod's WAIP_BASE_URL so CI
+          # hits the same backend the MCP talks to.
+          WAIP_BASE_URL: ${{ secrets.WAIP_BASE_URL }}
+        run: |
+          set -euo pipefail
+          WAIP="${WAIP_BASE_URL:-http://weaverai-platform-backend.platform.svc:9000}"
+          NAME="${{ github.event.repository.name }}"
+          AUTH="Authorization: Bearer ${{ secrets.WAIP_TOKEN }}"
+          # NAMESPACE is forced server-side by /api/apppilot — do NOT send it.
+          # Extra keys outside the allowlist are rejected.
+          BODY="{\"variables\": {\"IMAGE_TAG\": \"${{ github.sha }}\"}}"
+          UPGRADE_BODY="{\"reinstall_upgrade\": true, \"variables\": {\"IMAGE_TAG\": \"${{ github.sha }}\"}}"
+
+          # Clear a stuck prior install so AppPilot can accept this deploy
+          # (otherwise we get 400 "Installation already in progress").
+          curl -sS -o /dev/null -X POST "$WAIP/api/apppilot/apps/$NAME/clear-installation-state" \
+            -H "$AUTH" || true
+
+          # App either doesn't exist yet (first push -> plain install; reinstall_upgrade=true
+          # 400s here) or already exists (every later push -> reinstall_upgrade=true required;
+          # plain install 400s with "already installed"). These two checks are mutually exclusive,
+          # so try the upgrade path first and fall back to plain install on 400.
+          STATUS=$(curl -sS -o /tmp/install_resp.json -w "%{http_code}" -X POST "$WAIP/api/apppilot/apps/$NAME/install" \
+            -H "$AUTH" \
+            -H "Content-Type: application/json" \
+            -d "$UPGRADE_BODY")
+
+          if [ "$STATUS" = "400" ]; then
+            echo "Upgrade path rejected — clearing state and trying plain install"
+            curl -sS -o /dev/null -X POST "$WAIP/api/apppilot/apps/$NAME/clear-installation-state" \
+              -H "$AUTH" || true
+            STATUS=$(curl -sS -o /tmp/install_resp.json -w "%{http_code}" -X POST "$WAIP/api/apppilot/apps/$NAME/install" \
+              -H "$AUTH" \
+              -H "Content-Type: application/json" \
+              -d "$BODY")
+          fi
+
+          cat /tmp/install_resp.json
+          if [ "$STATUS" -ge 300 ]; then
+            echo "install call failed with status $STATUS"
+            exit 1
+          fi
+
+          # Wait until AppPilot shows the install as completed (not just started).
+          # Keep python helpers as one-liners — multiline python3 -c "..." breaks
+          # Gitea Actions YAML parsing (workflow is silently ignored).
+          echo "Waiting for AppPilot install to complete..."
+          LAST_LOG_LEN=0
+          for i in $(seq 1 60); do
+            curl -sS -o /tmp/status.json -H "$AUTH" "$WAIP/api/apppilot/apps/$NAME/installation-status" || true
+            STATE=$(python3 -c "import json; d=json.load(open('/tmp/status.json')); print((d.get('state') or d.get('installation_state') or d.get('status') or '').lower())" 2>/dev/null || echo "")
+            # Stream only new log bytes since last poll so CI shows helm output live.
+            export LAST_LOG_LEN
+            python3 -c "import json,os; logs=json.load(open('/tmp/status.json')).get('logs') or ''; start=int(os.environ.get('LAST_LOG_LEN') or 0); print(logs[start:], end=''); open('/tmp/log_len.txt','w').write(str(len(logs)))" 2>/dev/null || true
+            LAST_LOG_LEN=$(cat /tmp/log_len.txt 2>/dev/null || echo "$LAST_LOG_LEN")
+            echo "poll $i state=$STATE"
+            if [ "$STATE" = "completed" ] || [ "$STATE" = "installed" ]; then
+              echo "AppPilot install completed"
+              curl -sS -H "$AUTH" "$WAIP/api/apppilot/apps/$NAME/installation-logs" \
+                | python3 -c "import json,sys; print(json.load(sys.stdin).get('logs') or '')" || true
+              exit 0
+            fi
+            if [ "$STATE" = "failed" ]; then
+              echo "AppPilot install failed"
+              curl -sS -H "$AUTH" "$WAIP/api/apppilot/apps/$NAME/installation-logs" \
+                | python3 -c "import json,sys; print(json.load(sys.stdin).get('logs') or '')" || true
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "Timed out waiting for AppPilot install"
+          curl -sS -H "$AUTH" "$WAIP/api/apppilot/apps/$NAME/installation-logs" \
+            | python3 -c "import json,sys; print(json.load(sys.stdin).get('logs') or '')" || true
+          cat /tmp/status.json || true
+          exit 1

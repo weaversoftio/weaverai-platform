@@ -1,0 +1,121 @@
+image:
+  repository: "weaverai-registry.local/weaversoftio/dcs"
+  tag: "dev"
+  pullPolicy: "Always"
+  pullSecrets: []
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 3050
+  annotations: {}
+
+podAnnotations: {}
+podLabels: {}
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+securityContext:
+  enabled: true
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+
+containerSecurityContext:
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+affinity: {}
+tolerations: []
+
+env:
+  config:
+    APPEND_SLASH: True
+    PYTHONUNBUFFERED: 1
+    REACT_APP_API_URL: "http://<Change_ME>:8000"
+    NODE_ENV: production
+    REACT_APP_GOOGLE_LOGIN_ENABLED: "true"
+    REACT_APP_GOOGLE_CLIENT_ID: "723286383332-tiq85a31k3v6rdvnvrigt679hjp3hkv7.apps.googleusercontent.com"
+    REACT_APP_STORAGE_TAB: "false"
+
+envFrom: []
+
+config:
+  enabled: false
+  data: {}
+
+serviceAccount:
+  name: ""
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: 3050
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+readinessProbe: {}
+startupProbe: {}
+
+lifecycle: {}
+
+initContainers:
+  - name: init
+    image: "weaverai-registry.local/weaversoftio/dcs:dev"
+    imagePullPolicy: "Always"
+    command: ["/bin/sh", "-c", "/start.sh"]
+    env:
+      - name: TEMPLATE_FILE
+        value: "/usr/share/nginx/html/runtime.template.js"
+      - name: OUTPUT_FILE
+        value: "/config/runtime.js"
+      - name: RUN_NGINX
+        value: "false"
+      - name: REACT_APP_API_URL
+        value: "http://<Change_ME>:8000"
+      - name: REACT_APP_GOOGLE_LOGIN_ENABLED
+        value: "true"
+      - name: REACT_APP_GOOGLE_CLIENT_ID
+        value: "723286383332-tiq85a31k3v6rdvnvrigt679hjp3hkv7.apps.googleusercontent.com"
+      - name: REACT_APP_STORAGE_TAB
+        value: "false"
+    volumeMounts:
+      - name: runtime-config
+        mountPath: /config
+
+volumes:
+  - name: tmp
+    emptyDir: {}
+
+volumeMounts:
+  - name: tmp
+    mountPath: /tmp
+
+extraVolumes:
+  - name: nginx-cache
+    emptyDir: {}
+  - name: nginx-run
+    emptyDir: {}
+  - name: runtime-config
+    emptyDir: {}
+
+extraVolumeMounts:
+  - name: nginx-cache
+    mountPath: /var/cache/nginx
+  - name: nginx-run
+    mountPath: /var/run
+  - name: runtime-config
+    mountPath: /usr/share/nginx/html/runtime.js
+    subPath: runtime.js

@@ -1,0 +1,294 @@
+.bk-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  box-shadow: 0 1px 3px var(--shadow-sm);
+  overflow-x: auto; /* wide tables scroll within the panel instead of overflowing */
+}
+
+.bk-h2 {
+  margin: 0 0 14px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bk-panel-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bk-panel-header-row .bk-h2 {
+  flex: 1;
+}
+
+.bk-caps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.bk-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.bk-pill-on {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.bk-pill-on::before {
+  background: var(--success-fg);
+}
+.bk-pill-off {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.bk-pill-off::before {
+  background: var(--danger-fg);
+}
+
+.bk-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+/* line buttons up with inputs inside form rows */
+.bk-form-row .btn {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bk-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+.bk-form-grid .btn {
+  grid-column: 1 / -1;
+}
+
+.bk-input {
+  height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 160px;
+}
+.bk-input:hover {
+  border-color: var(--border-strong);
+}
+.bk-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+  outline: none;
+}
+
+.bk-import-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bk-hint,
+.bk-muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.bk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.bk-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border);
+}
+.bk-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.bk-mono,
+.bk-table code {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+}
+
+.bk-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.bk-loading {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
+.btn-link:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+.btn-link-danger {
+  color: var(--danger-fg);
+}
+.btn-link-danger:disabled {
+  color: var(--danger-border);
+}
+
+.bk-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.bk-status-ok {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.bk-status-fail {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.bk-status-partial {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.bk-status-running {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.bk-status-pending {
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+
+.bk-success {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border: 1px solid var(--success-border);
+  border-left: 4px solid var(--success-fg);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.bk-warning {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border: 1px solid var(--warning-border);
+  border-left: 4px solid var(--warning-border);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Disabled import labels (file-input buttons can't use :disabled). */
+.btn-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.bk-details {
+  margin-top: 14px;
+}
+.bk-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 14px;
+}
+.bk-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* Inline dump-target config panel mounted under the target picker. */
+.bk-dump-config:not(:empty) {
+  margin-top: 12px;
+}
+
+/* --- Dump/Restore error text + per-database modal --- */
+.bk-err-text {
+  font-size: 12px;
+  color: var(--danger-fg);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.bk-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.bk-modal {
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  padding: 20px;
+  width: 720px;
+  max-width: 92vw;
+  max-height: 86vh;
+  overflow: auto;
+  box-shadow: 0 10px 40px var(--shadow-md);
+}
+.bk-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}

@@ -1,0 +1,112 @@
+# Values for the nyxus chart 0.8.0 on a WAIP install. Pipeline vars ($UPPER) are substituted by the
+# install engine. Every image is inline so the WAIP bundler mirrors it into Zot.
+# 0.6.0: the controller reads its env from the existing Secret nyxus-env (no longer rendered by the chart,
+# plan §11.10 A2); nyxus-api signs users in with the platform Keycloak (P3); default-deny NetworkPolicies (§7.7).
+image:
+  repository: weaverai-registry.local/nyxus
+  tag: "20261006-fe4"
+  pullPolicy: IfNotPresent
+
+context: waip       # nyxus-api's CSP frame-ancestors is nyxusApi.frameAncestors (the exact WAIP origin)
+
+controller:
+  existingSecret: nyxus-env
+  interval: 60
+  resources:
+    requests: {cpu: 250m, memory: 512Mi}
+    limits: {cpu: "2", memory: 2Gi}
+  # Optional: pin the controller to the node that can attach its single-replica workspace volume,
+  # e.g. {kubernetes.io/hostname: <node-name>}.
+  nodeSelector: {}
+
+workspace:
+  size: 5Gi
+  storageClass: "$STORAGE_CLASS"
+
+sandbox:
+  backend: openshell            # ADR-024 (the default since 0.5.0)
+  namespace: "$SANDBOX_NAMESPACE"
+  runtimeClassName: "$SANDBOX_RUNTIME_CLASS"
+  maxPods: 10                   # tickets at once: 2 pods + 1 workspace PVC each in openshell mode
+
+# The OpenShell backend. The gateway comes from the OpenShell component (install it first); the chart's bootstrap
+# Job (pre-install/pre-upgrade hook) creates the Keycloak client, both Secrets and the workspace. Nothing secret here.
+openshell:
+  endpoint: openshell.openshell.svc:8080
+  gatewayNamespace: openshell
+  workspace: nyxus
+  # The sandbox image, by digest (tags are refused). Built from weaverai-nyxus/deploy/sandbox-image/Dockerfile.
+  image: weaverai-registry.local/nyxus-sandbox@sha256:4a9dd0973e68b702cf1dcddf209bd2c3218e7206a8e2886335e62d0df12a8427
+  resources: {cpuMillis: 500, memoryMi: 1024, ephemeralStorageMi: 2048}
+  workspaceSizeGi: 2            # = the OpenShell component's server.workspaceDefaultStorageSize
+  oidc:
+    issuer: "$KEYCLOAK_ISSUER_URL"
+    clientId: nyxus-controller
+    audience: openshell
+  keycloak:
+    namespace: platform
+    service: keycloak
+    realm: weaverai
+  bootstrap:
+    enabled: true
+    clientId: nyxus-bootstrap   # the admin identity (disabled between hook runs); the controller never is
+    uninstall: true             # pre-delete hook: disable both clients, remove the membership, delete the copies
+  calicoSupervisorEgressDeny:
+    enabled: true               # WAIP runs Calico with calico-apiserver (projectcalico.org/v3)
+
+# Identity (P3): the platform Keycloak, realm weaverai. The client, roles, groups and one-time-code flow were made by
+# weaverai-nyxus/deploy/keycloak/nyxus_identity.py; the client key Secret <release>-nyxus-api-oidc-client already exists
+# (the key Job never overwrites it).
+keycloak:
+  provision: false
+  realm: weaverai
+  external:
+    issuerUrl: "$KEYCLOAK_ISSUER_URL"
+    clientId: nyxus
+    clientKey: {existingSecret: "", key: client.key}
+
+# One-time-code ACR, the SAME set in both (the chart refuses different sets). ["2"] since 2026-10-05 (user go).
+controllerIdp:
+  mfaAcr: ["2"]
+
+nyxusApi:
+  publicOrigin: "https://$HTTPROUTE_HOSTNAME"
+  idp:
+    mfaAcr: ["2"]
+  # Allow iframe from the Platform UI.
+  frameAncestors: "https://weaverai.platform.example.com"
+  trustedProxyCidrs: ["192.168.0.0/16"]    # the Calico pod pool: the platform gateway pods
+  giteaUrl: "$GITEA_URL"                   # 0.7.0: GET /config reports it, so the UI links to Gitea
+  store:
+    size: 1Gi
+    storageClass: "$STORAGE_CLASS"
+
+# Default-deny NetworkPolicies. Gitea, LiteLLM and the Keycloak issuer are reached through the platform gateway
+# (public URLs, which resolve in-cluster to the platform's public IP 203.0.113.10: hairpin through the edge, so that
+# /32 is allowed too); the OpenShell bootstrap also uses the in-cluster Keycloak Service (pod port 8080).
+networkPolicy:
+  ingress:
+    gateway: {namespace: platform, podLabels: {app.kubernetes.io/name: nginx-gateway-fabric}}
+  egress:
+    gitea: {namespace: platform, podLabels: {app.kubernetes.io/name: nginx-gateway-fabric}, cidrs: [203.0.113.10/32], ports: [443]}
+    litellm: {namespace: platform, podLabels: {app.kubernetes.io/name: nginx-gateway-fabric}, cidrs: [203.0.113.10/32], ports: [443]}
+    kubernetesApi: {cidrs: [192.0.2.20/32], ports: [6443]}
+    keycloak: {namespace: platform, podLabels: {app.kubernetes.io/name: nginx-gateway-fabric}, cidrs: [203.0.113.10/32], ports: [443]}
+    openshellOidc: {namespace: platform, cidrs: [203.0.113.10/32], ports: [443, 8080]}
+
+# Not read by the chart: full image references for the WAIP bundler's image sweep.
+waipMirror:
+  images:
+    - weaverai-registry.local/nyxus-sandbox:20260929-s1@sha256:4a9dd0973e68b702cf1dcddf209bd2c3218e7206a8e2886335e62d0df12a8427
+    # Chart 0.8.0 values.images (digest-pinned, no tags): the bundled OpenShell gateway and the supervisor, sandbox
+    # runtime, agent-sandbox controller, cosign and the agent-memory images the chart lists.
+    - ghcr.io/nvidia/openshell/gateway@sha256:2fe4dad9118e14ab80a8258b545ea6e6cd74c3469e24ad4e6610f964d98913a2
+    - ghcr.io/nvidia/openshell/supervisor@sha256:d7b5264bb6bc56f4796e6fa3617b8e4a8d785be0b7293542efd8cc250b0fb67a
+    - ghcr.io/nvidia/openshell/sandbox@sha256:bf4797b6c511f2d8ba02955dbba4bf76c1f0dd6d83531420c5408d5f1fb9d72f
+    - registry.k8s.io/agent-sandbox/agent-sandbox-controller@sha256:c241245d7ff0068784ec0423f35efeb77c70ab08592533ca5b0cd7c36f8b2020
+    - docker.io/agentmemory/memory-core@sha256:338847edc6464ed20a5f2a936ca2efa7fc71e188410836ebe9a711c1bc53fe84
+    - docker.io/agentmemory/memory-hub@sha256:070cb868ac41e7d4e5634800e6e4ddbfcb9d917e57c89fe564549e6c481354b2
+    - ghcr.io/sigstore/cosign/cosign@sha256:9e5c2f2edc34351160407ca3416c61855bdf9403c3c5936e0f0be7fc261611b8
+
+service:
+  port: 8088

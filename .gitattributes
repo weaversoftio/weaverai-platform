@@ -1,0 +1,11 @@
+# Store text with LF line endings so shell scripts and YAML work on Linux.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+# Binary assets
+*.tgz binary
+*.tar.gz binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.svg text eol=lf

@@ -1,0 +1,30 @@
+# Image registry configuration - use local registry
+controller:
+  image:
+    repository: weaverai-registry.local/metallb/controller
+    tag: v0.15.2
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+    - key: node-role.kubernetes.io/master
+      operator: Exists
+      effect: NoSchedule
+
+speaker:
+  image:
+    repository: weaverai-registry.local/metallb/speaker
+    tag: v0.15.2
+  priorityClassName: system-node-critical
+  ignoreExcludeLB: true
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+    - key: node-role.kubernetes.io/master
+      operator: Exists
+      effect: NoSchedule
+  frr:
+    image:
+      repository: weaverai-registry.local/frrouting/frr
+      tag: 9.1.0

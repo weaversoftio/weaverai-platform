@@ -1,0 +1,47 @@
+# Build context is the repo root (backend/Dockerfile copies backend/ and mcp/).
+# Docker only reads THIS file for root-context builds - backend/.dockerignore is ignored.
+
+# Secrets and local runtime state - must never reach an image
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.pem
+**/*.key
+**/id_rsa*
+**/id_ed25519*
+**/kubeconfig*
+.mcp.json
+backend/data
+**/weaverai.db
+
+# Local environments, caches and build output
+**/.venv*
+**/.venv-test*
+**/venv
+**/ENV
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.cache
+**/node_modules
+**/.eslintcache
+**/*.log
+**/sales-funnel*
+
+# Not needed at runtime
+.git
+.github
+**/CLAUDE.md
+**/AGENTS.md
+.claude
+.agents
+docs
+Installation/dist
+backend/tests
+mcp/tests
+frontend/src/**/*.test.*

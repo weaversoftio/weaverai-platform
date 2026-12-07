@@ -1,0 +1,34 @@
+# Backend tooling config. See backend/README.md for the developer workflow.
+#
+# The type checker is the guardrail that stops an agent silently breaking the
+# API: a pydantic model change that breaks a call site becomes a `mypy app`
+# error before it ever hits runtime.
+#
+# It is intentionally tuned to PASS on today's code (lenient) so it is a real
+# gate from day one instead of a wall of pre-existing red. Tighten
+# incrementally (e.g. flip `disallow_untyped_defs` per-module) as coverage
+# improves.
+
+[tool.mypy]
+python_version = "3.11"
+files = ["app"]
+
+# Third-party libs (kubernetes, boto3, jose, ...) ship without type stubs.
+# Don't fail on their missing types — we care about OUR code's contracts.
+ignore_missing_imports = true
+
+# Keep the signal high and the noise low for the initial rollout.
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+# Not yet: enabling these would flag most of the existing untyped bodies.
+# Turn on per-module (see [[tool.mypy.overrides]]) as files get typed.
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = false
+
+# Tests exercise internals loosely; don't gate them on strict typing.
+[[tool.mypy.overrides]]
+module = "tests.*"
+ignore_errors = true

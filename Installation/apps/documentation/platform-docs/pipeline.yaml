@@ -1,0 +1,46 @@
+description: "WeaverAI Platform documentation site — static, searchable rendering of the repo's docs/ tree."
+
+app_name: "Platform Docs"
+
+version: "0.1.3"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Release name for the platform docs site"
+    default: "platform-docs"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where the docs site will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by the docs site HTTPRoute"
+    default: "docs.example.com"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: "platform-docs-0.1.3.tgz"
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

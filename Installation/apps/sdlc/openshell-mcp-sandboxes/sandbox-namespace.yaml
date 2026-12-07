@@ -1,0 +1,14 @@
+# The MCP sandbox namespace: where this gateway creates the sandboxes the OpenShell MCP asks for. Pod Security
+# `restricted`. Owned by this component only (NYXUS never uses it).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: $SANDBOX_NAMESPACE
+  labels:
+    app.kubernetes.io/part-of: openshell-mcp-sandboxes
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: latest

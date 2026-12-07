@@ -1,0 +1,97 @@
+description: "NVIDIA OpenShell — the sandbox gateway NYXUS runs every agent command and test in (one Landlock + seccomp + supervisor-mediated-network sandbox per ticket). Installs the Agent Sandbox v1.0.4 CRD and controller (cluster-scoped) and the OpenShell 0.1.2 gateway (TLS + mTLS + Keycloak OIDC, telemetry off). Needs Calico, nodes with kernel >= 6.2 and Landlock, and Keycloak. Install it BEFORE NYXUS."
+
+app_name: "OpenShell"
+
+version: "0.1.2"
+
+has_ui: false
+
+# Infrastructure for NYXUS only; installed on purpose, never by the common bootstrap.
+auto_install: false
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name of the gateway (the NYXUS component expects openshell)"
+    default: "openshell"
+    required: true
+  NAMESPACE:
+    description: "Namespace of the gateway (Pod Security baseline; the NYXUS component expects openshell)"
+    default: "openshell"
+    required: true
+  KEYCLOAK_ISSUER_URL:
+    description: "OIDC issuer the gateway trusts: the public Keycloak realm URL (must equal the NYXUS component's KEYCLOAK_ISSUER_URL)"
+    default: "https://auth.platform.example.com/realms/weaverai"
+    required: true
+  SANDBOX_NAMESPACE:
+    description: "Namespace for the sandboxes (owned by the NYXUS release; created here because the gateway chart needs it)"
+    default: "nyxus-sandbox"
+    required: true
+  STORAGE_CLASS:
+    description: "Storage class for the per-sandbox workspace PVCs (empty = cluster default)"
+    default: ""
+    required: false
+  NYXUS_RELEASE:
+    description: "Helm release name of NYXUS (it adopts the sandbox namespace on install)"
+    default: "nyxus"
+    required: true
+  NYXUS_NAMESPACE:
+    description: "Namespace of the NYXUS release"
+    default: "nyxus"
+    required: true
+  MCP_NAMESPACE:
+    description: "Namespace of the MCP Store servers; its openshell-mcp pod may reach the gateway (nothing else there may)"
+    default: "mcps"
+    required: true
+  GATEWAY_NODE_SELECTOR:
+    description: "Node for the gateway pod as key=value[,key=value] (e.g. the NYXUS dedicated node nyxus.example.com/node=nyxus); empty = any node. Needs the API server's PodNodeSelector admission plugin"
+    default: ""
+    required: false
+  GATEWAY_TOLERATIONS:
+    description: "Tolerations of the gateway pod as a JSON list (e.g. the dedicated node's taint); [] = none. Needs the API server's PodTolerationRestriction admission plugin"
+    default: "[]"
+    required: false
+
+install:
+  # 1. Gateway namespace at Pod Security baseline (upstream #3215: certgen + StatefulSet are not `restricted`).
+  - task: apply_yaml
+    file: namespace.yaml
+
+  # 2. The sandbox namespace: the gateway chart renders its sandbox ServiceAccount/Role/NetworkPolicy into it.
+  #    Carries the nyxus release's Helm ownership, so that release adopts it.
+  - task: apply_yaml
+    file: sandbox-namespace.yaml
+
+  # 3. Agent Sandbox v1.0.4: CRD sandboxes.agents.x-k8s.io + controller (image by digest from Zot, hardened).
+  - task: apply_yaml
+    file: agent-sandbox-v1.0.4.yaml
+
+  - task: rollout
+    deployment: agent-sandbox-controller
+    namespace: agent-sandbox-system
+    timeout: 300s
+
+  # 4. The gateway (vendored chart, never fetched from the internet).
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 10m
+
+  - task: rollout
+    statefulset: openshell
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  # 5. Only the gateway's real clients reach it (the NYXUS release, sandbox supervisors, its peers, the OpenShell MCP), port 8080.
+  - task: apply_yaml
+    file: networkpolicy.yaml
+
+# Uninstall NYXUS FIRST (its release owns the sandbox namespace and the sandboxes in it). The Agent Sandbox
+# CRD and controller are cluster-scoped and left in place on purpose (deleting the CRD deletes every Sandbox object);
+# remove them by hand with `kubectl delete -f agent-sandbox-v1.0.4.yaml` when nothing else uses them.
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

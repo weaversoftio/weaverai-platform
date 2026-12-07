@@ -1,0 +1,458 @@
+/*
+ * Skills section styles. All colours come from styles/tokens.css — never
+ * literal hex, so light/dark both work.
+ *
+ * The button/modal/skeleton classes at the bottom are redeclared here rather
+ * than imported: they are global class names but live inside each MCP page's
+ * colocated stylesheet, so a Skills page that doesn't import an MCP CSS file
+ * would otherwise render browser-default buttons. Promoting them into
+ * styles/main.css is worth doing, but it touches three shipped pages and
+ * belongs in its own change.
+ */
+
+.skills-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* --- tabs --- */
+
+.skills-tab-bar {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.skills-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.skills-tab:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.skills-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.skills-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.skills-tab-count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* --- toolbar --- */
+
+.skills-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.skills-search-box {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+.skills-search-box input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 13.5px;
+}
+.skills-search-box input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.skills-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.skills-filter-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.skills-filter-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.skills-filter-chip:hover {
+  border-color: var(--border-strong);
+}
+.skills-filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.skills-clear-filters {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* --- cards --- */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.skills-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.skills-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 14px var(--shadow-sm);
+}
+.skills-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.skills-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skills-card-logo {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.skills-card-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+.skills-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.skills-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+.skills-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+.skills-badge.source-seed {
+  background: var(--info-bg);
+  color: var(--info-fg);
+  border-color: transparent;
+}
+.skills-badge.source-marketplace {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border-color: transparent;
+}
+.skills-badge.attached {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border-color: transparent;
+}
+.skills-version-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- states --- */
+
+.skills-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--bg-sunken);
+}
+.skills-empty-state h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+.skills-empty-state p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  max-width: 460px;
+}
+.skills-empty-icon {
+  font-size: 30px;
+  line-height: 1;
+  opacity: 0.55;
+}
+.skills-empty-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.skills-warn-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.skills-warn {
+  border: 1px solid var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.skills-warn strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* --- markdown --- */
+
+.skills-md {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  word-wrap: break-word;
+}
+.skills-md h1,
+.skills-md h2,
+.skills-md h3 {
+  margin: 22px 0 10px;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.skills-md h1 { font-size: 21px; }
+.skills-md h2 { font-size: 17px; }
+.skills-md h3 { font-size: 15px; }
+.skills-md > :first-child { margin-top: 0; }
+.skills-md p { margin: 0 0 12px; }
+.skills-md ul,
+.skills-md ol { margin: 0 0 12px; padding-left: 22px; }
+.skills-md li { margin-bottom: 4px; }
+.skills-md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+}
+.skills-md pre {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.skills-md pre code {
+  background: none;
+  padding: 0;
+  font-size: 12.5px;
+}
+.skills-md blockquote {
+  margin: 0 0 12px;
+  padding: 2px 14px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+.skills-md table {
+  border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 13px;
+  display: block;
+  overflow-x: auto;
+}
+.skills-md th,
+.skills-md td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+.skills-md th {
+  background: var(--bg-sunken);
+  font-weight: 600;
+}
+.skills-md a {
+  color: var(--accent);
+}
+.skills-md hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+.skills-md-img-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- shared primitives (see file header for why these are redeclared) --- */
+
+.primary-button {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: none;
+  border-radius: 7px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.primary-button:hover:not(:disabled) { background: var(--accent-hover); }
+.primary-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.secondary-button {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.secondary-button:hover:not(:disabled) { background: var(--bg-hover); }
+.secondary-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.danger-button {
+  background: transparent;
+  color: var(--danger-fg);
+  border: 1px solid var(--danger-border);
+  border-radius: 7px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.danger-button:hover:not(:disabled) { background: var(--danger-bg); }
+.danger-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.link-button.danger { color: var(--danger-fg); }
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.skel {
+  background: linear-gradient(
+    90deg,
+    var(--bg-sunken) 25%,
+    var(--bg-hover) 37%,
+    var(--bg-sunken) 63%
+  );
+  background-size: 400% 100%;
+  animation: skills-shimmer 1.3s ease infinite;
+  border-radius: 6px;
+}
+.skel-logo { width: 34px; height: 34px; border-radius: 9px; }
+.skel-title { width: 55%; height: 15px; }
+.skel-line { width: 100%; height: 11px; }
+.skel-line.short { width: 70%; }
+.skel-pill { width: 72px; height: 18px; border-radius: 20px; }
+
+@keyframes skills-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+}

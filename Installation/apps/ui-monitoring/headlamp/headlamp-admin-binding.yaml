@@ -1,0 +1,14 @@
+# Binds kube-system:headlamp-admin to headlamp-admin-role for token-based login.
+# Name must differ from the chart's binding (headlamp-admin) so Helm does not overwrite it.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: headlamp-admin-kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: headlamp-admin-role
+subjects:
+- kind: ServiceAccount
+  name: headlamp-admin
+  namespace: kube-system

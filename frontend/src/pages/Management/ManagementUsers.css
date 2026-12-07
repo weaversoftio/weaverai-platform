@@ -1,0 +1,150 @@
+.mgmt-users-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.mgmt-users-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 8px var(--shadow-sm);
+}
+
+.mgmt-users-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.mgmt-users-modal {
+  max-width: 480px;
+  width: 90vw;
+}
+
+.mgmt-users-modal .mgmt-users-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.mgmt-users-modal .mgmt-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.mgmt-users-modal .mgmt-editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.mgmt-users-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mgmt-users-label-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mgmt-users-readonly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.mgmt-users-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.mgmt-users-input:disabled {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.mgmt-users-input::placeholder {
+  color: var(--text-muted);
+}
+
+.mgmt-users-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.mgmt-users-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.mgmt-users-table-wrap {
+  overflow: auto;
+}
+
+.mgmt-users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mgmt-users-table thead th {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-sunken);
+}
+
+.mgmt-users-table th,
+.mgmt-users-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.mgmt-users-actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.mgmt-users-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mgmt-users-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.mgmt-users-empty {
+  padding: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

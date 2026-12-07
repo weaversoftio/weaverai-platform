@@ -1,0 +1,29 @@
+/* frontend/src/i18n/LanguageSwitcher.css — colours follow the surrounding text colour, so it fits every theme. */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lang-switch-btn {
+  padding-block: 5px;
+  padding-inline: 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lang-switch-btn + .lang-switch-btn {
+  border-inline-start: 1px solid
+    color-mix(in srgb, currentColor 35%, transparent);
+}
+.lang-switch-btn[aria-pressed='true'] {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-weight: 600;
+}
+.lang-switch-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

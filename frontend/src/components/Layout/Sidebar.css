@@ -1,0 +1,380 @@
+.sidebar {
+  width: 240px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-fg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: width 0.2s ease;
+}
+
+.sidebar.sidebar-rail {
+  width: 56px;
+}
+
+/* Scrolls on its own so the collapse button stays pinned at the bottom. */
+.sidebar-body {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sidebar-footer {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25); /* theme-static: neutral divider, reads on dark and light rails */
+}
+
+.sidebar-rail .sidebar-footer {
+  justify-content: center;
+}
+
+.sidebar-collapse-toggle {
+  background: transparent;
+  border: none;
+  color: #cccccc; /* theme-static: muted glyph on the dark rail, matches .nav-section-icon */
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.sidebar-collapse-toggle:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* theme-static: matches .nav-section-header:hover */
+}
+
+.sidebar-nav {
+  padding: 16px 0;
+}
+
+.sidebar-search {
+  position: relative;
+  padding: 8px 16px;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(
+    255,
+    255,
+    255,
+    0.08
+  ); /* theme-static: matches nav-item hover veil on the dark rail */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* theme-static: subtle border on the dark rail */
+  border-radius: 4px;
+  color: var(--sidebar-fg);
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.sidebar-search-input::placeholder {
+  color: #999999; /* theme-static: muted placeholder on the dark rail */
+}
+
+.sidebar-search-input:focus {
+  outline: none;
+  border-color: #4da6ff; /* theme-static: matches active accent used elsewhere in this file */
+}
+
+.sidebar-search-results {
+  position: absolute;
+  inset-inline: 16px;
+  top: 100%;
+  margin-top: 4px;
+  background: #2b2b2b; /* theme-static: dark rail dropdown surface */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.sidebar-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #cccccc; /* theme-static: matches .nav-item text on the dark rail */
+}
+
+.sidebar-search-result:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* theme-static: matches .nav-section-header:hover */
+  color: var(--sidebar-fg);
+}
+
+.sidebar-search-result-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-search-result-category {
+  font-size: 11px;
+  color: #999999; /* theme-static: muted meta text on the dark rail */
+  flex-shrink: 0;
+}
+
+.sidebar-search-empty {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #999999; /* theme-static: muted empty-state text on the dark rail */
+}
+
+.sidebar-nav-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 16px;
+}
+
+.nav-section-badge {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--sidebar-fg);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.nav-section-badge:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* theme-static: matches .nav-section-header:hover */
+}
+
+.nav-section-badge.active {
+  color: #4da6ff; /* theme-static: matches .nav-section-title-link.active */
+}
+
+.nav-section {
+  margin-bottom: 4px;
+}
+
+.nav-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  padding-inline: 13px 16px;
+  border-inline-start: 3px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+/* theme-static: translucent white veils read as highlights on the dark rail in both themes */
+.nav-section-header:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-section-header.is-active {
+  background: rgba(
+    0,
+    120,
+    212,
+    0.2
+  ); /* theme-static: accent veil on dark rail, same as .nav-item.active */
+  border-inline-start-color: #4da6ff; /* theme-static: matches .nav-item.active */
+}
+
+.nav-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--sidebar-fg);
+}
+
+.nav-section-glyph {
+  flex-shrink: 0;
+  color: #2bc8fe; /* theme-static: cyan-blue accent for icons on the dark rail (both themes) */
+}
+
+.nav-section-title-link {
+  text-decoration: none;
+}
+
+.nav-section-title-link.active {
+  color: #4da6ff; /* theme-static: active accent tuned for the dark rail (both themes) */
+}
+
+.nav-section-icon {
+  font-size: 10px;
+  color: #cccccc; /* theme-static: muted glyph on the dark rail */
+}
+
+.nav-section-toggle {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 10px;
+  padding: 0;
+}
+
+.nav-section-chevron {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.nav-section-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+/* Guide line under the section icon, so long lists read as one group. */
+.nav-section-items {
+  margin-inline-start: 23px;
+  border-inline-start: 1px solid rgba(128, 128, 128, 0.25); /* theme-static: neutral guide, reads on dark and light rails */
+}
+
+.nav-item {
+  display: block;
+  padding: 10px 16px;
+  color: #cccccc; /* theme-static: muted item text on the dark rail */
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s;
+  border-inline-start: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05); /* theme-static: veil on dark rail */
+  color: var(--sidebar-fg);
+}
+
+.nav-item-count {
+  margin-inline-start: auto;
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--info-bg, #335);
+  color: var(--info-fg, #fff);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nav-item-count.is-alert {
+  background: var(--danger-bg, #7a1f1f);
+  color: var(--danger-fg, #fff);
+}
+
+.nav-item.active {
+  background: rgba(
+    0,
+    120,
+    212,
+    0.2
+  ); /* theme-static: accent veil on dark rail */
+  color: #4da6ff; /* theme-static: active accent tuned for the dark rail */
+  border-inline-start-color: #4da6ff; /* theme-static: matches the active accent above */
+  font-weight: 500;
+}
+
+/* Collapsed rail: fly-out beside an icon, listing the section's pages. */
+.rail-flyout {
+  position: fixed;
+  z-index: 50;
+  min-width: 190px;
+  max-width: 280px;
+  overflow-y: auto;
+  padding: 6px 0;
+  background: #0b1630; /* theme-static: dark panel like the rail */
+  color: var(--sidebar-fg);
+  border: 1px solid rgba(128, 128, 128, 0.3); /* theme-static: neutral edge */
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); /* theme-static: elevation */
+}
+
+.rail-flyout-title {
+  padding: 8px 16px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2bc8fe; /* theme-static: cyan accent, same as the icons */
+}
+
+.rail-flyout-item {
+  display: block;
+  padding-block: 8px;
+  padding-inline: 13px 16px;
+  border-inline-start: 3px solid transparent;
+  color: #cccccc; /* theme-static: muted item text on the dark panel */
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.rail-flyout-item:hover {
+  background: rgba(255, 255, 255, 0.06); /* theme-static: veil on dark panel */
+  color: #ffffff; /* theme-static: hover text on the dark panel */
+}
+
+.rail-flyout-item.active {
+  background: rgba(
+    0,
+    120,
+    212,
+    0.2
+  ); /* theme-static: same as .nav-item.active */
+  color: #4da6ff; /* theme-static: same as .nav-item.active */
+  border-inline-start-color: #4da6ff; /* theme-static: same as .nav-item.active */
+}
+
+.sidebar-collapse-icon {
+  transition: transform 0.2s ease;
+}
+
+.sidebar-collapse-icon.is-collapsed {
+  transform: rotate(180deg);
+}
+
+/* Directional glyphs mirror in right-to-left. :dir(rtl), not [dir='rtl'], so
+   an LTR island inside the mirrored shell is not mirrored. */
+.nav-section-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+.nav-section-chevron.is-open:dir(rtl) {
+  transform: scaleX(-1) rotate(90deg);
+}
+.sidebar-collapse-icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+.sidebar-collapse-icon.is-collapsed:dir(rtl) {
+  transform: scaleX(-1) rotate(180deg);
+}

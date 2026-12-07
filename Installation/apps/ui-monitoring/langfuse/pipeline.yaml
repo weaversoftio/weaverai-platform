@@ -1,0 +1,86 @@
+description: "Langfuse is an open source LLM engineering platform. It helps teams to trace, evaluate, and optimize their LLM applications."
+
+app_name: "langfuse"
+
+version: "1.5.18"
+
+has_ui: true
+
+gateway_response_headers:
+  remove:
+    - "X-Frame-Options"
+  set:
+    - name: "Content-Security-Policy"
+      value: "frame-ancestors 'self' $WEAVERAI_PLATFORM_ORIGIN;"
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for langfuse"
+    default: "langfuse"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where langfuse will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by Langfuse HTTPRoute"
+    default: "langfuse.example.com"
+    required: true
+  LANGFUSE_SALT:
+    description: "Langfuse API-key hashing salt. Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_LANGFUSE_SALT"
+    required: true
+    sensitive: true
+  LANGFUSE_ENCRYPTION_KEY:
+    description: "Langfuse encryption key - must be exactly 64 hex characters. Generate with: openssl rand -hex 32"
+    default: "0000000000000000000000000000000000000000000000000000000000000000"
+    required: true
+    sensitive: true
+  LANGFUSE_NEXTAUTH_SECRET:
+    description: "Langfuse NextAuth session secret. Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_LANGFUSE_NEXTAUTH_SECRET"
+    required: true
+    sensitive: true
+  LANGFUSE_SERVICES_PASSWORD:
+    description: "Password for the bundled PostgreSQL, ClickHouse, Redis and S3 (MinIO). Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_LANGFUSE_SERVICES_PASSWORD"
+    required: true
+    sensitive: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  - task: exec_command
+    script: |
+      set -e
+      # Fill domain placeholders from install form / derived BASE_DOMAIN.
+      sed -i "s/AUTO_REPLACE_NAMESPACE/$NAMESPACE/g" "$VALUES_FILE"
+      sed -i "s/AUTO_REPLACE_HTTPROUTE_HOSTNAME/$HTTPROUTE_HOSTNAME/g" "$VALUES_FILE"
+      sed -i "s/AUTO_REPLACE_BASE_DOMAIN/$BASE_DOMAIN/g" "$VALUES_FILE"
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: rollout
+    deployment: $RELEASE_NAME-web
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

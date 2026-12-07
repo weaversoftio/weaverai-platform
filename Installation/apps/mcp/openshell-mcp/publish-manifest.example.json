@@ -1,0 +1,84 @@
+{
+  "name": "openshell-mcp",
+  "version": "0.1.4",
+  "manifest": {
+    "kind": "http",
+    "transport": "http",
+    "image": "weaverai-registry.local/weaverai/openshell-mcp:0.1.4",
+    "tools_introspect": true,
+    "allowed_roles": [
+      "admin"
+    ],
+    "audit": true,
+    "cluster_access": false,
+    "tags": [
+      "openshell",
+      "sandbox",
+      "nvidia",
+      "agents",
+      "isolation"
+    ],
+    "env": [
+      {
+        "name": "MCP_HTTP_PORT",
+        "value": "8080"
+      },
+      {
+        "name": "OPENSHELL_ENDPOINT",
+        "value": "mcp-openshell.mcp-openshell.svc:8080"
+      },
+      {
+        "name": "OPENSHELL_WORKSPACE",
+        "value": "mcp"
+      },
+      {
+        "name": "OPENSHELL_OIDC_ISSUER",
+        "value": "https://auth.platform.example.com/realms/weaverai"
+      },
+      {
+        "name": "OPENSHELL_OIDC_CLIENT_ID",
+        "value": "openshell-mcp"
+      },
+      {
+        "name": "OPENSHELL_OIDC_AUDIENCE",
+        "value": "openshell-mcp"
+      },
+      {
+        "name": "OPENSHELL_OIDC_CLIENT_SECRET",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "openshell-mcp-secrets",
+            "key": "OPENSHELL_OIDC_CLIENT_SECRET"
+          }
+        }
+      },
+      {
+        "name": "OPENSHELL_CA_CERT",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "openshell-mcp-secrets",
+            "key": "OPENSHELL_CA_CERT"
+          }
+        }
+      },
+      {
+        "name": "OPENSHELL_CLIENT_CERT",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "openshell-mcp-secrets",
+            "key": "OPENSHELL_CLIENT_CERT"
+          }
+        }
+      },
+      {
+        "name": "OPENSHELL_CLIENT_KEY",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "openshell-mcp-secrets",
+            "key": "OPENSHELL_CLIENT_KEY"
+          }
+        }
+      }
+    ]
+  }
+}

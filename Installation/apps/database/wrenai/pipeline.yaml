@@ -1,0 +1,51 @@
+description: "WrenAI is a GenBI platform that includes UI, AI service, query engine, and vector store components."
+
+app_name: "WrenAI"
+
+version: "0.29.1"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for WrenAI"
+    default: "wrenai"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where WrenAI will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by WrenAI UI HTTPRoute"
+    default: "wrenai.example.com"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: rollout
+    deployment: $RELEASE_NAME-ui
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

@@ -1,0 +1,32 @@
+.assistant-bubble {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--shadow-md);
+  z-index: 2210;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.assistant-bubble:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Hebrew: the shell is mirrored (sidebar on the right), so the launcher moves to
+   the screen's left edge. Physical on purpose: the widget stays LTR and English. */
+.assistant-bubble[data-side='left'] {
+  right: auto;
+  left: 24px; /* rtl-ok: launcher deliberately sits on the screen's left in Hebrew */
+}

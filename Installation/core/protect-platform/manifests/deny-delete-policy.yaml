@@ -1,0 +1,135 @@
+# Deny DELETE of protected platform resources, core Helm release secrets, and
+# labeled PVCs. Kubernetes RBAC is allow-only — principals that already have
+# cluster-admin (Headlamp, weaverai-platform-self, stolen agent tokens) still
+# need this admission policy to block destructive deletes.
+#
+# Break-glass: impersonate / use SA weaverai-breakglass in platform
+# (ClusterRoleBinding weaverai-protect-breakglass), or set
+# weaverai.io/deletable=true after clearing weaverai.io/protected.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: weaverai-deny-delete-protected
+  labels:
+    app.kubernetes.io/name: protect-platform
+    app.kubernetes.io/part-of: weaverai-platform
+  annotations:
+    kubernetes.io/description: >-
+      Deny DELETE on weaverai.io/protected resources, core Helm release secrets,
+      and protected PVCs unless the caller is a break-glass ServiceAccount.
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["DELETE"]
+        resources:
+          - persistentvolumeclaims
+          - secrets
+          - namespaces
+          - services
+          - configmaps
+          - pods
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["DELETE"]
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+          - replicasets
+      - apiGroups: ["networking.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["DELETE"]
+        resources:
+          - networkpolicies
+          - ingresses
+      - apiGroups: ["gateway.networking.k8s.io"]
+        apiVersions: ["v1", "v1beta1"]
+        operations: ["DELETE"]
+        resources:
+          - gateways
+          - httproutes
+  matchConditions:
+    - name: not-breakglass-sa
+      expression: >-
+        !(request.userInfo.username in [
+          'system:serviceaccount:platform:weaverai-breakglass'
+        ])
+    - name: not-system-masters
+      expression: >-
+        !('system:masters' in request.userInfo.groups)
+  variables:
+    - name: protectedLabel
+      expression: >-
+        has(oldObject.metadata.labels) &&
+        'weaverai.io/protected' in oldObject.metadata.labels &&
+        oldObject.metadata.labels['weaverai.io/protected'] == 'true'
+    - name: deletableLabel
+      expression: >-
+        has(oldObject.metadata.labels) &&
+        'weaverai.io/deletable' in oldObject.metadata.labels &&
+        oldObject.metadata.labels['weaverai.io/deletable'] == 'true'
+    - name: protectedNamespaces
+      expression: >-
+        ['platform', 'kube-system', 'metallb-system',
+         'mayastor', 'openebs', 'gateway-system']
+    - name: inProtectedNamespace
+      expression: >-
+        request.namespace in variables.protectedNamespaces
+    - name: isHelmReleaseSecret
+      expression: >-
+        request.resource.resource == 'secrets' &&
+        has(oldObject.type) &&
+        oldObject.type == 'helm.sh/release.v1'
+    - name: isCoreHelmRelease
+      expression: >-
+        variables.isHelmReleaseSecret &&
+        variables.inProtectedNamespace &&
+        (
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.weaverai-platform.') ||
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.keycloak.') ||
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.nginx-gateway-fabric.') ||
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.metallb.') ||
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.mayastor.') ||
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.localpv-provisioner.') ||
+          oldObject.metadata.name.startsWith('sh.helm.release.v1.zot.')
+        )
+    - name: isProtectedPvc
+      expression: >-
+        request.resource.resource == 'persistentvolumeclaims' &&
+        variables.protectedLabel
+    - name: isProtectedNamespaceObject
+      expression: >-
+        request.resource.resource == 'namespaces' &&
+        oldObject.metadata.name in variables.protectedNamespaces
+  validations:
+    - expression: >-
+        !(
+          variables.protectedLabel ||
+          variables.isCoreHelmRelease ||
+          variables.isProtectedPvc ||
+          variables.isProtectedNamespaceObject
+        ) || variables.deletableLabel
+      message: >-
+        Delete blocked by weaverai protect-platform policy. Core platform
+        resources, Helm releases, and protected PVCs cannot be deleted by
+        users/agents. Use SA weaverai-breakglass or set weaverai.io/deletable=true
+        after clearing weaverai.io/protected.
+      reason: Forbidden
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: weaverai-deny-delete-protected
+  labels:
+    app.kubernetes.io/name: protect-platform
+    app.kubernetes.io/part-of: weaverai-platform
+spec:
+  policyName: weaverai-deny-delete-protected
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector: {}

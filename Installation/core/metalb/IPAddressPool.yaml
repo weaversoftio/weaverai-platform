@@ -1,0 +1,21 @@
+# =====================================================
+# MetalLB IP Address Pool Configuration
+# =====================================================
+
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: weaverai-pool
+spec:
+  addresses:
+{{METALLB_ADDRESSES}}
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: weaverai-l2
+spec:
+  ipAddressPools:
+    - weaverai-pool
+  interfaces:
+    - {{METALLB_INTERFACE}}

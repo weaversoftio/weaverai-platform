@@ -1,0 +1,43 @@
+.serving-ops-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--info-bg, #e8f1fb);
+  color: var(--info-fg, #16324f);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border, #d0d7de);
+}
+
+.serving-ops-strip.is-failed {
+  background: var(--danger-bg, #fde8e8);
+  color: var(--danger-fg, #7a1f1f);
+}
+
+.serving-ops-strip-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.serving-ops-strip-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.serving-ops-strip-more {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.serving-ops-strip-hide {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}

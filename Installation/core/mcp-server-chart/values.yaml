@@ -1,0 +1,28 @@
+image: ""
+transport: http       # http | sse
+port: 8080
+command: []
+env: []
+# Optional: entries copied verbatim into the Pod spec's hostAliases (see
+# https://kubernetes.io/docs/tasks/network/customize-hosts-file-for-pods/).
+# Populated per-entry by mcp_catalog.write_catalog_entry for weaverai-registry.local,
+# which resolves via a node-level /etc/hosts entry (install-zot.sh) invisible to pod DNS.
+hostAliases: []
+# Opt-in: grants this install's own ServiceAccount cluster-scoped Kubernetes API
+# access, for MCP servers that are themselves a Kubernetes API client (e.g.
+# kubernetes-mcp-server). Leave `enabled: false` for ordinary tool servers — this
+# workload runs an arbitrary, agent/LLM-directed image, so any cluster access it's
+# granted is a real privilege-escalation surface if that image is ever compromised.
+clusterAccess:
+  enabled: false
+  # "readonly" (default): get/list/watch on common workload/networking/storage
+  # resources — no secrets, no RBAC objects, no CRDs, so it can't read credentials
+  # or grant itself more access.
+  # "admin": full cluster-admin. Only set this by hand (helm upgrade --set
+  # clusterAccess.level=admin) for a specific MCP server you've reviewed and that
+  # genuinely needs to mutate cluster state — it is not settable via the MCP
+  # store's publish API.
+  level: readonly
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits:   { cpu: 500m, memory: 256Mi }

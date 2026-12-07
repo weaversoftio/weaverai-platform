@@ -1,0 +1,138 @@
+.assistant-action-card {
+  align-self: flex-start;
+  max-width: 92%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.assistant-action-pending {
+  border-color: var(--warning-border);
+}
+
+.assistant-action-failed {
+  border-color: var(--danger-border);
+}
+
+.assistant-action-executed,
+.assistant-action-approved {
+  border-color: var(--success-border);
+}
+
+.assistant-action-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.assistant-action-tool-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+.assistant-action-status-badge {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.assistant-action-args {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 6px;
+  padding: 8px;
+  margin: 0 0 8px 0;
+  overflow-x: auto;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 11px;
+}
+
+.assistant-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.assistant-action-btn {
+  flex: 1;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assistant-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.assistant-action-btn-approve {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.assistant-action-btn-approve:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.assistant-action-btn-reject {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+
+.assistant-action-btn-reject:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.assistant-action-result {
+  margin-top: 4px;
+}
+
+.assistant-action-result-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.assistant-action-result-body {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 6px;
+  padding: 8px;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 11px;
+}
+
+.assistant-action-result-body.collapsed {
+  max-height: 80px;
+  overflow-y: hidden;
+}
+
+.assistant-action-toggle-result {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px 0 0 0;
+}
+
+.assistant-action-rejected-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.assistant-action-failed-label .assistant-action-result-label {
+  color: var(--danger-fg);
+}

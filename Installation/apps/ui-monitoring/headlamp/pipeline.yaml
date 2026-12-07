@@ -1,0 +1,98 @@
+description: "Headlamp is a Kubernetes web UI that provides a modern interface for managing and monitoring Kubernetes clusters."
+
+app_name: "Headlamp"
+
+version: "0.39.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Headlamp"
+    default: "headlamp"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Headlamp will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by Headlamp HTTPRoute"
+    default: "headlamp.example.com"
+    required: true
+
+install:
+  - task: keycloak_register_client
+    client_id: weaverai-headlamp
+    redirect_uris:
+      - "http://$HTTPROUTE_HOSTNAME/oidc-callback"
+    keycloak_external_url: "http://keycloak.$BASE_DOMAIN"
+    secret_name: headlamp-oidc-sso
+    namespace: $NAMESPACE
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  - task: create_service_account
+    service_account: "headlamp-admin"
+    namespace: "kube-system"
+  - task: apply_yaml
+    file: headlamp-admin-role.yaml
+  - task: apply_yaml
+    file: headlamp-admin-binding.yaml
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+  - task: get_service_account_token
+    service_account: "headlamp-admin"
+    namespace: "kube-system"
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      CLIENT_ID=$(kubectl get secret headlamp-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_ID}' 2>/dev/null | base64 -d || echo "")
+      CLIENT_SECRET=$(kubectl get secret headlamp-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_SECRET}' 2>/dev/null | base64 -d || echo "")
+      REALM_URL=$(kubectl get secret headlamp-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.KEYCLOAK_REALM_URL}' 2>/dev/null | base64 -d || echo "")
+      if [ -z "$CLIENT_SECRET" ] || [ -z "$REALM_URL" ]; then
+        echo "Keycloak SSO not configured, skipping Headlamp OIDC setup"
+        exit 0
+      fi
+      echo "Configuring OIDC for Headlamp..."
+      kubectl set env deployment/"$RELEASE_NAME" \
+        OIDC_CLIENT_ID="$CLIENT_ID" \
+        OIDC_CLIENT_SECRET="$CLIENT_SECRET" \
+        OIDC_ISSUER_URL="$REALM_URL" \
+        OIDC_SCOPES="openid,profile,email" \
+        -n "$NAMESPACE"
+      kubectl rollout restart deployment/"$RELEASE_NAME" -n "$NAMESPACE"
+      kubectl rollout status deployment/"$RELEASE_NAME" -n "$NAMESPACE" --timeout=120s
+      echo "Headlamp OIDC configured successfully"
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+   
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      kubectl delete secret headlamp-oidc-sso -n "$NAMESPACE" --ignore-not-found=true
+      echo "Headlamp SSO secret cleaned up"
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

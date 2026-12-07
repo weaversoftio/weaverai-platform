@@ -1,0 +1,233 @@
+labels:
+  managedBy: "weaversoft-platform"
+  owner: "dcs-api-team"
+  dcsIngress:
+    enabled: true
+    host: ""
+    path: "/"
+    tls: true
+
+image:
+  repository: "weaverai-registry.local/weaversoftio/dcs-api"
+  tag: "dev"
+  pullPolicy: Always
+  pullSecrets: []
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8000
+  annotations: {}
+
+podAnnotations: {}
+podLabels: {}
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1Gi"
+  limits:
+    cpu: "1000m"
+    memory: "2Gi"
+
+securityContext:
+  enabled: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+containerSecurityContext:
+  readOnlyRootFilesystem: false  # Django/uvicorn write to /tmp at runtime
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+affinity: {}
+tolerations: []
+
+env:
+  config:
+    APPEND_SLASH: True
+    PYTHONUNBUFFERED: 1
+    #Image Settings
+    IMAGE_REPOSITORY: "weaverai-registry.local/weaversoftio/dcs-api"
+    IMAGE_TAG: "dev"
+    IMAGE_PULL_POLICY: "Always"
+    #Environment
+    ENV_ROLE: "production"
+    # Django Settings
+    HOST: ""
+    TOOL_HOST: "http://<compliance-tool-serivce>:8000"
+    ALLOWED_HOSTS: "*"
+    CSRF_TRUSTED_ORIGINS: ""
+    DEFAULT_FILE_STORAGE: ""
+    # Bucket Settings
+    BUCKET_NAME: "dcs-docs"
+    BUCKET_URL: ""
+    BUCKET_PUBLIC_URL: ""
+    WAIT_FOR_BUCKET: "false"
+    # Email Settings
+    SEND_FROM_EMAIL: ""
+    EMAIL_LISTENER_ACCOUNT: ""
+    EMAIL_LISTENER_FOLDER: "INBOX"
+    EMAIL_LISTENER_CHECK_INTERVAL: "300"
+    # Frontend / Redirects
+    FRONTEND_URL: ""
+    GOOGLE_REDIRECT_URL: ""
+    POSTGRES_HOST: "<POSTGRES-serivce>"
+    POSTGRES_PORT: "<POSTGRES-port>"
+    POSTGRES_USER: "<POSTGRES-user>"
+    POSTGRES_DB: "<POSTGRES-DB>"
+    # AWS
+    AWS_S3_REGION_NAME: "us-east-1"
+    # SaaS
+    SAAS_MODE: "false"
+    TASK_MODE: "job"
+  secrets:
+    # Django Secrets
+    SECRET_KEY: "CHANGE_ME"  # set a long random value (openssl rand -hex 32)
+    # Database & Cache
+    DATABASE_URL: ""
+    POSTGRES_PASSWORD: ""
+    REDIS_URL: ""
+    # Google OAuth
+    GOOGLE_CREDS_JSON: ""
+    # AI/LLM Providers
+    # Email Listener Secret
+    EMAIL_LISTENER_PASSWORD: ""
+    # Django Admin Credentials
+    DJANGO_SUPERUSER_USERNAME: ""
+    DJANGO_SUPERUSER_PASSWORD: ""
+    DJANGO_SUPERUSER_EMAIL: ""
+    # Bucket Secrets
+    BUCKET_ACCESS_KEY: ""
+    BUCKET_SECRET_KEY: ""
+
+envFrom: []
+
+config:
+  enabled: false
+  data: {}
+
+serviceAccount:
+  name: ""
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+    httpHeaders:
+      - name: Host
+        value: example.com
+  initialDelaySeconds: 300
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+startupProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 0
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 12
+
+lifecycle: {}
+
+celery:
+  enabled: true
+  replicaCount: 1  # scale replicas for HA; tune concurrency via CELERYD_CONCURRENCY
+  command: ["/bin/sh", "-c"]
+  args: ["./scripts/start.sh celery"]
+  # Workers handle PDF/OCR/ML tasks — needs more memory than main app
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "1500m"
+      memory: "2Gi"
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  extraVolumes:
+    - name: tmp
+      emptyDir: {}
+    - name: mc
+      emptyDir: {}
+  extraVolumeMounts:
+    - name: tmp
+      mountPath: /tmp
+    - name: mc
+      mountPath: /.mc
+
+celeryBeat:
+  enabled: true
+  replicaCount: 1  # always 1 — multiple beat instances cause duplicate tasks
+  command: ["/bin/sh", "-c"]
+  args: ["./scripts/start.sh celery-beat"]
+  # Beat is a lightweight scheduler only
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  extraVolumes:
+    - name: tmp
+      emptyDir: {}
+    - name: mc
+      emptyDir: {}
+  extraVolumeMounts:
+    - name: tmp
+      mountPath: /tmp
+    - name: mc
+      mountPath: /.mc
+
+initContainers:
+  - name: init-container
+    image: weaverai-registry.local/weaversoftio/dcs-api:dev
+    imagePullPolicy: Always
+    envFrom:
+      - configMapRef:
+          name: dcs-api
+      - secretRef:
+          name: dcs-api
+    command: ["./scripts/init.sh"]
+    volumeMounts:
+      - name: mc
+        mountPath: /.mc
+      - name: tmp
+        mountPath: /tmp
+
+extraVolumes:
+  - name: tmp
+    emptyDir: {}
+  - name: mc
+    emptyDir: {}
+
+extraVolumeMounts:
+  - name: tmp
+    mountPath: /tmp
+  - name: mc
+    mountPath: /.mc
+
+rbac:
+  create: true

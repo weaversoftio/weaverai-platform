@@ -1,0 +1,26 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app: flowise
+    component: flowise
+    managed-by: weaverai-platform
+  name: flowise-route
+spec:
+  hostnames:
+  - $HTTPROUTE_HOSTNAME
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  rules:
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: flowise
+      port: 3500
+      weight: 1
+    matches:
+    - path:
+        type: PathPrefix
+        value: /

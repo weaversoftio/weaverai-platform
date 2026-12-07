@@ -1,0 +1,137 @@
+.topbar {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  height: 64px;
+  box-shadow: 0 2px 4px var(--shadow-sm);
+  z-index: 100;
+}
+
+.topbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 24px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.topbar-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none;
+  padding: 0;
+  display: block;
+  /* Smooth rendering for better quality */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  -ms-interpolation-mode: bicubic;
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-contrast);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-contrast);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+/* theme-static: translucent white veils read as highlights on the brand bar in both themes */
+.topbar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--accent-contrast);
+}
+
+.topbar-icon-btn.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--accent-contrast);
+}
+
+.ui-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12); /* theme-static: veil on brand bar */
+}
+
+.ui-switch-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent-contrast);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ui-switch-btn:hover {
+  background: rgba(255, 255, 255, 0.2); /* theme-static: veil on brand bar */
+}
+
+.ui-switch-btn.active {
+  background: rgba(255, 255, 255, 0.3); /* theme-static: veil on brand bar */
+  cursor: default;
+}
+
+.topbar-whatsnew-btn {
+  position: relative;
+}
+
+.topbar-badge-dot {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5252; /* theme-static: notification status dot */
+  border: 2px solid var(--accent);
+}
+
+.topbar-lang {
+  margin-inline-end: 4px;
+}

@@ -1,0 +1,662 @@
+/* Weaversoft login theme — tokens mirror frontend/src/styles/tokens.css (dark). */
+:root {
+  color-scheme: dark;
+
+  --ws-bg: #0a1226; /* landing page navy */
+  --ws-bg-sunken: #081022;
+  --ws-surface: #0f1c3a;
+  --ws-elevated: #152650;
+  --ws-text: #e6e8ec;
+  --ws-text-2: #a9b1bd;
+  --ws-text-muted: #7a828e;
+  --ws-border: #1d2f5c;
+  --ws-border-strong: #2a4278;
+  --ws-btn: #2f6bff;
+  --ws-btn-hover: #2457d6;
+  --ws-accent: #4c9ffe;
+  --ws-accent-hover: #6cb0ff;
+  --ws-accent-press: #3a8bea;
+  --ws-accent-contrast: #0b1220;
+  --ws-danger: #f87171;
+  --ws-danger-bg: #2a1414;
+  --ws-danger-border: #5b2626;
+  --ws-warning: #fbbf24;
+  --ws-warning-bg: #2a2010;
+  --ws-warning-border: #5b4410;
+  --ws-success: #34d399;
+  --ws-success-bg: #0f2a1f;
+  --ws-success-border: #1f5b44;
+  --ws-info: #4c9ffe;
+  --ws-info-bg: #12233a;
+  --ws-radius: 10px;
+  --ws-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Re-point PatternFly globals so every stock component inherits the palette. */
+  --pf-v5-global--FontFamily--text: var(--ws-font);
+  --pf-v5-global--FontFamily--heading: var(--ws-font);
+  --pf-v5-global--primary-color--100: var(--ws-accent);
+  --pf-v5-global--primary-color--200: var(--ws-accent-hover);
+  --pf-v5-global--link--Color: var(--ws-accent);
+  --pf-v5-global--link--Color--hover: var(--ws-accent-hover);
+  --pf-v5-global--active-color--100: var(--ws-accent);
+  --pf-v5-global--BorderColor--100: var(--ws-border-strong);
+  --pf-v5-global--focus-color--100: var(--ws-accent);
+}
+
+/* ---------- Page background ---------- */
+html.login-pf,
+.login-pf body {
+  min-height: 100%;
+  background-color: var(--ws-bg);
+}
+
+.login-pf body {
+  font-family: var(--ws-font);
+  color: var(--ws-text);
+  background:
+    radial-gradient(ellipse at 70% -10%, #12306b 0%, rgba(10, 18, 38, 0) 60%),
+    var(--ws-bg);
+  background-attachment: fixed;
+}
+
+.pf-v5-c-login {
+  position: relative;
+  background: transparent;
+  background-image: none;
+}
+
+.pf-v5-c-login__container {
+  grid-template-columns: minmax(0, 28rem);
+  justify-content: center;
+  padding: 2.5rem 1rem 2rem;
+  min-height: 100vh;
+  align-content: center;
+  row-gap: 1.5rem;
+}
+
+/* ---------- Brand header ---------- */
+#kc-header-wrapper {
+  /* hide the realm's text title, show the product logo instead */
+  font-size: 0;
+  line-height: 0;
+  color: transparent !important;
+  height: 74px;
+  background: url('../img/logo-white.png') center / contain no-repeat;
+  filter: drop-shadow(0 6px 24px rgba(76, 159, 254, 0.28));
+}
+
+#kc-header-wrapper::after {
+  content: 'by Weaversoft';
+  display: block;
+  position: relative;
+  top: 80px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ws-text-muted);
+}
+
+.pf-v5-c-login__header {
+  padding-bottom: 1.25rem;
+}
+
+/* ---------- Card ---------- */
+.pf-v5-c-login__main {
+  background: linear-gradient(180deg, rgba(21, 38, 80, 0.8), rgba(15, 28, 58, 0.92));
+  border: 1px solid var(--ws-border);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 24px 60px -12px rgba(0, 0, 0, 0.65),
+    0 0 80px -30px rgba(76, 159, 254, 0.35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.pf-v5-c-login__main-header {
+  border-top: 0;
+  position: relative;
+  padding: 2rem 2rem 0.25rem;
+}
+
+/* accent hairline across the top of the card */
+.pf-v5-c-login__main-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--ws-accent) 30%, #7c5cff 70%, transparent);
+}
+
+.pf-v5-c-login__main-header .pf-v5-c-title,
+#kc-page-title {
+  font-family: var(--ws-font);
+  font-size: 1.6rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ws-text);
+}
+
+.pf-v5-c-login__main-body {
+  padding: 1rem 2rem 1.5rem;
+}
+
+.pf-v5-c-login__main-footer {
+  padding: 0 2rem 1.5rem;
+}
+
+.pf-v5-c-login__main-footer:empty,
+.pf-v5-c-login__main-footer:not(:has(*)) {
+  display: none;
+}
+
+.pf-v5-c-login__main-body > .pf-v5-c-login__main-footer {
+  padding: 0;
+}
+
+/* header: one column so the title never wraps at 70% (stock rule applies >=768px) */
+@media (min-width: 768px) {
+  div.pf-v5-c-login__main-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-v5-c-login__main-header-utilities {
+  grid-column: 1;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Form ---------- */
+.pf-v5-c-form__label-text,
+.pf-v5-c-form__label {
+  color: var(--ws-text-2);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--BackgroundColor: var(--ws-bg-sunken);
+  --pf-v5-c-form-control--BorderColor: var(--ws-border-strong);
+  --pf-v5-c-form-control--before--BorderColor: var(--ws-border-strong);
+  --pf-v5-c-form-control--after--BorderBlockEndColor: transparent;
+  --pf-v5-c-form-control--Color: var(--ws-text);
+  --pf-v5-c-form-control--Height: 2.75rem;
+  background-color: var(--ws-bg-sunken);
+  border-radius: var(--ws-radius);
+  color: var(--ws-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pf-v5-c-form-control::before {
+  border-radius: var(--ws-radius);
+  border-color: var(--ws-border-strong);
+}
+
+.pf-v5-c-form-control::after {
+  display: none; /* PF's bottom accent bar clashes with the rounded style */
+}
+
+/* PF paints its own background/outline on the inner <input>; the wrapper owns both here */
+.pf-v5-c-form-control input,
+.pf-v5-c-form-control select {
+  color: var(--ws-text);
+  font-family: var(--ws-font);
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+  border-radius: var(--ws-radius);
+}
+
+.pf-v5-c-form-control input:focus,
+.pf-v5-c-form-control select:focus {
+  outline: 0;
+  box-shadow: none;
+}
+
+.pf-v5-c-input-group__item.pf-m-fill .pf-v5-c-form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.pf-v5-c-form-control:hover::before {
+  border-color: #51596b;
+}
+
+.pf-v5-c-form-control:focus-within {
+  background-color: var(--ws-bg);
+  box-shadow: 0 0 0 3px rgba(76, 159, 254, 0.28);
+}
+
+.pf-v5-c-form-control:focus-within::before {
+  border-color: var(--ws-accent);
+}
+
+.pf-v5-c-form-control.pf-m-error::before,
+.pf-v5-c-form-control[aria-invalid='true']::before {
+  border-color: var(--ws-danger);
+}
+
+.pf-v5-c-form-control.pf-m-readonly {
+  background-color: rgba(20, 23, 29, 0.6);
+}
+
+/* password reveal button: flush with the input, no PF "control" chrome */
+.pf-v5-c-input-group__item .pf-v5-c-button.pf-m-control {
+  --pf-v5-c-button--m-control--BackgroundColor: var(--ws-bg-sunken);
+  --pf-v5-c-button--m-control--Color: var(--ws-text-2);
+  background: var(--ws-bg-sunken);
+  color: var(--ws-text-2);
+  border: 0;
+  border-radius: 0 var(--ws-radius) var(--ws-radius) 0;
+  min-height: 2.75rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pf-v5-c-input-group__item .pf-v5-c-button.pf-m-control::after {
+  border-color: var(--ws-border-strong);
+  border-radius: 0 var(--ws-radius) var(--ws-radius) 0;
+}
+
+.pf-v5-c-input-group__item .pf-v5-c-button.pf-m-control:hover {
+  color: var(--ws-accent-hover);
+  background: var(--ws-elevated);
+}
+
+.pf-v5-c-helper-text__item-text.pf-m-error,
+.pf-v5-c-form__helper-text .pf-m-error {
+  color: var(--ws-danger);
+}
+
+/* checkbox (Remember me) */
+.pf-v5-c-check__label {
+  color: var(--ws-text-2);
+  font-size: 0.875rem;
+}
+
+.pf-v5-c-check__input {
+  accent-color: var(--ws-accent);
+}
+
+/* ---------- Buttons ---------- */
+.pf-v5-c-button {
+  font-family: var(--ws-font);
+  font-weight: 600;
+  border-radius: var(--ws-radius);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease,
+    box-shadow 0.15s ease;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--ws-btn);
+  --pf-v5-c-button--m-primary--Color: #fff;
+  background: var(--ws-btn);
+  color: #fff;
+  min-height: 2.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 0;
+  box-shadow: none;
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+  background: var(--ws-btn-hover);
+  color: #fff;
+}
+
+.pf-v5-c-button.pf-m-primary:active {
+  background: var(--ws-btn-hover);
+  transform: translateY(1px);
+}
+
+.pf-v5-c-button.pf-m-secondary {
+  --pf-v5-c-button--m-secondary--Color: var(--ws-text);
+  --pf-v5-c-button--m-secondary--BorderColor: var(--ws-border-strong);
+  background: var(--ws-bg-sunken);
+  color: var(--ws-text);
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-v5-c-button.pf-m-secondary::after {
+  border-color: var(--ws-border-strong);
+  border-radius: var(--ws-radius);
+}
+
+.pf-v5-c-button.pf-m-secondary:hover {
+  background: var(--ws-elevated);
+  color: var(--ws-text);
+  transform: translateY(-1px);
+}
+
+.pf-v5-c-button.pf-m-secondary:hover::after {
+  border-color: var(--ws-accent);
+}
+
+.pf-v5-c-button.pf-m-link {
+  color: var(--ws-accent);
+}
+
+.pf-v5-c-button.pf-m-link:hover {
+  color: var(--ws-accent-hover);
+}
+
+.pf-v5-c-button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ws-accent-hover);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--ws-accent);
+}
+
+a:hover {
+  color: var(--ws-accent-hover);
+}
+
+/* forgot password / links row */
+#kc-form-options a,
+.pf-v5-c-form__group a {
+  font-size: 0.875rem;
+}
+
+/* ---------- Social (Google) ---------- */
+.pf-v5-c-login__main-footer-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pf-v5-c-login__main-footer-band::before,
+.pf-v5-c-login__main-footer-band::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--ws-border);
+}
+
+.pf-v5-c-login__main-footer-band-item {
+  flex: none;
+  padding: 0;
+  color: var(--ws-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* band used for "New user? Register" info — keep it plain, centred */
+#kc-info .pf-v5-c-login__main-footer-band-item {
+  flex: 1 1 auto;
+  white-space: normal;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.875rem;
+  color: var(--ws-text-2);
+}
+
+#kc-info.pf-v5-c-login__main-footer-band::before,
+#kc-info.pf-v5-c-login__main-footer-band::after {
+  display: none;
+}
+
+#kc-info {
+  justify-content: center;
+}
+
+#kc-social-providers ul,
+#kc-social-providers ul.pf-v5-c-login__main-body {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+#kc-social-providers a.pf-v5-c-button {
+  position: relative;
+  justify-content: center !important;
+  gap: 0.7rem;
+  background: #fff;
+  color: #1f2430;
+  min-height: 2.9rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#kc-social-providers a.pf-v5-c-button::after {
+  border-color: transparent;
+}
+
+#kc-social-providers a.pf-v5-c-button:hover {
+  background: #f1f4f9;
+  color: #1f2430;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+}
+
+#kc-social-providers a.pf-v5-c-button .pf-v5-u-m-auto {
+  margin: 0 !important;
+}
+
+#kc-social-providers svg {
+  height: 1.2rem;
+  width: 1.2rem;
+  flex: none;
+}
+
+/* non-Google brand marks are mono: keep them readable on the white button */
+#kc-social-providers svg:not(.google) {
+  filter: none;
+  fill: #1f2430;
+}
+
+/* ---------- Alerts ---------- */
+.pf-v5-c-alert {
+  --pf-v5-c-alert--BackgroundColor: var(--ws-info-bg);
+  background: var(--ws-info-bg);
+  border: 1px solid #1f3d63;
+  border-radius: var(--ws-radius);
+  box-shadow: none;
+  color: var(--ws-text);
+}
+
+.pf-v5-c-alert::before {
+  display: none;
+}
+
+.pf-v5-c-alert.pf-m-danger {
+  background: var(--ws-danger-bg);
+  border-color: var(--ws-danger-border);
+}
+
+.pf-v5-c-alert.pf-m-warning {
+  background: var(--ws-warning-bg);
+  border-color: var(--ws-warning-border);
+}
+
+.pf-v5-c-alert.pf-m-success {
+  background: var(--ws-success-bg);
+  border-color: var(--ws-success-border);
+}
+
+.pf-v5-c-alert__title,
+.pf-v5-c-alert .kc-feedback-text {
+  color: var(--ws-text);
+  font-size: 0.9rem;
+}
+
+.pf-v5-c-alert.pf-m-danger .pf-v5-c-alert__icon { color: var(--ws-danger); }
+.pf-v5-c-alert.pf-m-warning .pf-v5-c-alert__icon { color: var(--ws-warning); }
+.pf-v5-c-alert.pf-m-success .pf-v5-c-alert__icon { color: var(--ws-success); }
+.pf-v5-c-alert.pf-m-info .pf-v5-c-alert__icon { color: var(--ws-info); }
+
+/* ---------- OTP / authenticator selection tiles, code lists, misc ---------- */
+.pf-v5-c-tile {
+  background: var(--ws-bg-sunken);
+  border: 1px solid var(--ws-border-strong);
+  border-radius: var(--ws-radius);
+  color: var(--ws-text);
+}
+
+.pf-v5-c-tile:hover,
+.pf-v5-c-tile.pf-m-selected {
+  border-color: var(--ws-accent);
+  background: var(--ws-elevated);
+}
+
+.pf-v5-c-tile::before,
+.pf-v5-c-tile::after {
+  border-radius: var(--ws-radius);
+}
+
+.pf-v5-c-tile__title {
+  color: var(--ws-text);
+}
+
+#kc-totp-secret-key,
+#kc-recovery-codes-list,
+code,
+kbd {
+  background: var(--ws-bg-sunken);
+  color: var(--ws-text);
+  border-radius: 6px;
+}
+
+hr {
+  border-color: var(--ws-border);
+}
+
+.pf-v5-c-list,
+.pf-v5-c-login__main-body p,
+.instruction {
+  color: var(--ws-text-2);
+}
+
+/* locale selector sits tidily in the card header */
+#login-select-toggle {
+  color: var(--ws-text-2);
+  background: transparent;
+}
+
+/* Tooltip on "restart login" button */
+.kc-login-tooltip .kc-tooltip-text {
+  background: var(--ws-elevated);
+  border: 1px solid var(--ws-border-strong);
+}
+
+.kc-login-tooltip .kc-tooltip-text::after {
+  border-color: transparent var(--ws-border-strong) transparent transparent;
+}
+
+/* ---------- Footer ---------- */
+.pf-v5-c-login__container::after {
+  content: '\00A9  Weaversoft \00B7  WeaverAI Platform';
+  display: block;
+  grid-area: auto;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  width: 100%;
+  text-align: center;
+  color: var(--ws-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding-top: 0.5rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 575px) {
+  .pf-v5-c-login__container {
+    padding: 1.25rem 0.75rem 1.25rem;
+    align-content: start;
+  }
+  .pf-v5-c-login__main-header { padding: 1.5rem 1.25rem 0.25rem; }
+  .pf-v5-c-login__main-body { padding: 0.75rem 1.25rem 1.25rem; }
+  .pf-v5-c-login__main-footer { padding: 0 1.25rem 1.25rem; }
+  #kc-page-title { font-size: 1.4rem; }
+  /* 16px inputs stop iOS Safari zooming on focus */
+  .pf-v5-c-form-control input { font-size: 16px; }
+}
+
+/* ---------- Live glow: light travelling around the card frame ---------- */
+@property --ws-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ws-orbit {
+  to { --ws-angle: 360deg; }
+}
+
+@keyframes ws-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+.pf-v5-c-login__main {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* bright arc orbiting the border, masked to a 2px ring */
+.pf-v5-c-login__main::before,
+.pf-v5-c-login__main::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--ws-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(76, 159, 254, 0.9) 290deg,
+    #7c5cff 330deg,
+    #a99bff 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  animation: ws-orbit 6s linear infinite;
+}
+
+/* same arc, blurred and unmasked-ish, for the soft halo */
+.pf-v5-c-login__main::after {
+  padding: 10px;
+  filter: blur(14px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: ws-orbit 6s linear infinite, ws-breathe 4s ease-in-out infinite;
+}
+
+/* the card keeps its own clipping so inner content respects the rounded corners */
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-body,
+.pf-v5-c-login__main-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-v5-c-login__main-header {
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

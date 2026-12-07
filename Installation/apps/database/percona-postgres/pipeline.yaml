@@ -1,0 +1,28 @@
+description: "Percona Distribution for PostgreSQL provides a highly consistent, scalable and reliable database."
+app_name: "Percona Postgres"
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Postgres Database"
+    default: "my-db"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where the database will be installed"
+    default: "platform"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: chart-2.7.0.tgz
+    namespace: $NAMESPACE
+    values_file: values-db.yaml
+    wait: true
+
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

@@ -1,0 +1,99 @@
+/* Semantic design tokens. Light on :root, dark override on [data-theme='dark'].
+   Same hex may map to different tokens by role — see plan token guide. */
+:root {
+  color-scheme: light;
+
+  --bg-app: #f5f5f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f8fafc;
+  --bg-hover: #f3f4f6;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #475569;
+  --text-muted: #888888;
+  --text-inverse: #ffffff;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --accent: #0078d4;
+  --accent-hover: #0969da;
+  --accent-contrast: #ffffff;
+
+  --danger-fg: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --warning-fg: #92400e;
+  --warning-bg: #fef3c7;
+  --warning-border: #f59e0b;
+  --success-fg: #065f46;
+  --success-bg: #d1fae5;
+  --success-border: #6ee7b7;
+  --info-fg: #0969da;
+  --info-bg: #eff6ff;
+
+  --overlay: rgba(0, 0, 0, 0.5);
+  --shadow-sm: rgba(0, 0, 0, 0.08);
+  --shadow-md: rgba(0, 0, 0, 0.15);
+
+  --input-bg: #ffffff;
+  --input-border: #d0d7de;
+  --code-bg: #f6f8fa;
+  --code-fg: #24292f;
+
+  --scrollbar-track: #f1f1f1;
+  --scrollbar-thumb: #888888;
+
+  --sidebar-bg: #1a1a1a;
+  --sidebar-fg: #e5e5e5;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-app: #0f1116;
+  --bg-surface: #1a1d24;
+  --bg-elevated: #21252e;
+  --bg-sunken: #14171d;
+  --bg-hover: #262b34;
+
+  --text-primary: #e6e8ec;
+  --text-secondary: #a9b1bd;
+  --text-muted: #7a828e;
+  --text-inverse: #0f1116;
+
+  --border: #2c313a;
+  --border-strong: #3a4150;
+
+  --accent: #4c9ffe;
+  --accent-hover: #6cb0ff;
+  --accent-contrast: #0f1116;
+
+  --danger-fg: #f87171;
+  --danger-bg: #2a1414;
+  --danger-border: #5b2626;
+  --warning-fg: #fbbf24;
+  --warning-bg: #2a2010;
+  --warning-border: #5b4410;
+  --success-fg: #34d399;
+  --success-bg: #0f2a1f;
+  --success-border: #1f5b44;
+  --info-fg: #4c9ffe;
+  --info-bg: #12233a;
+
+  --overlay: rgba(0, 0, 0, 0.7);
+  --shadow-sm: rgba(0, 0, 0, 0.5);
+  --shadow-md: rgba(0, 0, 0, 0.6);
+
+  --input-bg: #14171d;
+  --input-border: #3a4150;
+  --code-bg: #14171d;
+  --code-fg: #e6e8ec;
+
+  --scrollbar-track: #1a1d24;
+  --scrollbar-thumb: #3a4150;
+
+  --sidebar-bg: #14171d;
+  --sidebar-fg: #e6e8ec;
+}

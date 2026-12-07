@@ -1,0 +1,72 @@
+description: "OpenCode is an open-source, provider-agnostic AI coding agent with a browser-based web UI (opencode web). It runs as a headless server bound to 0.0.0.0 and is served through the platform Gateway. Configure at least one provider API key (OpenAI, Anthropic, ...) at install time; the web UI is protected by HTTP basic auth (OPENCODE_SERVER_PASSWORD)."
+
+app_name: "OpenCode"
+
+version: "0.1.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for opencode"
+    default: "opencode"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where opencode will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Public hostname for opencode (Gateway HTTPRoute)"
+    default: "opencode.example.com"
+    required: true
+  OPENCODE_SERVER_USERNAME:
+    description: "Basic-auth username for the opencode web UI"
+    default: "opencode"
+    required: false
+  OPENCODE_SERVER_PASSWORD:
+    description: "Basic-auth password for the opencode web UI (required — opencode refuses to be reachable without one)"
+    default: ""
+    required: true
+  OPENAI_API_KEY:
+    description: "Optional OpenAI (or OpenAI-compatible) API key"
+    default: ""
+    required: false
+  ANTHROPIC_API_KEY:
+    description: "Optional Anthropic API key"
+    default: ""
+    required: false
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_yaml
+    file: "pvc.yaml"
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 10m
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

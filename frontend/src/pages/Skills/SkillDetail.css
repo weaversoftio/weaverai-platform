@@ -1,0 +1,52 @@
+/* Skill detail page. Tokens only — see Skills.css for the shared primitives. */
+
+.skills-back-link {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.skills-overview {
+  max-width: 860px;
+}
+
+.skills-file-content {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--code-fg);
+  white-space: pre;
+}
+
+.skills-versions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 720px;
+}
+.skills-versions-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  margin-bottom: 8px;
+}
+.skills-versions-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.skills-versions-list li > :last-child {
+  margin-left: auto;
+}

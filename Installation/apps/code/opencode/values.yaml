@@ -1,0 +1,31 @@
+# Values passed to the opencode chart on install. Pipeline vars ($UPPER) are
+# substituted by the install engine; empty optional vars are pruned from
+# extraEnvVars so unset providers stay unconfigured (see _prune_empty_extra_env_vars).
+image:
+  repository: weaverai-registry.local/anomalyco/opencode
+  tag: "latest"
+
+port: 4096
+replicaCount: 1
+
+storageClass: mayastor-1rep-wait
+size: 20Gi
+existingClaim: "opencode-data-v1"
+
+extraEnvVars:
+  - name: OPENCODE_SERVER_USERNAME
+    value: "$OPENCODE_SERVER_USERNAME"
+  - name: OPENCODE_SERVER_PASSWORD
+    value: "$OPENCODE_SERVER_PASSWORD"
+  - name: OPENAI_API_KEY
+    value: "$OPENAI_API_KEY"
+  - name: ANTHROPIC_API_KEY
+    value: "$ANTHROPIC_API_KEY"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 2000m
+    memory: 2Gi

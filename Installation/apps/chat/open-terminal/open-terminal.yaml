@@ -1,0 +1,563 @@
+# open-terminal.yaml — offline Open Terminal orchestrator + operator (Terminals chart 0.5.0)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: terminals.openwebui.com
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+spec:
+  group: openwebui.com
+  scope: Namespaced
+  names:
+    plural: terminals
+    singular: terminal
+    kind: Terminal
+    listKind: TerminalList
+    shortNames:
+      - term
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required:
+            - spec
+          properties:
+            spec:
+              type: object
+              required:
+                - userId
+              properties:
+                userId:
+                  type: string
+                image:
+                  type: string
+                  default: "weaverai-registry.local/open-webui/open-terminal:0.11.34-slim"
+                resources:
+                  type: object
+                  properties:
+                    requests:
+                      type: object
+                      properties:
+                        cpu:
+                          type: string
+                          default: "100m"
+                        memory:
+                          type: string
+                          default: "256Mi"
+                    limits:
+                      type: object
+                      properties:
+                        cpu:
+                          type: string
+                          default: "1"
+                        memory:
+                          type: string
+                          default: "1Gi"
+                idleTimeoutMinutes:
+                  type: integer
+                  default: 30
+                  minimum: 1
+                packages:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                pipPackages:
+                  type: array
+                  items:
+                    type: string
+                  default: []
+                persistence:
+                  type: object
+                  properties:
+                    enabled:
+                      type: boolean
+                      default: true
+                    size:
+                      type: string
+                      default: "2Gi"
+                    storageClass:
+                      type: string
+            status:
+              type: object
+              properties:
+                phase:
+                  type: string
+                  enum:
+                    - Pending
+                    - Provisioning
+                    - Running
+                    - Idle
+                    - Error
+                podName:
+                  type: string
+                serviceName:
+                  type: string
+                serviceUrl:
+                  type: string
+                apiKeySecret:
+                  type: string
+                lastActivityAt:
+                  type: string
+                  format: date-time
+                message:
+                  type: string
+                conditions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      status:
+                        type: string
+                        enum: ["True", "False", "Unknown"]
+                      lastTransitionTime:
+                        type: string
+                        format: date-time
+                      reason:
+                        type: string
+                      message:
+                        type: string
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: User
+          type: string
+          jsonPath: .spec.userId
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+        - name: Service URL
+          type: string
+          jsonPath: .status.serviceUrl
+          priority: 1
+        - name: Last Activity
+          type: date
+          jsonPath: .status.lastActivityAt
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: open-terminal
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: open-terminal-operator
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+rules:
+  # Terminals CR is cluster-scoped; keep create/delete here.
+  - apiGroups: ["openwebui.com"]
+    resources: ["terminals", "terminals/status"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Cluster-wide read + create/update only — no delete on PVC/secrets so a
+  # compromised operator cannot wipe platform/catalog volumes or Helm secrets.
+  - apiGroups: [""]
+    resources: ["pods", "services", "persistentvolumeclaims", "secrets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: open-terminal-operator
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: open-terminal-operator
+subjects:
+  - kind: ServiceAccount
+    name: open-terminal
+    namespace: platform
+
+---
+# Namespace-scoped delete for sandbox pods/services/PVCs/secrets only.
+# Combined with Installation/core/protect-platform (labeled PVCs + core Helm
+# release deny-delete), this cannot remove protected platform volumes.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: open-terminal-operator
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "persistentvolumeclaims", "secrets"]
+    verbs: ["delete"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: open-terminal-operator
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: open-terminal-operator
+subjects:
+  - kind: ServiceAccount
+    name: open-terminal
+    namespace: platform
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: open-terminal-api-key
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+type: Opaque
+stringData:
+  api-key: REPLACE_ME_API_KEY
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-terminal-operator
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  progressDeadlineSeconds: 600
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: open-terminal
+      app.kubernetes.io/component: operator
+
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: open-terminal
+        app.kubernetes.io/component: operator
+
+    spec:
+      serviceAccountName: open-terminal
+
+      nodeSelector:
+        kubernetes.io/hostname: example-node
+
+      terminationGracePeriodSeconds: 30
+
+      containers:
+        - name: operator
+          image: weaverai-registry.local/open-webui/terminals-operator:latest
+          imagePullPolicy: IfNotPresent
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: open-terminal-orchestrator-data
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: open-terminal-ensure-policy
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+data:
+  ensure_policy.py: |
+    import json
+    import os
+    import time
+    import urllib.error
+    import urllib.request
+
+    KEY = os.environ.get("TERMINALS_API_KEY", "")
+    IMAGE = os.environ.get("TERMINALS_KUBERNETES_IMAGE", "")
+    IDLE = os.environ.get("TERMINALS_IDLE_TIMEOUT_MINUTES", "30")
+    BASE = "http://127.0.0.1:8080"
+    # storage + storage_mode required for per-user PVCs; omit storage => ephemeral sandboxes
+    STORAGE = os.environ.get("TERMINALS_KUBERNETES_STORAGE_SIZE", "2Gi")
+    STORAGE_MODE = os.environ.get("TERMINALS_KUBERNETES_STORAGE_MODE", "per-user")
+    BODY = json.dumps(
+        {
+            "image": IMAGE,
+            "cpu_limit": "1",
+            "memory_limit": "1Gi",
+            "idle_timeout_minutes": int(IDLE or "30"),
+            "storage": STORAGE,
+            "storage_mode": STORAGE_MODE,
+        }
+    ).encode()
+
+    def wait_health():
+        for _ in range(60):
+            try:
+                urllib.request.urlopen(BASE + "/health", timeout=2)
+                return True
+            except Exception:
+                time.sleep(2)
+        return False
+
+    def put(path):
+        req = urllib.request.Request(
+            BASE + path,
+            data=BODY,
+            method="PUT",
+            headers={
+                "Authorization": "Bearer " + KEY,
+                "Content-Type": "application/json",
+            },
+        )
+        return urllib.request.urlopen(req, timeout=20)
+
+    if not KEY or not IMAGE:
+        print("ensure_policy: missing TERMINALS_API_KEY or TERMINALS_KUBERNETES_IMAGE")
+        raise SystemExit(0)
+    if not wait_health():
+        print("ensure_policy: orchestrator /health timeout")
+        raise SystemExit(0)
+    last = None
+    for path in ("/api/v1/policies/open-terminal", "/policies/open-terminal"):
+        try:
+            r = put(path)
+            print("ensure_policy: upserted open-terminal via", path, r.status)
+            raise SystemExit(0)
+        except urllib.error.HTTPError as e:
+            last = "%s %s %s" % (path, e.code, e.read()[:300])
+            print("ensure_policy:", last)
+            if e.code not in (404, 405, 422):
+                raise SystemExit(0)
+        except Exception as e:
+            last = "%s %s" % (path, e)
+            print("ensure_policy:", last)
+    print("ensure_policy: skipped:", last)
+    raise SystemExit(0)
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-terminal-orchestrator
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  progressDeadlineSeconds: 600
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: open-terminal
+      app.kubernetes.io/component: orchestrator
+
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: open-terminal
+        app.kubernetes.io/component: orchestrator
+
+    spec:
+      serviceAccountName: open-terminal
+
+      nodeSelector:
+        kubernetes.io/hostname: example-node
+
+      terminationGracePeriodSeconds: 30
+
+      containers:
+        - name: orchestrator
+          image: weaverai-registry.local/open-webui/terminals:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: TERMINALS_PORT
+              value: "8080"
+            - name: TERMINALS_BACKEND
+              value: kubernetes-operator
+            - name: TERMINALS_KUBERNETES_NAMESPACE
+              value: platform
+            - name: TERMINALS_KUBERNETES_IMAGE
+              value: weaverai-registry.local/open-webui/open-terminal:0.11.34-slim
+            - name: TERMINALS_KUBERNETES_IMAGE_PULL_POLICY
+              value: IfNotPresent
+            - name: TERMINALS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: open-terminal-api-key
+                  key: api-key
+            - name: TERMINALS_IDLE_TIMEOUT_MINUTES
+              value: "30"
+            - name: TERMINALS_DATA_DIR
+              value: /app/data
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          lifecycle:
+            postStart:
+              exec:
+                command: ["python", "/scripts/ensure_policy.py"]
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: ensure-policy
+              mountPath: /scripts
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: open-terminal-orchestrator-data
+        - name: ensure-policy
+          configMap:
+            name: open-terminal-ensure-policy
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: open-terminal-orchestrator
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: orchestrator
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: open-terminal
+  namespace: platform
+  labels:
+    app.kubernetes.io/name: open-terminal
+    app.kubernetes.io/component: chat
+spec:
+  hostnames:
+    - open-terminal.example.com
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: weaverai-gateway-fabric
+      namespace: platform
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: open-terminal-orchestrator
+          port: 8080
+          weight: 1
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 600s

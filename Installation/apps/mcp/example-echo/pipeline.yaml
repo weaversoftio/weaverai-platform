@@ -1,0 +1,14 @@
+description: Template for an external MCP entry. Set upstream_url to your MCP server before installing.
+app_name: example-echo
+version: 0.1.0
+has_ui: false
+mcp:
+  kind: external
+  transport: http
+  upstream_url: https://mcp.example.invalid/echo
+  tools_introspect: true
+  tags: [demo]
+  public: true
+  audit: true
+vars: {}
+install: []

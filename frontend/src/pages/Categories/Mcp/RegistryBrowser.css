@@ -1,0 +1,85 @@
+.registry-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.registry-browser .registry-search-box {
+  flex: none;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 420px;
+}
+
+.registry-card {
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+}
+.registry-card:hover {
+  transform: none;
+}
+
+.registry-card-source {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.registry-card-desc {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.registry-card-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  width: fit-content;
+}
+.registry-card-repo:hover {
+  text-decoration: underline;
+}
+
+.registry-options {
+  margin-top: 10px;
+}
+
+.registry-option-badge {
+  font-weight: 600;
+}
+.registry-option-badge.installable {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border-color: var(--success-border);
+}
+.registry-option-badge.disabled {
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.registry-card-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.load-more-button {
+  align-self: center;
+}

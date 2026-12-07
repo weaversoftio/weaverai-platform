@@ -1,0 +1,763 @@
+/* Dump target configuration panel.
+   Tokens only (see styles/tokens.css) — no raw colours. Spacing sticks to the
+   8/12/14/16/20/24/32 ramp, radii to 4 input / 8 banner / 10 panel / 12-14 card
+   / 999 pill, type to 11px uppercase label / 13 meta / 14 value.
+
+   Reused rather than redefined: .component-card, .bk-panel, .bk-input,
+   .bk-badge, .bk-status-*, .bk-pill, .btn/.btn-primary/.btn-secondary/.btn-link,
+   .pod-status-dot.pod-status-*, .empty-state, .error-message, .copy-button. */
+
+.dtc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.dtc--card {
+  padding: 20px 24px;
+}
+
+.dtc--inline {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-sunken);
+}
+
+/* ---- header --------------------------------------------------------------- */
+
+.dtc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dtc-header-main,
+.dtc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dtc-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dtc-verdict {
+  letter-spacing: 0.04em;
+}
+
+.dtc-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dtc-chip--override {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.dtc-probed {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.dtc-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+}
+.dtc-icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.dtc-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- method switcher ------------------------------------------------------ */
+
+.dtc-methods {
+  display: flex;
+  gap: 8px;
+}
+
+.dtc-method {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dtc-method.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+/* ---- banners -------------------------------------------------------------- */
+
+.dtc-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.dtc-banner--ok {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border: 1px solid var(--success-border);
+}
+
+.dtc-banner--warn {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border: 1px solid var(--warning-border);
+}
+
+/* ---- collapsed strip: the whole bug at a glance --------------------------- */
+
+.dtc-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+}
+
+.dtc-strip-mono,
+.dtc-value--mono,
+.dtc-cmd,
+.dtc-fail-msg {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.dtc-strip-mono {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.dtc-strip-arrow,
+.dtc-strip-phase {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.dtc-strip-missing {
+  color: var(--danger-fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---- expanders ------------------------------------------------------------ */
+
+.dtc-expander {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dtc-expander--sub {
+  color: var(--text-secondary);
+}
+
+.dtc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---- failure block -------------------------------------------------------- */
+
+.dtc-fail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--danger-border);
+  border-left: 4px solid var(--danger-fg);
+  border-radius: 8px;
+  background: var(--danger-bg);
+}
+
+.dtc-fail-head {
+  display: flex;
+  gap: 8px;
+  color: var(--danger-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dtc-fail-msg {
+  margin: 0;
+  width: 100%;
+  max-height: 240px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--danger-fg);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dtc-fail-sub {
+  margin: 0;
+  color: var(--danger-fg);
+  font-size: 13px;
+}
+
+/* ---- groups + fields ------------------------------------------------------ */
+
+.dtc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dtc-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dtc-group-note {
+  color: var(--warning-fg);
+  letter-spacing: 0;
+}
+
+.dtc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 24px;
+}
+
+.dtc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-left: 0;
+}
+
+.dtc-field--wide {
+  grid-column: 1 / -1;
+}
+
+.dtc-field-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+}
+
+.dtc-field-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dtc-field-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dtc-value {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dtc-value--mono {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.dtc-value--empty {
+  color: var(--text-muted);
+}
+
+.dtc-value--bad {
+  color: var(--danger-fg);
+}
+
+/* install-variables: the value is legible, the provenance is a hover away. */
+.dtc-value--from-var {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.dtc-field-note {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.dtc-field-default {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* At most one field is ever bad, so this is unmissable rather than noisy. */
+.dtc-field--bad {
+  padding-left: 12px;
+  border-left: 2px solid var(--danger-fg);
+}
+.dtc-field--bad .dtc-field-note {
+  color: var(--danger-fg);
+}
+
+.dtc-field-bang {
+  color: var(--danger-fg);
+  font-weight: 700;
+  cursor: help;
+}
+
+.dtc-field--overridden .dtc-field-label {
+  color: var(--accent);
+}
+
+.dtc-field-tag {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dtc-field-reset {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.dtc-field:hover .dtc-field-reset,
+.dtc-field-reset:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.dtc-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* override: filled accent. live-probe: hollow — "this is reality, not config". */
+.dtc-marker--override {
+  background: var(--accent);
+}
+
+.dtc-marker--probe {
+  border: 1.5px solid var(--text-muted);
+}
+
+.dtc-inline-copy {
+  flex: none;
+}
+
+/* 1.2s settle on the pod that just started matching. */
+.dtc-pod-flash {
+  animation: dtc-pod-flash 1.2s ease-out;
+}
+
+@keyframes dtc-pod-flash {
+  0% {
+    box-shadow: 0 0 0 6px var(--success-bg);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* ---- near miss ------------------------------------------------------------ */
+
+.dtc-nearmiss {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-sunken);
+}
+
+.dtc-nearmiss-title {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dtc-nearmiss-sub {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dtc-nearmiss-empty {
+  margin: 0;
+  color: var(--warning-fg);
+  font-size: 13px;
+}
+
+.dtc-nearmiss-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dtc-nearmiss-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dtc-nearmiss-name {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.dtc-nearmiss-count {
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.dtc-nearmiss-use {
+  margin-left: auto;
+  padding: 4px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dtc-nearmiss-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dtc-nearmiss-tag {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.dtc-nearmiss-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---- credentials + commands ---------------------------------------------- */
+
+.dtc-sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.dtc-sub-note {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.dtc-sub-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dtc-cmd {
+  margin: 0;
+  max-height: 200px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dtc-cmd-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dtc-reveal {
+  font-weight: 600;
+}
+
+.dtc-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.dtc-note--warn {
+  color: var(--warning-fg);
+}
+
+.dtc-warnings {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--warning-fg);
+  font-size: 13px;
+}
+
+/* ---- edit region ---------------------------------------------------------- */
+
+.dtc-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.dtc-edit-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dtc-edit-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dtc-edit-banner {
+  margin: 0;
+}
+
+.dtc-edit-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dtc-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 20px;
+  margin-top: 8px;
+}
+
+.dtc-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dtc-edit-field--wide {
+  grid-column: 1 / -1;
+}
+
+.dtc-edit-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dtc-edit-input {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.dtc-edit-input--mono {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 13px;
+}
+
+.dtc-edit-input--bad {
+  border-color: var(--danger-fg);
+}
+
+.dtc-edit-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.dtc-edit-error {
+  color: var(--danger-fg);
+  font-size: 12px;
+}
+
+.dtc-edit-clearpw {
+  align-self: flex-start;
+  font-size: 12px;
+}
+
+.dtc-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dtc-edit-resetall {
+  margin-left: auto;
+}
+
+.dtc-edit-dirty {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---- legend --------------------------------------------------------------- */
+
+.dtc-legend summary {
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dtc-legend ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dtc-legend .dtc-marker {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* ---- skeleton ------------------------------------------------------------- */
+/* Duplicated from pages/Skills/Skills.css `.skel` on purpose: a component must
+   not import a page stylesheet. `.skel` should eventually move to
+   styles/main.css and this block should then go away. */
+
+.dtc-skel-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dtc-skel {
+  background: linear-gradient(
+    90deg,
+    var(--bg-sunken) 25%,
+    var(--bg-hover) 37%,
+    var(--bg-sunken) 63%
+  );
+  background-size: 400% 100%;
+  animation: dtc-shimmer 1.3s ease infinite;
+  border-radius: 6px;
+}
+.dtc-skel-pill {
+  width: 96px;
+  height: 18px;
+  border-radius: 999px;
+}
+.dtc-skel-line {
+  width: 100%;
+  height: 12px;
+}
+.dtc-skel-line--short {
+  width: 60%;
+}
+
+@keyframes dtc-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dtc-skel {
+    animation: none;
+  }
+  .dtc-pod-flash {
+    animation: none;
+  }
+}

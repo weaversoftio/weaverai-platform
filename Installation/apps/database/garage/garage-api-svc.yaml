@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: garage-api-svc
+  labels:
+    app: garage
+    managed-by: weaverai-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: garage
+    app.kubernetes.io/instance: $RELEASE_NAME_BACKEND
+  ports:
+    - name: s3-api
+      port: 3900
+      targetPort: 3900
+      protocol: TCP

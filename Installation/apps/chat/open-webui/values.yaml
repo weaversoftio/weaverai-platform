@@ -1,0 +1,114 @@
+# Open WebUI Helm chart 14.6.0 (app 0.9.5) — WeaverAI catalog defaults
+# Env reference: https://docs.openwebui.com/getting-started/env-configuration/
+
+ollama:
+  enabled: false
+
+pipelines:
+  enabled: false
+
+tika:
+  enabled: false
+
+terminals:
+  enabled: false
+
+# Disable bundled Redis (air-gap / single-node); enable if you run external Redis
+websocket:
+  enabled: false
+
+image:
+  repository: weaverai-registry.local/open-webui/open-webui
+  tag: "0.9.5"
+  pullPolicy: IfNotPresent
+
+persistence:
+  enabled: true
+  size: 2Gi
+  # existingClaim / storageClass omitted — first install uses cluster default StorageClass;
+  # platform upgrade auto-detects bound PVC named RELEASE_NAME and reuses it
+
+ingress:
+  enabled: false
+
+service:
+  type: ClusterIP
+  port: 8080
+  annotations:
+    expose: "true"
+
+# First boot downloads embedding models; allow time before marking ready
+startupProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  failureThreshold: 60
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  failureThreshold: 12
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 120
+  periodSeconds: 15
+
+resources: {}
+
+# Optional: map public hostname to Gateway LB when cluster DNS does not resolve it (set GATEWAY_LB_IP at install)
+hostAliases:
+  - ip: "$GATEWAY_LB_IP"
+    hostnames:
+      - "$HTTPROUTE_HOSTNAME"
+
+copyAppData:
+  resources: {}
+
+# Substituted at install time from pipeline vars ($GATEWAY_SCHEME, $HTTPROUTE_HOSTNAME, …)
+extraEnvVars:
+  - name: WEBUI_URL
+    value: "$GATEWAY_SCHEME://$HTTPROUTE_HOSTNAME"
+  # Omitted when WEBUI_SECRET_KEY pipeline var is empty (pruned at install)
+  - name: WEBUI_SECRET_KEY
+    value: "$WEBUI_SECRET_KEY"
+  - name: ENABLE_SIGNUP
+    value: "false"
+  - name: ENABLE_LOGIN_FORM
+    value: "true"
+  - name: ENABLE_OAUTH_SIGNUP
+    value: "false"
+  - name: ENABLE_OAUTH_PERSISTENT_CONFIG
+    value: "false"
+  - name: CORS_ALLOW_ORIGIN
+    value: "$GATEWAY_SCHEME://$HTTPROUTE_HOSTNAME"
+  # Chart sets ENABLE_WEBSOCKET_SUPPORT from websocket.enabled (false in catalog); override so UI socket.io works (single-replica, in-process).
+  - name: ENABLE_WEBSOCKET_SUPPORT
+    value: "true"
+  - name: WEBUI_SESSION_COOKIE_SECURE
+    value: "true"
+  # Optional OIDC — applied when OAUTH_CLIENT_SECRET, KEYCLOAK_AUTH_HOSTNAME, and KEYCLOAK_REALM are set
+  - name: OAUTH_CLIENT_ID
+    value: "$OAUTH_CLIENT_ID"
+  - name: OAUTH_CLIENT_SECRET
+    value: "$OAUTH_CLIENT_SECRET"
+  - name: OPENID_PROVIDER_URL
+    value: "$GATEWAY_SCHEME://$KEYCLOAK_AUTH_HOSTNAME/realms/$KEYCLOAK_REALM/.well-known/openid-configuration"
+  - name: OPENID_REDIRECT_URI
+    value: "$GATEWAY_SCHEME://$HTTPROUTE_HOSTNAME/oauth/oidc/callback"
+  - name: OAUTH_PROVIDER_NAME
+    value: "Keycloak"
+  # Postgres instead of the default SQLite; omitted (falls back to sqlite) when
+  # DATABASE_URL_SECRET_NAME is empty (pruned at install)
+  - name: DATABASE_URL
+    valueFrom:
+      secretKeyRef:
+        name: "$DATABASE_URL_SECRET_NAME"
+        key: "$DATABASE_URL_SECRET_KEY"

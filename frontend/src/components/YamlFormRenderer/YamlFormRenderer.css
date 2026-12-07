@@ -1,0 +1,306 @@
+.yaml-form-field {
+  margin-bottom: 16px;
+}
+
+.yaml-form-field-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.yaml-form-type-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+  font-family: 'Courier New', monospace;
+}
+
+.yaml-form-label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 14px;
+  flex: 1;
+}
+
+.yaml-form-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+}
+
+.yaml-form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.yaml-form-boolean-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.yaml-form-boolean-btn {
+  flex: 1;
+  padding: 8px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.yaml-form-boolean-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.yaml-form-boolean-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+
+.yaml-form-null-btn {
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.yaml-form-null-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--bg-surface);
+}
+
+.yaml-form-object {
+  margin-bottom: 20px;
+}
+
+.yaml-form-root-object {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  background-color: var(--bg-surface);
+}
+
+.yaml-form-object-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.yaml-form-root-add-btn {
+  margin-bottom: 12px;
+  float: right;
+}
+
+.yaml-form-object-content {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.yaml-form-object-content .yaml-form-field-wrapper {
+  margin-bottom: 0;
+}
+
+.yaml-form-first-level {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.yaml-form-array {
+  margin-bottom: 20px;
+}
+
+.yaml-form-root-array {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  background-color: var(--bg-surface);
+}
+
+.yaml-form-array-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.yaml-form-array-content {
+  padding: 0;
+}
+
+.yaml-form-array-item {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 28px;
+}
+
+.yaml-form-array-item:last-child {
+  margin-bottom: 0;
+}
+
+.yaml-form-array-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.yaml-form-array-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  background-color: var(--bg-sunken);
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+}
+
+.yaml-form-array-connector {
+  width: 1.5px;
+  height: calc(100% + 4px);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border) 0px,
+    var(--border) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+  position: absolute;
+  left: 9px;
+  top: 20px;
+  bottom: -4px;
+}
+
+.yaml-form-array-item:last-child .yaml-form-array-connector {
+  display: none;
+}
+
+.yaml-form-add-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.yaml-form-add-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.yaml-form-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+  opacity: 0.5;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.yaml-form-delete-btn:hover {
+  opacity: 1;
+  color: var(--danger-fg);
+}
+
+.yaml-form-delete-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.yaml-form-remove-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+  opacity: 0.5;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.yaml-form-remove-btn:hover {
+  opacity: 1;
+  color: var(--danger-fg);
+}
+
+.yaml-form-remove-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.yaml-form-array-item-content {
+  margin-left: 0;
+}
+
+.yaml-form-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 13px;
+  padding: 8px 0;
+  text-align: left;
+}

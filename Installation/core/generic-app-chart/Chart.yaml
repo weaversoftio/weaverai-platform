@@ -1,0 +1,6 @@
+apiVersion: v2
+name: generic-app-chart
+description: Shared chart for agent-published apps (dev-mcp "custom" category). Deployment + Service only — HTTPRoute is a sibling static file applied via a separate apply_yaml pipeline task, not part of this chart.
+type: application
+version: 0.1.1
+appVersion: "0.1.1"

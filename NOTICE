@@ -1,0 +1,36 @@
+WeaverAI Platform
+Copyright 2026 Weaversoft
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+The application code depends on third-party open-source libraries (FastAPI,
+SQLAlchemy, Pydantic, the Kubernetes Python client, React, Vite and others)
+that are installed from their public package registries and are distributed
+under their own permissive licenses (MIT, BSD, Apache-2.0).
+
+The app catalog under Installation/ ships packaged Helm charts (*.tgz) and
+references container images of third-party projects. Those charts and images
+are NOT covered by this project's Apache-2.0 license; each remains under the
+license chosen by its authors. Notably:
+
+  - n8n ........................ Sustainable Use License (source-available,
+                                 not OSI open source; commercial restrictions)
+  - Garage ..................... AGPL-3.0
+  - WrenAI ..................... AGPL-3.0
+  - Redis (7.4 and later) ...... RSALv2 / SSPLv1 (check the image version used)
+  - Open WebUI ................. BSD-3-Clause with a branding clause
+  - NVIDIA GPU Operator ........ Apache-2.0 chart; driver/toolkit images under
+                                 NVIDIA license terms
+  - LiteLLM, Langfuse .......... MIT core; some directories under separate
+                                 enterprise licenses
+
+Other bundled charts (Keycloak, Zot, MetalLB, OpenEBS, Percona Operator,
+Qdrant, Gitea, code-server, Flowise, Headlamp, kube-prometheus-stack,
+trivy-operator, Velero, metrics-server, ...) are distributed under Apache-2.0
+or MIT. See each chart's own LICENSE file inside its .tgz archive.
+
+Installing an app from the catalog means you accept that app's license.

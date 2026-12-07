@@ -1,0 +1,38 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app: kube-prometheus-stack
+    component: grafana
+    managed-by: weaverai-platform
+  name: kube-prometheus-stack-grafana-route
+spec:
+  hostnames:
+  - $HTTPROUTE_HOSTNAME
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: weaverai-gateway-fabric
+  rules:
+  - backendRefs:
+    # Grafana subchart Service name/port, verified against the vendored chart
+    # (release name "$RELEASE_NAME" is expected to be "kube-prometheus-stack" per
+    # this pipeline's default; the Grafana subchart's fullname template is
+    # "{release-name}-grafana" and its default Service port is 80 -> targetPort 3000).
+    - group: ""
+      kind: Service
+      name: $RELEASE_NAME-grafana
+      port: 80
+      weight: 1
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - X-Frame-Options
+        set:
+        - name: Content-Security-Policy
+          value: "frame-ancestors 'self' http://*.$BASE_DOMAIN https://*.$BASE_DOMAIN"
+    matches:
+    - path:
+        type: PathPrefix
+        value: /

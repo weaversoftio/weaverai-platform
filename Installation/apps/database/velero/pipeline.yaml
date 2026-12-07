@@ -1,0 +1,140 @@
+description: "Velero — cluster backup & restore. Backs up stateful apps (label-scoped) and their volumes to the in-cluster Garage S3 store, using filesystem (Kopia) backup by default and CSI volume snapshots when a VolumeSnapshotClass is available."
+
+app_name: "Velero"
+
+version: "1.14.0"
+
+has_ui: false
+
+vars:
+  NAMESPACE:
+    description: "Namespace where Velero is installed"
+    default: "velero"
+    required: true
+  BACKUP_BUCKET:
+    description: "Garage bucket used to store backups (created by the garage component)"
+    default: "velero-backups"
+    required: true
+  GARAGE_NAMESPACE:
+    description: "Namespace where Garage S3 runs"
+    default: "platform"
+    required: true
+  GARAGE_S3_URL:
+    description: "In-cluster Garage S3 endpoint"
+    default: "http://garage.platform.svc:3900"
+    required: true
+  GARAGE_REGION:
+    description: "S3 region Garage is configured with (s3_region in garage.toml). The dev Garage uses us-east-1; verify against your deployment — a mismatch makes the BackupStorageLocation 'Unavailable' with AuthorizationHeaderMalformed."
+    default: "us-east-1"
+    required: true
+  VELERO_CHART_VERSION:
+    description: "vmware-tanzu/velero Helm chart version"
+    default: "7.2.1"
+    required: true
+  ENABLE_CSI:
+    description: "Enable CSI VolumeSnapshot backups (requires a VolumeSnapshotClass)"
+    default: "false"
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  # 1. Read the shared garage-credentials Secret (written by the garage
+  #    component) and write Velero's S3 credentials secret from it. The bucket
+  #    and access key are provisioned by the garage component, so Velero no
+  #    longer mints its own key.
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      echo "==> Reading garage-credentials Secret from '$GARAGE_NAMESPACE'"
+      KEY_ID=$(kubectl get secret garage-credentials -n "$GARAGE_NAMESPACE" \
+        -o jsonpath='{.data.access_key}' 2>/dev/null | base64 -d 2>/dev/null || echo "")
+      KEY_SECRET=$(kubectl get secret garage-credentials -n "$GARAGE_NAMESPACE" \
+        -o jsonpath='{.data.secret_key}' 2>/dev/null | base64 -d 2>/dev/null || echo "")
+      if [ -z "$KEY_ID" ] || [ -z "$KEY_SECRET" ]; then
+        echo "ERROR: garage-credentials Secret missing/incomplete in $GARAGE_NAMESPACE." >&2
+        echo "       Install the 'garage' component first." >&2
+        exit 1
+      fi
+
+      echo "==> Writing Velero S3 credentials secret"
+      CREDS=$(printf '[default]\naws_access_key_id=%s\naws_secret_access_key=%s\n' "$KEY_ID" "$KEY_SECRET")
+      kubectl create secret generic cloud-credentials -n "$NAMESPACE" \
+        --from-literal=cloud="$CREDS" \
+        --dry-run=client -o yaml | kubectl apply -f -
+      echo "Velero S3 credentials written from garage-credentials"
+
+  # 2. Install Velero via its upstream Helm chart, pointed at Garage.
+  #    Values are written with printf (one line per call) so every script line
+  #    stays within the YAML block scalar while the file gets correct indentation.
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      helm repo add vmware-tanzu https://vmware-tanzu.github.io/helm-charts >/dev/null 2>&1 || true
+      helm repo update vmware-tanzu >/dev/null 2>&1 || helm repo update >/dev/null 2>&1
+
+      USE_CSI="$ENABLE_CSI"
+      if [ "$USE_CSI" = "true" ]; then FEATURES="EnableCSI"; else FEATURES=""; fi
+
+      VALUES_FILE=$(mktemp)
+      {
+        printf 'initContainers:\n'
+        printf '  - name: velero-plugin-for-aws\n'
+        printf '    image: velero/velero-plugin-for-aws:v1.10.0\n'
+        printf '    imagePullPolicy: IfNotPresent\n'
+        printf '    volumeMounts:\n'
+        printf '      - mountPath: /target\n'
+        printf '        name: plugins\n'
+        if [ "$USE_CSI" = "true" ]; then
+          printf '  - name: velero-plugin-for-csi\n'
+          printf '    image: velero/velero-plugin-for-csi:v0.7.1\n'
+          printf '    imagePullPolicy: IfNotPresent\n'
+          printf '    volumeMounts:\n'
+          printf '      - mountPath: /target\n'
+          printf '        name: plugins\n'
+        fi
+        printf 'configuration:\n'
+        printf '  features: %s\n' "$FEATURES"
+        printf '  backupStorageLocation:\n'
+        printf '    - name: garage-default\n'
+        printf '      provider: aws\n'
+        printf '      bucket: %s\n' "$BACKUP_BUCKET"
+        printf '      default: true\n'
+        printf '      config:\n'
+        printf '        region: %s\n' "$GARAGE_REGION"
+        printf '        s3ForcePathStyle: "true"\n'
+        printf '        s3Url: %s\n' "$GARAGE_S3_URL"
+        printf 'credentials:\n'
+        printf '  useSecret: true\n'
+        printf '  existingSecret: cloud-credentials\n'
+        printf 'deployNodeAgent: true\n'
+        printf 'snapshotsEnabled: %s\n' "$USE_CSI"
+      } > "$VALUES_FILE"
+
+      echo "==> helm upgrade --install velero (chart $VELERO_CHART_VERSION, CSI=$USE_CSI)"
+      # upgradeCRDs=false: the chart's CRD-upgrade hook pulls docker.io/bitnami/kubectl,
+      # which Bitnami removed from Docker Hub (the job hangs on ImagePullBackOff and the
+      # whole install times out). The chart still installs CRDs from its crds/ dir on a
+      # fresh install, so skipping the hook is safe. Verified end-to-end on k8s 1.31.
+      helm upgrade --install velero vmware-tanzu/velero \
+        --namespace "$NAMESPACE" \
+        --version "$VELERO_CHART_VERSION" \
+        --set upgradeCRDs=false \
+        -f "$VALUES_FILE" \
+        --wait --timeout 5m
+      rm -f "$VALUES_FILE"
+
+  - task: rollout
+    deployment: velero
+    namespace: $NAMESPACE
+    timeout: 300s
+
+uninstall:
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      helm uninstall velero -n "$NAMESPACE" 2>/dev/null || true
+      kubectl delete secret cloud-credentials -n "$NAMESPACE" --ignore-not-found=true
+      echo "Velero uninstalled (backups in Garage are retained)"

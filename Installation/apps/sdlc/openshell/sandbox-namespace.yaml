@@ -1,0 +1,17 @@
+# The NYXUS sandbox namespace, where OpenShell creates the per-ticket sandboxes. The gateway chart puts its
+# sandbox ServiceAccount, Role and NetworkPolicy here, so the namespace must exist before it; the nyxus
+# chart owns it. The Helm ownership metadata below makes the nyxus release ADOPT this namespace on its first
+# install (Helm >= 3.2), so the two components never fight over it. The same manifest is applied by the NYXUS
+# component; keep both copies identical. Pod Security `restricted` (the nyxus chart enforces the same).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: $SANDBOX_NAMESPACE
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nyxus
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+  annotations:
+    meta.helm.sh/release-name: $NYXUS_RELEASE
+    meta.helm.sh/release-namespace: $NYXUS_NAMESPACE

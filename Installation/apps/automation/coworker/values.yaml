@@ -1,0 +1,73 @@
+# CoWorker — WeaverAI catalog defaults.
+# $UPPER vars are substituted from the install form when VALUES_FILE is created.
+# AUTO_REPLACE_* image/S3 placeholders are filled by the pipeline sed step.
+nameOverride: ""
+fullnameOverride: "coworker"
+
+imagePullPolicy: Always
+
+postgres:
+  image:
+    repository: AUTO_REPLACE_IMAGE_REGISTRY/postgres
+    tag: "16-alpine"
+  user: $POSTGRES_USER
+  password: $POSTGRES_PASSWORD
+  database: coworker_dashboard
+  storage: 10Gi
+  storageClassName: ""
+  resources: {}
+
+api:
+  replicaCount: 1
+  image:
+    repository: AUTO_REPLACE_IMAGE_REGISTRY/coworker-api
+    tag: AUTO_REPLACE_IMAGE_TAG
+  initImage:
+    repository: AUTO_REPLACE_IMAGE_REGISTRY/busybox
+    tag: "1.36"
+    pullPolicy: IfNotPresent
+  resources: {}
+  databaseUrlOverride: ""
+  # Filled by install pipeline (public HTTPS URL through the Gateway).
+  publicApiBaseUrl: "AUTO_REPLACE_PUBLIC_API_BASE"
+  env:
+    # API syncs password_hash from ADMIN_PASSWORD; email is aligned post-install in pipeline.
+    syncAdminPasswordFromEnv: "true"
+    transcriptionProvider: faster_whisper
+    transcriptionFasterWhisperModelPath: /app/bundled_models/ivrit-ai/whisper-large-v3-ct2
+    transcriptionWorkerEnabled: "true"
+    clientDownloadMacUrl: /downloads/CoWorker-macos.dmg
+    clientDownloadWindowsUrl: /downloads/CoWorker-Setup.exe
+    clientDownloadInstructions: ""
+    clientDownloadStaticDir: client_installers
+  s3:
+    endpointUrl: "AUTO_REPLACE_S3_ENDPOINT_URL"
+    region: "garage"
+    bucket: "AUTO_REPLACE_S3_BUCKET"
+    macKey: "v1/CoWorker-macos.dmg"
+    windowsKey: "v1/CoWorker-Setup.exe"
+    presignTtlSeconds: 600
+    accessKey: "AUTO_REPLACE_S3_ACCESS_KEY"
+    secretKey: "AUTO_REPLACE_S3_SECRET_KEY"
+
+web:
+  replicaCount: 1
+  image:
+    repository: AUTO_REPLACE_IMAGE_REGISTRY/coworker-web
+    tag: AUTO_REPLACE_IMAGE_TAG
+  initImage:
+    repository: AUTO_REPLACE_IMAGE_REGISTRY/busybox
+    tag: "1.36"
+    pullPolicy: IfNotPresent
+  resources: {}
+  service:
+    type: ClusterIP
+    nodePort: null
+
+jwt:
+  secret: $JWT_SECRET
+
+# Taken from install-form ADMIN_EMAIL / ADMIN_PASSWORD → coworker-credentials → API env.
+admin:
+  email: $ADMIN_EMAIL
+  password: $ADMIN_PASSWORD

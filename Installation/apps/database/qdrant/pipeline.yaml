@@ -1,0 +1,31 @@
+description: "Qdrant is a vector similarity search engine and vector database. It provides a production-ready service with a convenient API to store, search, and manage points—vectors with an additional payload."
+
+app_name: "Qdrant"
+
+version: "1.16.2"
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Qdrant"
+    default: "qdrant"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Qdrant will be installed"
+    default: "platform"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

@@ -1,0 +1,115 @@
+description: "LiteLLM AI Gateway provides an OpenAI-compatible proxy to route requests across model providers and local inference endpoints."
+
+app_name: "LiteLLM"
+
+version: "1.1.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for LiteLLM"
+    default: "litellm"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where LiteLLM will be installed"
+    default: "inference"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by LiteLLM HTTPRoute"
+    default: "litellm.example.com"
+    required: true
+  KEYCLOAK_AUTH_HOSTNAME:
+    description: "Keycloak public hostname (host only, no scheme) for LiteLLM Admin UI SSO. Leave empty for master-key-only login."
+    default: ""
+    required: false
+  KEYCLOAK_REALM:
+    description: "Keycloak realm name (e.g. weaverai from core install)"
+    default: "weaverai"
+    required: false
+  ACMEOPS_ENDPOINT:
+    description: "AcmeOps usage-ingest endpoint LiteLLM reports every request to. Leave empty if AcmeOps isn't installed."
+    default: ""
+    required: false
+  ACMEOPS_API_KEY:
+    description: "AcmeOps usage-ingest API key (must match AcmeOps' USAGE_INGEST_API_KEY)"
+    default: "dev_api_key_123"
+    required: false
+    sensitive: true
+  LITELLM_POSTGRES_PASSWORD:
+    description: "LiteLLM PostgreSQL password. Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_LITELLM_POSTGRES_PASSWORD"
+    required: true
+    sensitive: true
+
+install:
+  - task: keycloak_register_client
+    client_id: litellm
+    redirect_uris:
+      - "https://$HTTPROUTE_HOSTNAME/sso/callback"
+    keycloak_external_url: "https://$KEYCLOAK_AUTH_HOSTNAME"
+    realm: $KEYCLOAK_REALM
+    secret_name: litellm-oidc-sso
+    namespace: $NAMESPACE
+    release: $RELEASE_NAME
+
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      CLIENT_ID=$(kubectl get secret litellm-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_ID}' 2>/dev/null | base64 -d || echo "")
+      CLIENT_SECRET=$(kubectl get secret litellm-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_SECRET}' 2>/dev/null | base64 -d || echo "")
+      REALM_URL=$(kubectl get secret litellm-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.KEYCLOAK_REALM_URL}' 2>/dev/null | base64 -d || echo "")
+      if [ -z "$CLIENT_SECRET" ] || [ -z "$REALM_URL" ]; then
+        echo "Keycloak SSO not configured, skipping LiteLLM SSO setup"
+        exit 0
+      fi
+      echo "Configuring OIDC SSO for LiteLLM Admin UI..."
+      kubectl set env deployment/"$RELEASE_NAME" \
+        GENERIC_CLIENT_ID="$CLIENT_ID" \
+        GENERIC_CLIENT_SECRET="$CLIENT_SECRET" \
+        GENERIC_AUTHORIZATION_ENDPOINT="$REALM_URL/protocol/openid-connect/auth" \
+        GENERIC_TOKEN_ENDPOINT="$REALM_URL/protocol/openid-connect/token" \
+        GENERIC_USERINFO_ENDPOINT="$REALM_URL/protocol/openid-connect/userinfo" \
+        GENERIC_REDIRECT_URI="https://$HTTPROUTE_HOSTNAME/sso/callback" \
+        GENERIC_USER_EMAIL_ATTRIBUTE="email" \
+        GENERIC_USER_DISPLAY_NAME_ATTRIBUTE="name" \
+        GENERIC_USER_FIRST_NAME_ATTRIBUTE="given_name" \
+        GENERIC_USER_LAST_NAME_ATTRIBUTE="family_name" \
+        PROXY_BASE_URL="https://$HTTPROUTE_HOSTNAME" \
+        -n "$NAMESPACE"
+      kubectl rollout restart deployment/"$RELEASE_NAME" -n "$NAMESPACE"
+      kubectl rollout status deployment/"$RELEASE_NAME" -n "$NAMESPACE" --timeout=120s
+      echo "LiteLLM SSO configured successfully"
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      kubectl delete secret litellm-oidc-sso -n "$NAMESPACE" --ignore-not-found=true
+      echo "LiteLLM SSO secret cleaned up"
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opencode-data-v1
+  labels:
+    app: opencode
+    component: opencode
+    managed-by: weaverai-platform
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: mayastor-1rep-wait
+  resources:
+    requests:
+      storage: 20Gi

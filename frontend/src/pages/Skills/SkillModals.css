@@ -1,0 +1,197 @@
+/* Modal chrome for the Skills upload + review flows. Tokens only. */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px var(--shadow-md);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-card.skills-modal-wide {
+  max-width: 960px;
+}
+
+.modal-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-card-header h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.modal-close-x {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+}
+.modal-close-x:hover {
+  color: var(--text-primary);
+}
+
+.modal-card-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* --- review layout --- */
+
+.skills-review-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.skills-review-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.skills-review-desc {
+  margin: 6px 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.skills-review-cols {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+@media (max-width: 780px) {
+  .skills-review-cols {
+    grid-template-columns: 1fr;
+  }
+}
+.skills-review-cols h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.skills-review-doc {
+  border-left: 1px solid var(--border);
+  padding-left: 18px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+@media (max-width: 780px) {
+  .skills-review-doc {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+}
+
+.skills-file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.skills-file-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.skills-file-list li:nth-child(odd) {
+  background: var(--bg-sunken);
+}
+.skills-file-list li.is-script code {
+  color: var(--warning-fg);
+  font-weight: 600;
+}
+.skills-file-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+  background: none;
+  padding: 0;
+}
+
+/* --- upload form --- */
+
+.skills-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.skills-form-row label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.skills-form-row input[type='text'],
+.skills-form-row input[type='url'],
+.skills-form-row select {
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 13.5px;
+}
+.skills-form-row input:focus,
+.skills-form-row select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.skills-form-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.skills-file-input {
+  padding: 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  font-size: 13px;
+  color: var(--text-secondary);
+}

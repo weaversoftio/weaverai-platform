@@ -1,0 +1,37 @@
+# Metrics Server Helm values.
+#
+# --kubelet-insecure-tls (toggled via the KUBELET_INSECURE_TLS pipeline var,
+# default "true"): this platform's own installer (Installation/install-k8s.sh)
+# bootstraps a single-node kubeadm cluster. kubeadm does not enable kubelet
+# serving-certificate rotation/CA-signing by default, so each kubelet presents
+# a self-signed serving certificate that no CA Metrics Server trusts. Without
+# this flag every scrape fails with "x509: certificate signed by unknown
+# authority" and `kubectl top nodes/pods` (and this platform's cluster-
+# monitoring tools) report nothing.
+#
+# Tradeoff: this disables TLS certificate verification of the kubelet's
+# serving endpoint specifically (not the Metrics Server API itself), which is
+# a reduced-trust posture — acceptable given the trusted in-cluster network
+# this platform assumes, but not appropriate for every cluster. If the target
+# cluster's kubelets DO have properly CA-signed serving certs (e.g. a managed
+# cluster with serverTLSBootstrap enabled), set KUBELET_INSECURE_TLS to
+# "false" at install time to keep full TLS verification.
+
+# Air-gap: pull from the local registry (mirrored in image.tar as this ref).
+# Chart default tag is Chart.AppVersion (v0.9.0 for chart 3.14.0).
+image:
+  repository: weaverai-registry.local/metrics-server/metrics-server
+  tag: "v0.9.0"
+  pullPolicy: IfNotPresent
+
+args:
+  - "--kubelet-insecure-tls=$KUBELET_INSECURE_TLS"
+
+# Conservative resource footprint for small/single-node clusters.
+resources:
+  requests:
+    cpu: 40m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 200Mi

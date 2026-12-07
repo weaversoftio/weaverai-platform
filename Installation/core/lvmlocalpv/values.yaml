@@ -1,0 +1,62 @@
+# OpenEBS LVM-LocalPV — values for WeaverAI platform
+# All registries set to weaverai-registry.local so the installer can rewrite
+# them to the configured registry host in Zot/YourRegistry mode.
+
+storageCapacity: true
+
+rbac:
+  pspEnabled: false
+
+lvmNode:
+  driverRegistrar:
+    image:
+      registry: weaverai-registry.local/
+      repository: sig-storage/csi-node-driver-registrar
+      pullPolicy: IfNotPresent
+      tag: v2.13.0
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+lvmController:
+  resizer:
+    image:
+      registry: weaverai-registry.local/
+      repository: sig-storage/csi-resizer
+      pullPolicy: IfNotPresent
+      tag: v1.11.2
+  snapshotter:
+    image:
+      registry: weaverai-registry.local/
+      repository: sig-storage/csi-snapshotter
+      pullPolicy: IfNotPresent
+      tag: v7.0.0
+  snapshotController:
+    image:
+      registry: weaverai-registry.local/
+      repository: sig-storage/snapshot-controller
+      pullPolicy: IfNotPresent
+      tag: v7.0.0
+  provisioner:
+    image:
+      registry: weaverai-registry.local/
+      repository: sig-storage/csi-provisioner
+      pullPolicy: IfNotPresent
+      tag: v5.2.0
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+image:
+  registry: weaverai-registry.local/
+  repository: openebs/lvm-driver
+  pullPolicy: IfNotPresent
+  tag: 1.8.1

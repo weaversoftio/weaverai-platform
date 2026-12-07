@@ -1,0 +1,22 @@
+# Full cluster-admin equivalent: all API groups, all resources, all verbs.
+# Explicit metrics.k8s.io and core "" so metrics server and core resources are covered.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: headlamp-admin-role
+rules:
+# Core API group (pods, nodes, services, namespaces, etc.)
+- apiGroups: [""]
+  resources: ["*"]
+  verbs: ["*"]
+# All other API groups (apps, batch, metrics.k8s.io, networking.k8s.io, etc.)
+- apiGroups: ["*"]
+  resources: ["*"]
+  verbs: ["*"]
+# Non-resource URLs (e.g. /api, /healthz, /metrics)
+- nonResourceURLs: ["*"]
+  verbs: ["*"]
+# Explicit metrics.k8s.io (nodes/pods metrics) for clusters where * does not apply
+- apiGroups: ["metrics.k8s.io"]
+  resources: ["nodes", "pods"]
+  verbs: ["*"]

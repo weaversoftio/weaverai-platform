@@ -1,0 +1,6 @@
+apiVersion: v2
+name: platform-docs
+description: WeaverAI Platform documentation site (MkDocs + nginx)
+type: application
+version: 0.1.3
+appVersion: "0.1.3"

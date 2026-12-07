@@ -1,0 +1,5 @@
+installCRDs: true
+redisOperator:
+  imageName: weaverai-registry.local/opstree/redis-operator
+  imageTag: v0.22.2
+  imagePullPolicy: IfNotPresent

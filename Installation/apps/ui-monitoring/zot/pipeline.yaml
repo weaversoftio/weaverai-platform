@@ -1,0 +1,70 @@
+description: "Zot UI proxy for exposing a host Zot registry through the platform Gateway."
+
+app_name: "Zot UI Proxy"
+
+version: "0.1.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Release name for Zot UI proxy"
+    default: "zot-ui-proxy"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Zot UI proxy will be installed"
+    default: "platform"
+    required: true
+  ZOT_EXTERNAL_URL:
+    description: "External Zot registry URL (systemd on host)"
+    default: "https://192.0.2.20:443"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by Zot UI HTTPRoute"
+    default: "zot.example.com"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: exec_command
+    script: |
+      set -e
+      sed -i "s|^zotExternalUrl:.*$|zotExternalUrl: \"$ZOT_EXTERNAL_URL\"|g" "$VALUES_FILE"
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: "zot-ui-proxy-0.1.0.tgz"
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: apply_yaml
+    file: "nginx-configmap-patch.yaml"
+    namespace: $NAMESPACE
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      kubectl -n $NAMESPACE rollout restart deployment/$RELEASE_NAME
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

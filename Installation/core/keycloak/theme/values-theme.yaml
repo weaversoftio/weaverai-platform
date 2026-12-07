@@ -1,0 +1,18 @@
+# Helm overlay for the Bitnami Keycloak chart: mounts the `weaversoft` login theme.
+# The ConfigMap is created by install-theme.sh (apply). Layering this file on top of
+# values.yaml changes nothing but the volume + mount; the realm keeps its current
+# login theme until it is switched explicitly (see README.md).
+extraVolumes:
+  - name: weaversoft-theme
+    configMap:
+      name: keycloak-theme-weaversoft
+      # ConfigMap keys cannot contain "/", so map each key back to its theme path.
+      items:
+        - { key: theme.properties,  path: login/theme.properties }
+        - { key: weaversoft.css,    path: login/resources/css/weaversoft.css }
+        - { key: logo-white.png,    path: login/resources/img/logo-white.png }
+        - { key: favicon.ico,       path: login/resources/img/favicon.ico }
+extraVolumeMounts:
+  - name: weaversoft-theme
+    mountPath: /opt/bitnami/keycloak/themes/weaversoft
+    readOnly: true

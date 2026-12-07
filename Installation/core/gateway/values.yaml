@@ -1,0 +1,39 @@
+# NGINX Gateway Fabric - Values Configuration
+nginxGateway:
+  # GatewayClass name
+  gatewayClassName: nginx
+  
+  # Gateway controller name
+  gatewayControllerName: gateway.nginx.org/nginx-gateway-controller
+  
+  # Replicas
+  replicaCount: 1
+  
+  # Image
+  image:
+    repository: weaverai-registry.local/nginx-gateway-fabric
+    tag: 1.5.1
+    pullPolicy: IfNotPresent
+  
+  # Resources for the controller
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# NGINX (data plane) configuration
+nginx:
+  image:
+    repository: weaverai-registry.local/nginx
+    tag: 1.5.1
+    pullPolicy: IfNotPresent
+  
+# Service configuration
+service:
+  type: LoadBalancer
+  # Use the client's existing Internal LoadBalancer
+  annotations:
+    service.beta.kubernetes.io/azure-load-balancer-internal: "true"

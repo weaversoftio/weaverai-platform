@@ -1,0 +1,32 @@
+# Who may reach the OpenShell gateway: its own peers, the NYXUS release (controller, eval runner, bootstrap Job),
+# the sandbox supervisors and the OpenShell MCP (MCP Store entry openshell-mcp), on the gRPC port 8080 only. The
+# metrics port 9090 is not opened (no scraper is installed; add its namespace for 9090 when one is). Every other pod
+# in the cluster is refused. Every pipeline variable sits in block style: the WAIP installer reads a variable
+# followed by a closing brace as the braced form and swallows the brace, which breaks a flow map.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: openshell-gateway-ingress
+  namespace: $NAMESPACE
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: $RELEASE_NAME
+      app.kubernetes.io/name: openshell
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: $NYXUS_NAMESPACE
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: $SANDBOX_NAMESPACE
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: $MCP_NAMESPACE
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: openshell-mcp}
+      ports:
+        - {protocol: TCP, port: 8080}

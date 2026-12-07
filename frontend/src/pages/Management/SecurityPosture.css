@@ -1,0 +1,359 @@
+/* Security → Kubernetes. Reuses the shared .sec-* classes from
+   ManagementSecurity.css; only new pieces live here. Logical properties
+   throughout so it mirrors in RTL. */
+
+.posture {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.posture .sec-strip,
+.posture .sec-toolbar {
+  margin-block-end: 0;
+}
+
+.posture-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Area chips */
+.posture-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 10px;
+}
+
+.posture-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.posture-area:hover {
+  background: var(--bg-hover);
+}
+
+.posture-area.active {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.posture-area:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.posture-area-count {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.posture-findings .sec-toolbar {
+  margin-block-end: 12px;
+}
+
+/* Finding list */
+.posture-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.posture-item {
+  padding-block: 12px;
+  padding-inline: 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.posture-item + .posture-item {
+  border-block-start: 1px solid var(--border);
+}
+
+.posture-item.is-accepted {
+  background: var(--bg-sunken);
+}
+
+.posture-item.is-accepted .posture-item-main {
+  opacity: 0.7;
+}
+
+.posture-item-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  grid-template-areas: 'sev main actions';
+  align-items: start;
+  gap: 8px 14px;
+}
+
+.posture-item-sev {
+  grid-area: sev;
+}
+
+.posture-item-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.posture-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.posture-resource {
+  color: var(--text-secondary);
+}
+
+.posture-line {
+  margin: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.posture-accepted-note {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.posture-item-actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.posture-item-error {
+  margin-block-start: 8px;
+}
+
+.posture-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-start: 10px;
+  margin-inline-start: calc(5.5rem + 14px);
+  color: var(--text-secondary);
+}
+
+.posture-form-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.posture-form-controls .mgmt-users-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 360px;
+}
+
+/* Network isolation test */
+.posture-net {
+  gap: 10px;
+}
+
+.posture-net-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.posture-net-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.posture-running {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.posture-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.posture-verdict--enforced {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border-color: var(--success-border);
+}
+
+.posture-verdict--not_enforced {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border-color: var(--danger-border);
+}
+
+.posture-verdict--inconclusive {
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+
+.posture-verdict-detail {
+  min-width: 0;
+}
+
+.posture-results-wrap {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sec-root .posture-results {
+  width: 100%;
+}
+
+.sec-root .posture-results th,
+.sec-root .posture-results td {
+  text-align: start;
+  vertical-align: top;
+  padding-block: 8px;
+  padding-inline: 12px;
+}
+
+.sec-root .posture-results tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.posture-results tr.is-leak td {
+  background: var(--danger-bg);
+}
+
+.posture-result {
+  display: inline-block;
+  padding-block: 0;
+  padding-inline: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+
+.posture-result--leak {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border-color: var(--danger-border);
+}
+
+.posture-result--ok {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border-color: var(--success-border);
+}
+
+.posture-result--blocked_unexpectedly {
+  cursor: help;
+}
+
+.posture-result--leak[title] {
+  cursor: help;
+}
+
+@media (max-width: 760px) {
+  .posture-item-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'sev actions'
+      'main main';
+  }
+
+  .posture-form {
+    margin-inline-start: 0;
+  }
+
+  .posture-form-controls .mgmt-users-input {
+    max-width: none;
+  }
+
+  /* Results stack as cards */
+  .posture-results,
+  .posture-results tbody,
+  .posture-results tr,
+  .posture-results td {
+    display: block;
+    width: 100%;
+  }
+
+  .posture-results thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .posture-results tr {
+    padding-block: 6px;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .posture-results tbody tr:last-child {
+    border-block-end: 0;
+  }
+
+  .posture-results tr.is-leak {
+    background: var(--danger-bg);
+  }
+
+  .sec-root .posture-results td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 3px;
+    border-block-end: 0;
+    min-width: 0;
+  }
+
+  .posture-results td[data-label]::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+}

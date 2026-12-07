@@ -1,0 +1,6 @@
+apiVersion: v2
+name: mcp-server
+description: Shared chart for MCP Store entries (http/stdio/custom-built kinds).
+type: application
+version: 0.1.3
+appVersion: "0.1.3"

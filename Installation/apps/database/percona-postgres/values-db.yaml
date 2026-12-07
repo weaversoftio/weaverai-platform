@@ -1,0 +1,33 @@
+image: weaverai-registry.local/percona/percona-postgresql-operator:2.7.0-ppg17.5.2-postgres
+
+backups:
+  enabled: false
+
+proxy:
+  pgBouncer:
+    replicas: 2
+    image: weaverai-registry.local/percona/percona-pgbouncer:1.24.1
+
+pmm:
+  enabled: false
+  image:
+    repository: weaverai-registry.local/percona/pmm-client
+    tag: 3.3.0
+
+instances:
+  - name: instance1
+    replicas: 2  # primary + 1 replica
+
+    dataVolumeClaimSpec:
+      storageClassName: default
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi
+
+users:
+  - name: "my-db-pg-db"
+    databases:
+      - "my-db-pg-db"
+    options: "SUPERUSER"

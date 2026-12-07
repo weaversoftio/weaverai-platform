@@ -1,0 +1,76 @@
+{
+  "name": "app-pilot",
+  "version": "0.1.0",
+  "manifest": {
+    "kind": "http",
+    "transport": "http",
+    "image": "weaverai-registry.local/weaverai/apppilot:0.1.0",
+    "tools_introspect": true,
+    "allowed_roles": ["admin"],
+    "audit": true,
+    "cluster_access": false,
+    "tags": ["app-pilot", "apppilot", "custom-apps", "lifecycle", "sdlc"],
+    "env": [
+      {
+        "name": "MCP_HTTP_PORT",
+        "value": "8080"
+      },
+      {
+        "name": "WAIP_TOKEN",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "apppilot-secrets",
+            "key": "WAIP_TOKEN"
+          }
+        }
+      },
+      {
+        "name": "GITEA_PASSWORD",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "apppilot-secrets",
+            "key": "GITEA_PASSWORD"
+          }
+        }
+      },
+      {
+        "name": "REGISTRY_USERNAME",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "apppilot-secrets",
+            "key": "REGISTRY_USERNAME"
+          }
+        }
+      },
+      {
+        "name": "REGISTRY_PASSWORD",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "apppilot-secrets",
+            "key": "REGISTRY_PASSWORD"
+          }
+        }
+      },
+      {
+        "name": "GITEA_USER",
+        "value": "apppilot"
+      },
+      {
+        "name": "GITEA_URL",
+        "value": "http://gitea-http.platform.svc:3000"
+      },
+      {
+        "name": "GITEA_ORG",
+        "value": "apps"
+      },
+      {
+        "name": "WAIP_BASE_URL",
+        "value": "http://weaverai-platform-backend.platform.svc:9000"
+      },
+      {
+        "name": "PLATFORM_BASE_DOMAIN",
+        "value": "REPLACE_WITH_PLATFORM_BASE_DOMAIN"
+      }
+    ]
+  }
+}

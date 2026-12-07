@@ -1,0 +1,98 @@
+# LiteLLM gateway defaults for WeaverAI.
+# Update model routing and credentials before production use.
+
+replicaCount: 1
+
+image:
+  repository: weaverai-registry.local/berriai/litellm-database
+  pullPolicy: IfNotPresent
+  # Use a rolling stable tag to avoid removed version-specific tags.
+  tag: "main-latest"
+
+service:
+  type: ClusterIP
+  port: 4000
+
+# Use bundled standalone Postgres by default to keep install self-contained.
+db:
+  useExisting: false
+  deployStandalone: true
+
+postgresql:
+  architecture: standalone
+  image:
+    registry: weaverai-registry.local
+    repository: bitnami/postgresql
+    # Use published rolling tag to avoid stale pinned tags.
+    tag: "latest"
+  auth:
+    username: litellm
+    database: litellm
+    password: "$LITELLM_POSTGRES_PASSWORD"
+    postgres-password: "$LITELLM_POSTGRES_PASSWORD"
+
+redis:
+  enabled: false
+
+proxyConfigMap:
+  create: true
+
+proxy_config:
+  # Override chart defaults and start with no preconfigured models.
+  model_list: []
+  general_settings:
+    master_key: os.environ/PROXY_MASTER_KEY
+    # Required whenever Admin UI SSO is enabled (see pipeline.yaml) — without
+    # it LiteLLM rejects the SSO `return_to` param and login fails.
+    # docs/oauth-sso-setup.md § LiteLLM has the full gotcha writeup.
+    control_plane_url: "https://$HTTPROUTE_HOSTNAME"
+  litellm_settings:
+    callbacks: ["acmeops"]
+  # Usage-event callback to the platform's AcmeOps app. Substituted from
+  # pipeline vars; leave ACMEOPS_ENDPOINT empty to point this at nothing
+  # rather than deleting it, since litellm_settings.callbacks still names it.
+  callback_settings:
+    acmeops:
+      callback_type: generic_api
+      endpoint: "$ACMEOPS_ENDPOINT"
+      headers:
+        X-Api-key: "$ACMEOPS_API_KEY"
+
+# BestEffort QoS + a 1s probe timeout (chart default) was flapping the pod's
+# Service endpoint under load without ever restarting it. Give it a small
+# CPU/memory floor and enough probe headroom to ride out normal request
+# bursts. Kept modest on purpose: this ships on a single-node cluster that
+# already runs at ~97% CPU *requests* (see `kubectl describe node`) — a
+# bigger request here won't schedule the rolling-update surge pod.
+resources:
+  requests:
+    cpu: 100m
+    memory: 768Mi
+  limits:
+    cpu: "1"
+    memory: 2Gi
+
+livenessProbe:
+  timeoutSeconds: 5
+
+readinessProbe:
+  timeoutSeconds: 5
+
+startupProbe:
+  timeoutSeconds: 5
+
+envVars:
+  # Trust proxy headers so LiteLLM generates https:// redirects behind Gateway.
+  FORWARDED_ALLOW_IPS: "*"
+  STORE_MODEL_IN_DB: "True"
+  # LiteLLM admin/master key - CHANGE before installing (must start with "sk-").
+  # The platform reads it from these values to call the gateway.
+  PROXY_MASTER_KEY: sk-CHANGE_ME_LITELLM_MASTER_KEY
+
+# Admin UI SSO (GENERIC_CLIENT_ID, GENERIC_CLIENT_SECRET, PROXY_BASE_URL, ...)
+# is NOT set here. It's applied post-install via `kubectl set env` in
+# pipeline.yaml's exec_command step, sourced from the litellm-oidc-sso Secret
+# that keycloak_register_client creates — same pattern as
+# apps/ui-monitoring/headlamp/pipeline.yaml. Keeping it out of Helm values
+# means a plain `helm upgrade` (e.g. a values-only re-render) never has to
+# carry Keycloak client secrets through this file.

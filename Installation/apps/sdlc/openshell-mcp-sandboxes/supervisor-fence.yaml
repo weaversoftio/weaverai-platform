@@ -1,0 +1,57 @@
+# The outer fence of the MCP sandboxes (Calico, evaluated before every Kubernetes NetworkPolicy, order 100). OpenShell
+# 0.1.2 gives supervisors an allow-all NetworkPolicy that Kubernetes policies cannot narrow, so this is what really
+# bounds them. A supervisor may reach: this gateway (8080), cluster DNS, its own workload (5500), and PUBLIC internet
+# addresses on 80/443. Private and cluster ranges (pods, services, nodes) and the platform's own public address are
+# refused, so a sandbox never reaches the cluster's services. Each sandbox's OpenShell policy then decides, host by host
+# and binary by binary, which of those public sites it may actually use (default: none).
+apiVersion: projectcalico.org/v3
+kind: GlobalNetworkPolicy
+metadata:
+  name: default.$SANDBOX_NAMESPACE-supervisor-egress
+spec:
+  tier: default
+  order: 100
+  selector: projectcalico.org/namespace == '$SANDBOX_NAMESPACE' && openshell.ai/boundary-role == 'supervisor'
+  types: [Egress]
+  egress:
+    - action: Allow
+      protocol: TCP
+      destination:
+        namespaceSelector: projectcalico.org/name == '$NAMESPACE'
+        selector: app.kubernetes.io/name == 'openshell'
+        ports: [8080]
+    - action: Allow
+      protocol: UDP
+      destination:
+        namespaceSelector: projectcalico.org/name == 'kube-system'
+        selector: k8s-app == 'kube-dns'
+        ports: [53]
+    - action: Allow
+      protocol: TCP
+      destination:
+        namespaceSelector: projectcalico.org/name == 'kube-system'
+        selector: k8s-app == 'kube-dns'
+        ports: [53]
+    - action: Allow
+      protocol: TCP
+      destination:
+        namespaceSelector: projectcalico.org/name == '$SANDBOX_NAMESPACE'
+        selector: openshell.ai/boundary-role == 'workload'
+        ports: [5500]
+    - action: Allow
+      protocol: TCP
+      destination:
+        nets: [0.0.0.0/0]
+        notNets:
+          - 0.0.0.0/8
+          - 10.0.0.0/8
+          - 100.64.0.0/10
+          - 127.0.0.0/8
+          - 169.254.0.0/16
+          - 172.16.0.0/12
+          - 192.168.0.0/16
+          - 224.0.0.0/4
+          - 240.0.0.0/4
+          - $PLATFORM_PUBLIC_CIDR
+        ports: [80, 443]
+    - action: Deny

@@ -1,0 +1,207 @@
+description: "Garage is a lightweight, distributed object storage service (S3 compatible) designed for self-hosting."
+
+app_name: "Garage"
+
+version: "0.9.1"
+
+has_ui: true
+
+default_main_ui_route: garage-ui-route
+
+vars:
+  # This is the main release the system looks for when creating HTTPRoute
+  RELEASE_NAME:
+    description: "Helm release name for Garage UI"
+    default: "garage-ui"
+    required: true
+  RELEASE_NAME_BACKEND:
+    description: "Helm release name for Garage Backend"
+    default: "garage"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Garage will be installed"
+    default: "platform"
+    required: true
+  GARAGE_UI_HOSTNAME:
+    description: "Hostname used by Garage UI HTTPRoute (must match a Gateway listener)"
+    default: "garage.example.com"
+    required: true
+  GARAGE_API_HOSTNAME:
+    description: "Hostname used by Garage API HTTPRoute (must match a Gateway listener)"
+    default: "garage-api.example.com"
+    required: true
+  GATEWAY_SCHEME:
+    description: "http or https — must match Gateway TLS (used for garage-ui root_url)"
+    default: "https"
+    required: true
+  BACKUP_BUCKET:
+    description: "Garage bucket for database dump / app-backup storage"
+    default: "weaverai-backups"
+    required: true
+  DCS_BUCKET:
+    description: "Garage bucket for the DCS component's document storage"
+    default: "dcs-docs"
+    required: true
+  VELERO_BUCKET:
+    description: "Garage bucket for Velero cluster backups"
+    default: "velero-backups"
+    required: true
+  GARAGE_KEY_NAME:
+    description: "Name of the single platform S3 access key minted for all of the above buckets"
+    default: "garage-credentials"
+    required: true
+  GARAGE_ADMIN_TOKEN:
+    description: "Garage admin API token (shared by backend and UI). Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_GARAGE_ADMIN_TOKEN"
+    required: true
+    sensitive: true
+  GARAGE_METRICS_TOKEN:
+    description: "Garage metrics endpoint token. Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_GARAGE_METRICS_TOKEN"
+    required: true
+    sensitive: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  # Install Backend first
+  - task: apply_chart
+    release_name: $RELEASE_NAME_BACKEND
+    chart: "chart-0.9.1.tgz"
+    namespace: $NAMESPACE
+    values_file: "values.yaml"
+    wait: true
+
+  # Init Garage Layout (after backend, before UI)
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      # 1) Wait for Garage pod to be Ready
+      kubectl -n "$NAMESPACE" wait --for=condition=ready pod -l app.kubernetes.io/instance="$RELEASE_NAME_BACKEND" --timeout=180s
+
+      # 2) Get Garage pod name
+      POD="$(kubectl -n "$NAMESPACE" get pod -l app.kubernetes.io/instance="$RELEASE_NAME_BACKEND" -o jsonpath='{.items[0].metadata.name}')"
+
+      # 3) Check current layout version
+      if kubectl -n "$NAMESPACE" exec "$POD" -- /garage layout show | grep -q "Current cluster layout version: 0"; then
+        echo "Layout is v0, initializing..."
+
+        # 4) Extract the first healthy node ID from garage status
+        NODE_ID="$(kubectl -n "$NAMESPACE" exec "$POD" -- /garage status \
+          | awk 'BEGIN{f=0} /==== HEALTHY NODES ====/{f=1; next} f && $1 ~ /^[0-9a-f]{16,}$/ {print $1; exit}')"
+
+        if [ -z "$NODE_ID" ]; then
+          echo "ERROR: Could not extract NODE_ID from /garage status"
+          kubectl -n "$NAMESPACE" exec "$POD" -- /garage status
+          exit 1
+        fi
+
+        # 5) Assign & apply layout (single node)
+        # Default 10G; increase via install variables if you need more object storage.
+        kubectl -n "$NAMESPACE" exec "$POD" -- /garage layout assign "$NODE_ID" -z dc1 -c 10G
+        kubectl -n "$NAMESPACE" exec "$POD" -- /garage layout apply --version 1
+
+        echo "Layout applied."
+      else
+        echo "Layout already initialized (not v0). Skipping."
+      fi
+
+      # 6) Show final layout
+      kubectl -n "$NAMESPACE" exec "$POD" -- /garage layout show
+
+  # Provision buckets + one platform access key, and publish them as the
+  # garage-credentials Secret every consumer reads (backup_service.
+  # read_garage_credentials; Velero/DCS pipelines). Idempotent — safe to
+  # re-run on an already-provisioned Garage (e.g. re-running this pipeline
+  # against a Garage that predates this step).
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      POD="$(kubectl -n "$NAMESPACE" get pod -l app.kubernetes.io/instance="$RELEASE_NAME_BACKEND" -o jsonpath='{.items[0].metadata.name}')"
+
+      for b in "$BACKUP_BUCKET" "$DCS_BUCKET" "$VELERO_BUCKET"; do
+        if kubectl -n "$NAMESPACE" exec "$POD" -- /garage bucket info "$b" >/dev/null 2>&1; then
+          echo "Bucket $b already exists"
+        else
+          echo "Creating bucket $b"
+          kubectl -n "$NAMESPACE" exec "$POD" -- /garage bucket create "$b"
+        fi
+      done
+
+      if kubectl -n "$NAMESPACE" exec "$POD" -- /garage key info "$GARAGE_KEY_NAME" >/dev/null 2>&1; then
+        echo "Key $GARAGE_KEY_NAME already exists"
+      else
+        echo "Creating access key $GARAGE_KEY_NAME"
+        kubectl -n "$NAMESPACE" exec "$POD" -- /garage key create "$GARAGE_KEY_NAME"
+      fi
+
+      for b in "$BACKUP_BUCKET" "$DCS_BUCKET" "$VELERO_BUCKET"; do
+        kubectl -n "$NAMESPACE" exec "$POD" -- /garage bucket allow --read --write "$b" --key "$GARAGE_KEY_NAME"
+      done
+
+      KEY_INFO="$(kubectl -n "$NAMESPACE" exec "$POD" -- /garage key info "$GARAGE_KEY_NAME" --show-secret)"
+      ACCESS_KEY="$(printf '%s\n' "$KEY_INFO" | awk -F': *' '/^Key ID:/{print $2}')"
+      SECRET_KEY="$(printf '%s\n' "$KEY_INFO" | awk -F': *' '/^Secret key:/{print $2}')"
+
+      if [ -z "$ACCESS_KEY" ] || [ -z "$SECRET_KEY" ]; then
+        echo "ERROR: could not read back access/secret key for $GARAGE_KEY_NAME" >&2
+        exit 1
+      fi
+
+      # Region must match this chart's values.yaml s3_region (currently
+      # "garage", not the S3-conventional "us-east-1") — a mismatch here
+      # signs requests with the wrong region and Garage rejects them with
+      # AuthorizationHeaderMalformed even though this Secret looks complete.
+      kubectl -n "$NAMESPACE" create secret generic garage-credentials \
+        --from-literal=access_key="$ACCESS_KEY" \
+        --from-literal=secret_key="$SECRET_KEY" \
+        --from-literal=endpoint="http://$RELEASE_NAME_BACKEND.$NAMESPACE.svc:3900" \
+        --from-literal=region="garage" \
+        --dry-run=client -o yaml | kubectl -n "$NAMESPACE" apply -f -
+
+      echo "garage-credentials Secret published in $NAMESPACE"
+
+  - task: apply_yaml
+    file: "garagenodes.deuxfleurs.fr.yaml"
+    namespace: $NAMESPACE
+
+  # Alias for the S3 API (same pods as the `garage` ClusterIP on 3900).
+  - task: apply_yaml
+    file: "garage-api-svc.yaml"
+    namespace: $NAMESPACE
+
+  # Install UI second - using the main $RELEASE_NAME
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: "garage-ui-0.1.13.tgz"
+    namespace: $NAMESPACE
+    values_file: "values-ui.yaml"
+    wait: true
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: apply_yaml
+    file: "garage-api-svc.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE
+  - task: delete_release
+    release_name: $RELEASE_NAME_BACKEND
+    namespace: $NAMESPACE

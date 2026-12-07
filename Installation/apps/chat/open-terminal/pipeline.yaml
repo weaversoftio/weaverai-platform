@@ -1,0 +1,91 @@
+description: "Open Terminal orchestrator for Open WebUI — provisions per-user sandbox environments where AI agents run commands, manage files, and execute code."
+
+app_name: "Open Terminal"
+
+version: "0.5.0"
+
+has_ui: false
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Open Terminal (Terminals chart)"
+    default: "open-terminal"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Open Terminal will be installed"
+    default: "platform"
+    required: true
+  TERMINALS_API_KEY:
+    description: "Shared API key between Open WebUI and the orchestrator (leave empty to auto-generate)"
+    default: ""
+    required: false
+    sensitive: true
+  OPEN_WEBUI_NAMESPACE:
+    description: "Namespace of your existing Open WebUI install (for post-install connection hints only)"
+    default: "platform"
+    required: false
+  OPEN_WEBUI_RELEASE:
+    description: "Helm release name of your existing Open WebUI (for optional auto-connect step)"
+    default: "open-webui"
+    required: false
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 10m
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      SECRET="${RELEASE_NAME}-api-key"
+      if ! kubectl get secret "$SECRET" -n "$NAMESPACE" >/dev/null 2>&1; then
+        SECRET="open-terminal-api-key"
+      fi
+      API_KEY=$(kubectl get secret "$SECRET" -n "$NAMESPACE" \
+        -o jsonpath='{.data.api-key}' 2>/dev/null | base64 -d || echo "")
+      ORCH_URL="http://open-terminal-orchestrator.${NAMESPACE}.svc:8080"
+      echo ""
+      echo "========== Open Terminal ready =========="
+      echo "Orchestrator URL (internal): ${ORCH_URL}"
+      echo "API key secret: ${SECRET} (key: api-key)"
+      if [ -n "$API_KEY" ]; then
+        echo "API key: ${API_KEY}"
+      fi
+      echo ""
+      echo "Connect in Open WebUI v11:"
+      echo "  Admin Panel → Settings → Integrations → Open Terminal → +"
+      echo "  URL: ${ORCH_URL}"
+      echo "  Auth: Bearer, API key from secret above"
+      echo "========================================="
+      if [ -z "${OPEN_WEBUI_RELEASE}" ]; then
+        exit 0
+      fi
+      if ! kubectl get statefulset "${OPEN_WEBUI_RELEASE}" -n "${OPEN_WEBUI_NAMESPACE}" >/dev/null 2>&1; then
+        echo "Open WebUI statefulset ${OPEN_WEBUI_RELEASE} not found in ${OPEN_WEBUI_NAMESPACE}; skipping auto-connect"
+        exit 0
+      fi
+      if [ -z "$API_KEY" ]; then
+        echo "Could not read API key; configure Open WebUI manually"
+        exit 0
+      fi
+      CONN='[{"id":"open-terminal","name":"Open Terminal","enabled":true,"url":"'${ORCH_URL}'","key":"'${API_KEY}'","auth_type":"bearer","config":{"access_grants":[{"principal_type":"user","principal_id":"*","permission":"read"}]}}]'
+      echo "Patching Open WebUI ${OPEN_WEBUI_RELEASE} with TERMINAL_SERVER_CONNECTIONS..."
+      kubectl set env statefulset/"${OPEN_WEBUI_RELEASE}" \
+        TERMINAL_SERVER_CONNECTIONS="$CONN" \
+        -n "${OPEN_WEBUI_NAMESPACE}"
+      kubectl rollout restart statefulset/"${OPEN_WEBUI_RELEASE}" -n "${OPEN_WEBUI_NAMESPACE}"
+      kubectl rollout status statefulset/"${OPEN_WEBUI_RELEASE}" -n "${OPEN_WEBUI_NAMESPACE}" --timeout=300s
+      echo "Open WebUI auto-connect applied"
+
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

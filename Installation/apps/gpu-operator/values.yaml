@@ -1,0 +1,89 @@
+# NVIDIA GPU Operator Helm Values
+# Registry overrides point to weaverai-registry.local for air-gapped installs.
+# (Applied by apps_bundle_service when the bundle is loaded on the target VM.)
+
+operator:
+  defaultRuntime: containerd
+  repository: weaverai-registry.local/nvidia
+  initContainer:
+    repository: weaverai-registry.local/nvidia
+
+validator:
+  repository: weaverai-registry.local/nvidia
+
+# Driver installation is disabled for air-gapped installs.
+# Pre-install the NVIDIA driver on the host (e.g. apt install nvidia-driver-570).
+driver:
+  enabled: false
+  repository: weaverai-registry.local/nvidia
+  manager:
+    repository: weaverai-registry.local/nvidia/cloud-native
+
+toolkit:
+  enabled: true
+  repository: weaverai-registry.local/nvidia/k8s
+
+devicePlugin:
+  enabled: true
+  repository: weaverai-registry.local/nvidia
+
+dcgm:
+  enabled: true
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+dcgmExporter:
+  enabled: true
+  repository: weaverai-registry.local/nvidia/k8s
+  # Requires dcgm-exporter with --kubernetes-virtual-gpus (NVIDIA PR #432+).
+  # Older images ignore unknown env; pin-based UUID matching still works.
+  env:
+    - name: KUBERNETES_VIRTUAL_GPUS
+      value: "true"
+
+gfd:
+  enabled: true
+  repository: weaverai-registry.local/nvidia
+
+migManager:
+  enabled: true
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+nodeStatusExporter:
+  repository: weaverai-registry.local/nvidia
+
+# gds (GPU Direct Storage) and gdrcopy are disabled — images not included in air-gap bundle.
+gds:
+  enabled: false
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+gdrcopy:
+  enabled: false
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+vgpuManager:
+  driverManager:
+    repository: weaverai-registry.local/nvidia/cloud-native
+
+vgpuDeviceManager:
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+vfioManager:
+  repository: weaverai-registry.local/nvidia
+  driverManager:
+    repository: weaverai-registry.local/nvidia/cloud-native
+
+kataManager:
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+sandboxDevicePlugin:
+  repository: weaverai-registry.local/nvidia
+
+ccManager:
+  repository: weaverai-registry.local/nvidia/cloud-native
+
+nfd:
+  enabled: true
+
+node-feature-discovery:
+  image:
+    repository: weaverai-registry.local/nfd/node-feature-discovery

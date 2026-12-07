@@ -1,0 +1,109 @@
+site_name: WeaverAI Platform Docs
+site_description: Architecture, backend/frontend/MCP/catalog reference, and how-to-navigate docs for the WeaverAI Platform.
+docs_dir: site-src
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - fenced_code
+  - admonition
+
+nav:
+  - Home: index.md
+  - Documentation index: docs/README.md
+  - Guides:
+      - Model Gallery (user guide): docs/guides/using-model-gallery.md
+      - "OAuth/SSO setup for catalog apps": docs/oauth-sso-setup.md
+      - "Backup storage (Garage)": docs/garage-backup-system.md
+  - Architecture:
+      - Overview: docs/architecture/overview.md
+      - Auth & RBAC: docs/architecture/auth-and-rbac.md
+      - Feature flags: docs/architecture/feature-flags.md
+      - GPU sharing & pinning: docs/architecture/gpu-pinning.md
+      - Inference metrics history: docs/architecture/inference-metrics-history.md
+  - Backend:
+      - Overview: docs/backend/overview.md
+      - Clusters: docs/backend/routers/clusters.md
+      - Catalog & installations: docs/backend/routers/catalog-and-installations.md
+      - Components: docs/backend/routers/components.md
+      - Databases: docs/backend/routers/databases.md
+      - Inference: docs/backend/routers/inference.md
+      - Management: docs/backend/routers/management.md
+      - Apps bundle: docs/backend/routers/apps-bundle.md
+      - Registry & S3: docs/backend/routers/registry-and-s3.md
+      - Auth: docs/backend/routers/auth.md
+      - MCP Store: docs/backend/routers/mcp-integration.md
+      - Gateway models: docs/backend/routers/gateway-models.md
+      - Storage: docs/backend/routers/storage.md
+      - Feedback: docs/backend/routers/feedback.md
+      - Assistant: docs/backend/routers/assistant.md
+      - AppPilot: docs/backend/routers/apppilot.md
+      - Skills: docs/backend/routers/skills.md
+      - Backups: docs/backend/routers/backups.md
+      - Dev apps: docs/backend/routers/dev-apps.md
+      - Release notes: docs/backend/routers/release-notes.md
+      - "backend/README.md (dev setup)": backend/README.md
+  - Frontend:
+      - Overview: docs/frontend/overview.md
+      - Cluster: docs/frontend/pages/cluster.md
+      - Services: docs/frontend/pages/services.md
+      - Databases: docs/frontend/pages/databases.md
+      - Categories: docs/frontend/pages/categories.md
+      - Inference: docs/frontend/pages/inference.md
+      - Serving Monitoring: docs/frontend/pages/monitoring.md
+      - Model Gallery (reference): docs/frontend/pages/model-gallery.md
+      - Apps: docs/frontend/pages/apps.md
+      - Skills: docs/frontend/pages/skills.md
+      - Assistant: docs/frontend/pages/assistant.md
+      - Management: docs/frontend/pages/management.md
+      - Release notes: docs/frontend/pages/release-notes.md
+      - Auth: docs/frontend/pages/auth.md
+      - Internationalisation: docs/frontend/i18n.md
+  - MCP server:
+      - Overview: docs/mcp/overview.md
+      - Tool domains: docs/mcp/tool-domains.md
+      - "mcp/README.md (tool inventory)": mcp/README.md
+      - "Agent control guide": mcp/docs/AGENT_CONTROL.md
+  - Catalog:
+      - Overview: docs/catalog/overview.md
+      - UI & Monitor: docs/catalog/ui-monitoring.md
+      - Chat: docs/catalog/chat.md
+      - Open Terminal: docs/catalog/open-terminal.md
+      - WeaverAI Memory Fabric: docs/catalog/weaverai-memory-fabric.md
+      - Code: docs/catalog/code.md
+      - Automation: docs/catalog/automation.md
+      - Documentation: docs/catalog/documentation.md
+      - Database: docs/catalog/database.md
+      - Gateway: docs/catalog/gateway.md
+      - SDLC: docs/catalog/sdlc.md
+      - Security: docs/catalog/security.md
+      - MCP Store: docs/catalog/mcp-store.md
+      - AppPilot: docs/catalog/apppilot.md
+      - GPU Operator: docs/catalog/gpu-operator.md
+      - Core bundles: docs/catalog/core-bundles.md
+      - Shared templates: docs/catalog/shared-templates.md
+  - Installer:
+      - Overview: docs/installer/overview.md
+      - "Installation manual": Installation/INSTALLATION_USER_MANUAL.md

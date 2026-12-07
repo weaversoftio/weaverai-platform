@@ -1,0 +1,140 @@
+# Gitea Actions runner for agent-built apps' CI (Dockerfile builds via kaniko,
+# invoked through the "kaniko" and "ubuntu-latest" job labels below -- see
+# .gitea/workflows/ci.yml templates dev-mcp generates for new projects).
+#
+# Applied via `kubectl apply -n <namespace> -f -` from pipeline.yaml's
+# exec_command step, which also resolves AUTO_REPLACE_REGISTRY_IP and creates
+# the act-runner-token Secret this Deployment references -- this file is not
+# applied directly by a plain apply_yaml task.
+#
+# Single-node assumption: the CA cert hostPath mount below assumes the runner
+# pod schedules onto the same node running the Zot registry's cert directory,
+# matching this platform's existing single-node model elsewhere (zot-ui-proxy's
+# ZOT_EXTERNAL_URL, install-zot.sh's SERVER_IP detection).
+#
+# The Pod's hostAliases entry (also AUTO_REPLACE_REGISTRY_IP) is required
+# for the same reason the container.options --add-host is below: unlike
+# --add-host, which only reaches containers act_runner launches for job
+# steps, hostAliases covers the dind sidecar itself. Without it, dind's own
+# pull of the "kaniko" label's runner image (weaverai-registry.local/...)
+# fails to resolve as soon as that image isn't already cached on the node
+# (e.g. after a PVC wipe/reinstall) -- CI then fails on every build.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: act-runner-docker-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: act-runner-config
+data:
+  config.yaml: |
+    log:
+      level: info
+    runner:
+      file: .runner
+      capacity: 1
+      timeout: 30m
+      insecure: false
+      fetch_interval: 2s
+      labels:
+        - "kaniko:docker://weaverai-registry.local/weaverai/kaniko-node:0.1.0"
+        - "ubuntu-latest:docker://catthehacker/ubuntu:act-latest"
+    cache:
+      enabled: false
+    container:
+      network: ""
+      privileged: false
+      # weaverai-registry.local resolves via a node-level /etc/hosts entry
+      # (install-zot.sh), invisible to this pod's nested Docker daemon and
+      # the job containers it spins up. AUTO_REPLACE_REGISTRY_IP is filled
+      # in at install time from `kubectl get nodes`. Harmless no-op if this
+      # hostname isn't in play (REGISTRY_MODE=internet/your_registry).
+      options: "--add-host=weaverai-registry.local:AUTO_REPLACE_REGISTRY_IP"
+      docker_host: "tcp://localhost:2375"
+      valid_volumes:
+        - "**"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: act-runner
+  labels:
+    app: act-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: act-runner
+  template:
+    metadata:
+      labels:
+        app: act-runner
+    spec:
+      hostAliases:
+        - ip: "AUTO_REPLACE_REGISTRY_IP"
+          hostnames:
+            - "weaverai-registry.local"
+      containers:
+        - name: dind
+          image: docker:27-dind
+          securityContext:
+            privileged: true
+          env:
+            - name: DOCKER_TLS_CERTDIR
+              value: ""
+          args:
+            - "--host=tcp://0.0.0.0:2375"
+          volumeMounts:
+            - name: docker-data
+              mountPath: /var/lib/docker
+            - name: registry-ca
+              mountPath: /etc/docker/certs.d/weaverai-registry.local
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+        - name: runner
+          image: gitea/act_runner:0.2.11
+          env:
+            - name: GITEA_INSTANCE_URL
+              value: "http://AUTO_REPLACE_RELEASE_NAME-http.AUTO_REPLACE_NAMESPACE.svc:3000"
+            - name: GITEA_RUNNER_REGISTRATION_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: act-runner-token
+                  key: token
+            - name: GITEA_RUNNER_NAME
+              value: "in-cluster-kaniko-runner"
+            - name: CONFIG_FILE
+              value: "/config/config.yaml"
+          volumeMounts:
+            - name: config
+              mountPath: /config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: config
+          configMap:
+            name: act-runner-config
+        - name: docker-data
+          persistentVolumeClaim:
+            claimName: act-runner-docker-data
+        - name: registry-ca
+          hostPath:
+            path: /etc/docker/certs.d/weaverai-registry.local
+            type: DirectoryOrCreate

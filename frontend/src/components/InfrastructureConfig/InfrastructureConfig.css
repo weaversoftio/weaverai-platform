@@ -1,0 +1,140 @@
+.infrastructure-config {
+  padding: 20px;
+  background: var(--bg-surface);
+  border-radius: 8px;
+}
+
+.config-header {
+  margin-bottom: 24px;
+}
+
+.config-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.config-description {
+  margin: 0 0 12px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.config-components-info {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--bg-sunken);
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+
+.config-components-info p {
+  margin: 0 0 8px 0;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.config-components-info ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.config-components-info li {
+  margin: 4px 0;
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.config-form label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-hint {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.config-form input {
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.config-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.config-form .form-description {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.gateway-info-banner {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 6px;
+  color: var(--success-fg);
+  font-size: 13px;
+}
+
+.gateway-info-banner strong {
+  font-weight: 600;
+}
+
+.gateway-info-banner code {
+  background: rgba(
+    0,
+    0,
+    0,
+    0.05
+  ); /* theme-static: subtle contrast chip on the always-green success banner */
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 12px;
+}
+
+.suggestion-text {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.suggestion-text code {
+  background: var(--bg-sunken);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+}

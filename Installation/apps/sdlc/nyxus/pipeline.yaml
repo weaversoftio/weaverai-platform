@@ -1,0 +1,135 @@
+description: "NYXUS SDLC — an autonomous ticket-to-deploy software factory. AI agents (Product Owner, Architect, Test-Engineer, QA-Holdout, Builder, Validator) work tickets from a Gitea repo, every command runs in a zero-network NVIDIA OpenShell sandbox, and a human approves every merge in Gitea. Install the OpenShell component FIRST. Needs a LiteLLM (or OpenAI-compatible) gateway key and a Gitea bot user that can push branches but not merge."
+
+app_name: "NYXUS"
+
+version: "0.10.0"
+
+has_ui: true
+
+# Needs the OpenShell component, Gitea repos created first (`nx init --gitea` from a workstation) and a bot token.
+auto_install: false
+
+# The gateway sets the framing headers so the Platform UI (same base domain) can embed nyxus-api.
+gateway_response_headers:
+  remove:
+    - "X-Frame-Options"
+    - "Content-Security-Policy"
+    - "Cross-Origin-Resource-Policy"
+    - "Cross-Origin-Opener-Policy"
+    - "Cross-Origin-Embedder-Policy"
+  set:
+    - name: "Content-Security-Policy"
+      # Allow iframe from the Platform UI (same base domain).
+      # Strip CORP/COOP — same-origin CORP causes ERR_BLOCKED_BY_RESPONSE in cross-origin iframes.
+      # img-src keeps blob: like nyxus-api's own policy: sent pictures and design shots are drawn from object URLs.
+      value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://*.$BASE_DOMAIN http://*.$BASE_DOMAIN $WEAVERAI_PLATFORM_ORIGIN"
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name"
+    default: "nyxus"
+    required: true
+  NAMESPACE:
+    description: "Namespace for the NYXUS controller"
+    default: "nyxus"
+    required: true
+  SANDBOX_NAMESPACE:
+    description: "Namespace for the sandboxes (must equal the OpenShell component's SANDBOX_NAMESPACE)"
+    default: "nyxus-sandbox"
+    required: true
+  KEYCLOAK_ISSUER_URL:
+    description: "OIDC issuer of the controller's Keycloak client: the public realm URL (must equal the OpenShell component's KEYCLOAK_ISSUER_URL)"
+    default: "https://auth.platform.example.com/realms/weaverai"
+    required: true
+  NYXUS_GATEWAY_URL:
+    description: "LiteLLM / OpenAI-compatible gateway URL (e.g. https://litellm.<domain> or http://litellm.platform.svc:4000)"
+    default: ""
+    required: false
+  NYXUS_GATEWAY_KEY:
+    description: "Gateway API key (a LiteLLM virtual key for NYXUS)"
+    default: ""
+    required: false
+  GITEA_URL:
+    description: "Gitea base URL"
+    default: ""
+    required: false
+  GITEA_BOT_USER:
+    description: "Gitea bot user (member of the org's bots team: write, no admin, cannot merge)"
+    default: "nyxus-bot"
+    required: false
+  GITEA_BOT_TOKEN:
+    description: "Gitea token of the bot user (repository + issue read/write, organization read)"
+    default: ""
+    required: false
+  NYXUS_GITEA_ORG:
+    description: "Gitea org holding toolkit, factory and factory-state"
+    default: "nyxus-dev"
+    required: false
+  SANDBOX_RUNTIME_CLASS:
+    description: "Optional RuntimeClass for the sandbox workloads (gvisor / kata) if the cluster provides one"
+    default: ""
+    required: false
+  HTTPROUTE_HOSTNAME:
+    description: "Public hostname of nyxus-api (sign-in and /api/v1); must match a Gateway listener and the Keycloak client's redirect URIs"
+    default: "nyxus.platform.example.com"
+    required: true
+  STORAGE_CLASS:
+    description: "Storage class for the controller workspace PVC (empty = cluster default)"
+    default: ""
+    required: false
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  # The sandbox namespace must exist before the chart's pre-install bootstrap Job (it writes the supervisors' TLS
+  # Secret there). Carries this release's Helm ownership, so the chart adopts it. Idempotent (the OpenShell
+  # component applies the same manifest).
+  - task: apply_yaml
+    file: sandbox-namespace.yaml
+
+  # Helm runs the OpenShell bootstrap Job (pre-install/pre-upgrade hook) before the controller: TLS bundle sync,
+  # Keycloak client + its Secret, workspace + membership (temporary admin, revoked), verification. A failure aborts
+  # the install/upgrade and the Job's log says why (kubectl -n $NAMESPACE logs job/<ns>-<release>-openshell-bootstrap).
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 10m
+
+  - task: rollout
+    deployment: nyxus-controller
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: rollout
+    deployment: nyxus-api
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+# Uninstall: `helm uninstall` first runs the chart's pre-delete hook Job (python -m nyxus.openshell_bootstrap
+# --uninstall): it removes the controller's workspace membership (the workspace and its data stay), disables the
+# Keycloak clients nyxus-controller and nyxus-bootstrap (secrets rotated), and deletes the copied
+# Secrets. If that hook fails the uninstall stops and the Job's log says which step failed
+# (kubectl -n $NAMESPACE logs job/<ns>-<release>-openshell-bootstrap-uninstall); finish it by hand (runbook
+# weaverai-nyxus/docs/runbooks/kill-switch.md, "Uninstall") and re-run. Then the step below removes any hook
+# RBAC a killed helm client left behind (normally there is none).
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE
+
+  - task: apply_yaml
+    file: bootstrap-rbac-cleanup.yaml
+    delete: true

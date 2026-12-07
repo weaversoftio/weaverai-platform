@@ -1,0 +1,215 @@
+description: "code-server is VS Code running on a remote server, accessible through the browser. It provides a full VS Code experience in your browser. On install it auto-provisions a Gitea API token and writes it into the user's ~/.git-credentials so git clone/push to the platform Gitea works out of the box."
+
+app_name: "Code Server"
+
+version: "3.32.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for code-server"
+    default: "code-server"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where code-server will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by code-server HTTPRoute"
+    default: "code-server.example.com"
+    required: true
+  GITEA_NAMESPACE:
+    description: "Namespace where Gitea is installed"
+    default: "platform"
+    required: true
+  GITEA_SERVICE:
+    description: "Gitea in-cluster service name"
+    default: "gitea-http"
+    required: true
+  GITEA_PORT:
+    description: "Gitea HTTP port"
+    default: "3000"
+    required: true
+  GITEA_ADMIN_USER:
+    description: "Gitea admin username (matches gitea catalog default)"
+    default: "gitea_admin"
+    required: true
+  GITEA_ADMIN_PASSWORD:
+    description: "Gitea admin password (matches gitea catalog default; override per-install if you changed it)"
+    default: "CHANGE_ME_GITEA_ADMIN_PASSWORD"
+    required: true
+  GITEA_BOT_USER:
+    description: "Shared Gitea username code-server uses to clone/push"
+    default: "code-server"
+    required: true
+  GITEA_BOT_EMAIL:
+    description: "Email for the shared Gitea bot user"
+    default: "code-server@platform.local"
+    required: true
+  GITEA_TOKEN_NAME:
+    description: "Name of the Gitea PAT minted for code-server (rotated on every reinstall)"
+    default: "code-server-pipeline"
+    required: true
+  GITEA_EXTERNAL_URL:
+    description: "External Gitea URL (the one the user pastes into git clone)"
+    default: "https://gitea.example.com"
+    required: true
+  GITEA_CREDS_SECRET:
+    description: "K8s Secret name where the minted token is stored (mounted into code-server pod)"
+    default: "gitea-credentials"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set +H
+      gitea_url="http://$GITEA_SERVICE.$GITEA_NAMESPACE.svc.cluster.local:$GITEA_PORT"
+      admin_auth='$GITEA_ADMIN_USER:$GITEA_ADMIN_PASSWORD'
+      bot='$GITEA_BOT_USER'
+      email='$GITEA_BOT_EMAIL'
+      token_name='$GITEA_TOKEN_NAME'
+      ext_url='$GITEA_EXTERNAL_URL'
+      target_ns='$NAMESPACE'
+      secret_name='$GITEA_CREDS_SECRET'
+
+      echo "Provisioning Gitea credentials for code-server"
+      echo "  gitea: $gitea_url"
+      echo "  bot user: $bot"
+      echo "  target Secret: $target_ns/$secret_name"
+
+      echo "Probing Gitea API..."
+      for i in $(seq 1 30); do
+        if curl -sSf -o /dev/null --max-time 3 "$gitea_url/api/v1/version"; then
+          echo "Gitea reachable"
+          break
+        fi
+        if [ "$i" -eq 30 ]; then
+          echo "ERROR: Gitea API at $gitea_url not reachable after 90s"
+          echo "Is gitea installed in namespace $GITEA_NAMESPACE? (it must be installed before code-server)"
+          exit 1
+        fi
+        sleep 3
+      done
+
+      tmp=$(mktemp -d)
+      trap "rm -rf $tmp" EXIT
+
+      echo "Looking up bot user..."
+      user_http=$(curl -sS -o "$tmp/user" -w "%{http_code}" -u "$admin_auth" "$gitea_url/api/v1/users/$bot")
+      if [ "$user_http" = "404" ]; then
+        echo "Creating Gitea user '$bot'..."
+        rand_pw=$(head -c 32 /dev/urandom | base64 | tr -d '=+/' | head -c 32)
+        create_http=$(curl -sS -o "$tmp/create" -w "%{http_code}" -u "$admin_auth" \
+          -X POST -H "Content-Type: application/json" \
+          -d "{\"username\":\"$bot\",\"email\":\"$email\",\"password\":\"$rand_pw\",\"must_change_password\":false}" \
+          "$gitea_url/api/v1/admin/users")
+        if [ "$create_http" != "201" ] && [ "$create_http" != "422" ]; then
+          echo "ERROR: failed to create user (HTTP $create_http)"
+          cat "$tmp/create" || true
+          exit 1
+        fi
+      elif [ "$user_http" = "200" ]; then
+        echo "User '$bot' already exists"
+      else
+        echo "ERROR: user lookup failed (HTTP $user_http) - check admin credentials"
+        cat "$tmp/user" || true
+        exit 1
+      fi
+
+      echo "Promoting '$bot' to gitea admin (so it can push to any repo)..."
+      promote_http=$(curl -sS -o "$tmp/promote" -w "%{http_code}" -u "$admin_auth" \
+        -X PATCH -H "Content-Type: application/json" \
+        -d "{\"admin\":true,\"source_id\":0,\"login_name\":\"$bot\"}" \
+        "$gitea_url/api/v1/admin/users/$bot")
+      if [ "$promote_http" != "200" ]; then
+        echo "WARN: admin promotion returned HTTP $promote_http"
+        cat "$tmp/promote" || true
+      fi
+
+      echo "Revoking any existing token named '$token_name'..."
+      curl -sS -o /dev/null -u "$admin_auth" -X DELETE \
+        "$gitea_url/api/v1/users/$bot/tokens/$token_name" || true
+
+      echo "Minting fresh token..."
+      mint_http=$(curl -sS -o "$tmp/token" -w "%{http_code}" -u "$admin_auth" \
+        -X POST -H "Content-Type: application/json" \
+        -d "{\"name\":\"$token_name\",\"scopes\":[\"write:repository\",\"write:user\"]}" \
+        "$gitea_url/api/v1/users/$bot/tokens")
+      if [ "$mint_http" != "201" ]; then
+        echo "ERROR: token mint failed (HTTP $mint_http)"
+        cat "$tmp/token" || true
+        exit 1
+      fi
+
+      token=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha1"])' "$tmp/token")
+      if [ -z "$token" ] || [ "$token" = "null" ]; then
+        echo "ERROR: token field missing from response"
+        cat "$tmp/token"
+        exit 1
+      fi
+      echo "Token minted (length: ${#token})"
+
+      echo "Writing Secret $target_ns/$secret_name..."
+      kubectl create secret generic "$secret_name" \
+        --namespace="$target_ns" \
+        --from-literal=username="$bot" \
+        --from-literal=token="$token" \
+        --from-literal=gitea_url_external="$ext_url" \
+        --from-literal=gitea_url_internal="$gitea_url" \
+        --from-literal=gitea_bot_email="$email" \
+        --dry-run=client -o yaml | kubectl apply -f -
+
+      echo "Done."
+
+  - task: apply_yaml
+    file: "pvc.yaml"
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set +H
+      gitea_url="http://$GITEA_SERVICE.$GITEA_NAMESPACE.svc.cluster.local:$GITEA_PORT"
+      admin_auth='$GITEA_ADMIN_USER:$GITEA_ADMIN_PASSWORD'
+      echo "Best-effort revoke of Gitea token '$GITEA_TOKEN_NAME'..."
+      http=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 10 \
+        -u "$admin_auth" -X DELETE \
+        "$gitea_url/api/v1/users/$GITEA_BOT_USER/tokens/$GITEA_TOKEN_NAME" || echo "000")
+      case "$http" in
+        204|404|000) echo "Revoke result: HTTP $http (acceptable)";;
+        *) echo "WARN: unexpected HTTP $http during revoke";;
+      esac
+      echo "Deleting credentials Secret..."
+      kubectl delete secret "$GITEA_CREDS_SECRET" -n "$NAMESPACE" --ignore-not-found
+      exit 0
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

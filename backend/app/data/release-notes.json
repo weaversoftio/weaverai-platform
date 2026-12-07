@@ -1,0 +1,415 @@
+{
+  "releases": [
+    {
+      "version": "1.9.0",
+      "date": "2026-10-06",
+      "title": "AppPilot",
+      "highlights": [
+        "Scaffold, install, and manage custom apps from an agent via AppPilot MCP and a scoped /api/apppilot API"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "AppPilot lifecycle API (/api/apppilot) for scaffold, install, uninstall, delete, status, and logs — gated behind APPPILOT_FLAG (default off)"
+        },
+        {
+          "type": "added",
+          "text": "AppPilot MCP Store entry (app-pilot) with a scoped service-token role, plus Open WebUI system prompt and agentic delivery skill for publish-from-workspace"
+        },
+        {
+          "type": "changed",
+          "text": "Custom Apps are labeled as scaffolded by app-pilot-mcp so operators can tell agent-built apps apart from catalog installs"
+        },
+        {
+          "type": "added",
+          "text": "Top bar shows the signed-in username and role"
+        },
+        {
+          "type": "added",
+          "text": "Gitea catalog install can use Keycloak SSO, with local registration disabled when SSO is configured"
+        },
+        {
+          "type": "fixed",
+          "text": "dev-mcp CI logs API and non-root React scaffolds; Zot registry auth wired into dev-mcp CI and registry tools"
+        }
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-10-02",
+      "title": "Category overview v2",
+      "highlights": [
+        "Browse each catalog category as live app cards with health, not just a flat install list"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Category overview pages share AppCard, status pill, and health polling with Cluster Overview"
+        },
+        {
+          "type": "added",
+          "text": "Not-installed apps appear as dimmed cards that link straight to Manage to install"
+        },
+        {
+          "type": "changed",
+          "text": "Loading and pod-health flow on overview pages updated for clearer live status"
+        }
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-09-23",
+      "title": "MCP Store import & SSO permissions",
+      "highlights": [
+        "Publish MCP servers from a manifest file, and grant SSO app access via Keycloak groups"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "MCP Store Import JSON — publish a server from a manifest file instead of only the public registry UI"
+        },
+        {
+          "type": "added",
+          "text": "Keycloak group-based SSO permissions runbook and wiring for platform / Open WebUI / LiteLLM / Headlamp / CoWorker / Vaultwarden / Langfuse access"
+        },
+        {
+          "type": "added",
+          "text": "Open Terminal PVC support and deploy skills for air-gapped rollouts"
+        },
+        {
+          "type": "fixed",
+          "text": "Custom Apps titles display correctly after SSO and catalog packaging updates"
+        }
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-09-06",
+      "title": "Model Gallery",
+      "highlights": [
+        "Upload model weights to GPU nodes, verify them, and deploy with vLLM profiles — including air-gapped flows"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Model Gallery: stage archives on node hostPath, direct upload, capacity checks, gallery remove, and vLLM deploy profiles with optional GPU pinning"
+        },
+        {
+          "type": "added",
+          "text": "Gallery imports run as async Jobs (202) with upload progress, configurable import/vLLM-check Jobs, and air-gap-ready scripts — avoids NGINX 504s on large archives"
+        },
+        {
+          "type": "added",
+          "text": "Gallery uploads can route through ephemeral S3; HTTPRoutes for inference point at weaverai-gateway-fabric"
+        },
+        {
+          "type": "added",
+          "text": "User guides for Model Gallery and GPU sharing / pinning"
+        },
+        {
+          "type": "fixed",
+          "text": "Models status/GPU display, LiteLLM unregister on delete, vLLM profile matrix, and Gallery/Models/Monitoring usability polish"
+        },
+        {
+          "type": "changed",
+          "text": "Gallery deploy and monitoring hardened for air-gapped releases (image pull policy, mirrored helpers)"
+        }
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-08-30",
+      "title": "Serving Monitoring",
+      "highlights": [
+        "Watch labeled inference models with look-back charts, acknowledgeable alerts, and admin alert rules"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Serving Monitoring page: label-opt-in model cards, look-back chips / custom range, model filter, and Activity log"
+        },
+        {
+          "type": "added",
+          "text": "Admin alert rules with hysteresis, per-model picks, optional SMTP email, and acknowledgeable performance issues"
+        },
+        {
+          "type": "added",
+          "text": "Cards show full GPU VRAM used/total MiB and per-physical-GPU utilization where available"
+        },
+        {
+          "type": "added",
+          "text": "BGE embedding and reranker inference manifests in the catalog"
+        },
+        {
+          "type": "added",
+          "text": "Catalog apps for Trivy Operator, kube-prometheus-stack, and metrics-server"
+        },
+        {
+          "type": "added",
+          "text": "Admin guide for granting Open WebUI access via Keycloak groups"
+        }
+      ]
+    },
+    {
+      "version": "1.4.5",
+      "date": "2026-08-19",
+      "title": "Assistant custom endpoints & Stop",
+      "highlights": [
+        "Point the Platform Assistant at your own OpenAI-compatible API, and stop an in-flight turn"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Assistant Settings can use a custom OpenAI-compatible base URL + API key instead of the platform LiteLLM gateway (custom endpoint wins when set)"
+        },
+        {
+          "type": "added",
+          "text": "Stop button cooperatively ends an in-flight Assistant turn"
+        },
+        {
+          "type": "fixed",
+          "text": "Approval-card join for mutating tool calls so Approve/Reject stays attached to the right turn"
+        },
+        {
+          "type": "added",
+          "text": "Dedicated Assistant Settings page with connected MCP context for admins"
+        }
+      ]
+    },
+    {
+      "version": "1.4.4",
+      "date": "2026-08-19",
+      "title": "Assistant connection states",
+      "highlights": [
+        "See whether the Assistant is thinking, reconnecting, or unreachable — not just a generic busy spinner"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Connection-state machine: Reconnecting… pill with backoff, then a broken-state banner with manual Retry after repeated SSE failures"
+        },
+        {
+          "type": "changed",
+          "text": "Backend/gateway give-up messages render as error bubbles instead of plain assistant replies"
+        }
+      ]
+    },
+    {
+      "version": "1.4.3",
+      "date": "2026-08-18",
+      "title": "Assistant tool-catalog fix",
+      "highlights": [
+        "Assistant chat no longer fails silently when the tool list exceeds the model API limit"
+      ],
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Tool catalog trimmed under OpenAI's 128-tool cap (skills_* and mcp_store_* domains excluded from the Assistant catalog) so completions succeed instead of returning empty replies"
+        },
+        {
+          "type": "fixed",
+          "text": "Non-2xx gateway responses on the streaming path now surface as visible assistant error messages instead of being ignored by the SSE consumer"
+        }
+      ]
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-08-18",
+      "title": "LiteLLM install detection",
+      "highlights": [
+        "Assistant and gateway registration trust a live LiteLLM signal, not a stale DB install row"
+      ],
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "LiteLLM \"installed\" checks use a resolvable gateway master key instead of InfrastructureComponent.status alone — stops false \"gateway unreachable\" and skipped add-to-gateway registration when the DB row drifted"
+        }
+      ]
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-08-18",
+      "title": "Assistant empty state & settings",
+      "highlights": [
+        "Start from example prompts and pick the Assistant model from a settings panel"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Empty Assistant conversations show a How can I help? panel with clickable starter prompts"
+        },
+        {
+          "type": "added",
+          "text": "Gear-icon settings modal to pick the deployed LiteLLM model and set an extra system prompt"
+        }
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-08-18",
+      "title": "Platform Assistant",
+      "highlights": [
+        "New admin-only floating chat assistant, backed by the platform's own LiteLLM gateway, that can inspect and manage the platform and the underlying cluster on request"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Platform Assistant floating chat widget (admin-only, gated behind the new ASSISTANT_FLAG, default off) — ask it questions grounded in the platform's own documentation, or have it look up and act on cluster/component/inference state"
+        },
+        {
+          "type": "added",
+          "text": "Tool-calling parity with the mcp/ (waip-mcp) catalog: every read-only lookup the assistant proposes executes immediately; every mutating or credential-exposing action (e.g. deletes, installs, kubeconfig export) always pauses for an explicit human Approve/Reject in the chat before it runs, and executes as the approving admin's own identity — never with elevated privilege"
+        },
+        {
+          "type": "added",
+          "text": "Per-user conversation history, with a full audit trail of every tool call the assistant proposed, who approved or rejected it, and the result"
+        }
+      ]
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-08-12",
+      "title": "Dynamic database-dumpable list",
+      "highlights": [
+        "Installed-but-stale-bookkeeping apps (open-webui, n8n, gitea) show up in Database Dumps again"
+      ],
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "The Database Dumps target list falls back to a live pod probe for any dump driver the DB doesn't mark installed, instead of trusting install bookkeeping alone — a later pipeline step failing after the app itself deployed fine no longer hides it from dumps"
+        }
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-08-12",
+      "title": "Editable S3 storage target",
+      "highlights": [
+        "Fix the S3 connection database dumps write to, right from the Database Dumps page"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "S3 connection panel on the Database Dumps page shows and edits the storage target dumps write to (endpoint, bucket, region, credentials), instead of only being addable/removable from Backups > Overview"
+        },
+        {
+          "type": "added",
+          "text": "New PUT /api/backups/targets/{id} endpoint to edit an existing storage target in place"
+        },
+        {
+          "type": "fixed",
+          "text": "The Garage install pipeline now provisions its buckets, access key, and the garage-credentials Secret automatically (previously nothing did this, so 'S3 storage not ready' persisted until someone fixed it by hand)"
+        }
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-08-12",
+      "title": "Database dump target configuration",
+      "highlights": [
+        "See and override where each database's dump is stored, right from the UI"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "New dump target diagnosis endpoint shows where a database's dump locator/credentials are resolved from, with admin override support"
+        },
+        {
+          "type": "added",
+          "text": "Dump target config panel on database/service app pages, with a form to override the resolved target and near-miss hints when it looks misconfigured"
+        },
+        {
+          "type": "added",
+          "text": "Shared dump status badge and expandable error details, replacing truncated tooltip text on the Dumps page and restore modal"
+        },
+        {
+          "type": "changed",
+          "text": "Dump runner target resolution reworked (driver default / component row / install vars / override / live probe) with clearer failure reporting"
+        }
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-08-11",
+      "title": "Air-gapped Whisper fixes",
+      "highlights": [
+        "Deploy Whisper speech-to-text from a local model cache on an air-gapped node"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Whisper (speaches) can serve from a Hugging Face cache already on the node, for clusters with no internet access"
+        },
+        {
+          "type": "fixed",
+          "text": "Local-path model deployments are now registered in the LiteLLM gateway; previously the request was silently skipped"
+        },
+        {
+          "type": "fixed",
+          "text": "The local-path preflight check now reports when its own helper image cannot be pulled, instead of wrongly claiming the model path is missing"
+        },
+        {
+          "type": "fixed",
+          "text": "Whisper gateway registration now targets the /v1 API base and the service port, fixing 404s on transcription calls made through the gateway"
+        },
+        {
+          "type": "changed",
+          "text": "The preflight helper image is configurable via INFERENCE_PREFLIGHT_IMAGE for air-gapped installs"
+        }
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-07-07",
+      "title": "MCP Store",
+      "highlights": [
+        "Publish, install, and manage MCP servers on your cluster from the platform"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "MCP Store: publish and install MCP servers (in-cluster image or external URL), with cached tool schemas and per-call audit logging"
+        },
+        {
+          "type": "added",
+          "text": "Browse the public MCP Registry and import servers directly into the store"
+        },
+        {
+          "type": "added",
+          "text": "WAIP MCP tools for managing the MCP Store (publish, install, refresh tools, audit) from an agent"
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-06-30",
+      "title": "Release notes & version tracking",
+      "highlights": [
+        "See exactly what changed between platform updates"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "text": "Release Notes page listing every platform version and its changes"
+        },
+        {
+          "type": "added",
+          "text": "\"What's New\" popup that appears after the platform is updated"
+        },
+        {
+          "type": "changed",
+          "text": "The current platform version is now shown in the top bar"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-01-01",
+      "title": "Initial release",
+      "highlights": [
+        "Connect Kubernetes clusters and install chat apps, databases, and inference models from the catalog"
+      ],
+      "changes": []
+    }
+  ]
+}

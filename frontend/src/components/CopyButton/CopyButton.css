@@ -1,0 +1,23 @@
+/* Moved verbatim out of pages/Categories/Mcp/McpEntryDetail.css so the class is
+   owned by the component instead of a page stylesheet. */
+.copy-button {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.copy-button:hover {
+  background: var(--border);
+}
+.copy-button.copied {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border-color: var(--success-border);
+}

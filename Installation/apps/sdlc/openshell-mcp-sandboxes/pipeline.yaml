@@ -1,0 +1,101 @@
+description: "OpenShell for the MCP: a separate NVIDIA OpenShell gateway whose sandboxes the OpenShell MCP (MCP Store) uses. Its own sandbox namespace with its own limits (up to 4 CPU / 8Gi per sandbox) and an outer network fence that allows the public internet (80/443) but never the cluster's own services; each sandbox's OpenShell policy then picks the sites. Needs the OpenShell component (Agent Sandbox CRD + controller, images), Calico with calico-apiserver, and Keycloak."
+
+app_name: "OpenShell for MCP"
+
+version: "0.1.2"
+
+has_ui: false
+
+auto_install: false
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name of this gateway. Must differ from the OpenShell component's (openshell)"
+    default: "mcp-openshell"
+    required: true
+  NAMESPACE:
+    description: "Namespace of this gateway (Pod Security baseline)"
+    default: "mcp-openshell"
+    required: true
+  SANDBOX_NAMESPACE:
+    description: "Namespace of this gateway's sandboxes (Pod Security restricted; never NYXUS's)"
+    default: "mcp-sandbox"
+    required: true
+  KEYCLOAK_ISSUER_URL:
+    description: "OIDC issuer the gateway trusts: the public Keycloak realm URL (the same realm as the openshell-mcp client)"
+    default: "https://auth.platform.example.com/realms/weaverai"
+    required: true
+  MCP_NAMESPACE:
+    description: "Namespace of the MCP Store servers; only its openshell-mcp pod may reach this gateway"
+    default: "mcps"
+    required: true
+  PLATFORM_PUBLIC_CIDR:
+    description: "The platform's own public address as a CIDR; sandboxes may not reach it (it leads back into the cluster)"
+    default: "203.0.113.10/32"
+    required: true
+  STORAGE_CLASS:
+    description: "Storage class for the per-sandbox workspace volumes (empty = cluster default)"
+    default: ""
+    required: false
+  GATEWAY_NODE_SELECTOR:
+    description: "Node for the gateway pod as key=value[,key=value]; empty = any node. Needs the PodNodeSelector admission plugin"
+    default: ""
+    required: false
+  GATEWAY_TOLERATIONS:
+    description: "Tolerations of the gateway pod as a JSON list; [] = none. Needs the PodTolerationRestriction admission plugin"
+    default: "[]"
+    required: false
+
+install:
+  # 1. The gateway namespace (Pod Security baseline, as the OpenShell component's).
+  - task: apply_yaml
+    file: namespace.yaml
+
+  # 2. The sandbox namespace, its limits and its Kubernetes network rules, and the Calico fence (before any sandbox
+  #    can exist, so no sandbox ever runs unfenced).
+  - task: apply_yaml
+    file: sandbox-namespace.yaml
+
+  - task: apply_yaml
+    file: sandbox-area.yaml
+
+  - task: apply_yaml
+    file: supervisor-fence.yaml
+
+  # 3. The gateway (vendored chart, never fetched from the internet). The Agent Sandbox CRD and controller come from
+  #    the OpenShell component and are shared.
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 10m
+
+  - task: rollout
+    statefulset: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  # 4. The supervisors mount the gateway's client TLS bundle from THEIR namespace, but the chart's certgen writes it only
+  #    in the gateway's. Copy it (name, type and data only; nothing printed). Every install re-copies it, so after a
+  #    certgen rotation a Reinstall re-syncs it.
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      kubectl -n "$NAMESPACE" get secret openshell-client-tls -o json \
+        | python3 -c 'import json, sys; s = json.load(sys.stdin); print(json.dumps({"apiVersion": "v1", "kind": "Secret", "type": s["type"], "data": s["data"], "metadata": {"name": s["metadata"]["name"], "labels": {"app.kubernetes.io/part-of": "openshell-mcp-sandboxes"}}}))' \
+        | kubectl -n "$SANDBOX_NAMESPACE" apply -f - >/dev/null
+      echo "client TLS bundle copied to the sandbox namespace"
+
+  # 5. Only this gateway's real clients reach it: its peers, its sandboxes' supervisors and the OpenShell MCP.
+  - task: apply_yaml
+    file: gateway-ingress.yaml
+
+# The sandbox namespace, the Calico fence and the gateway namespace (with the chart's kept Secrets and data volume) stay
+# on purpose; delete them by hand when the removal is final (README).
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

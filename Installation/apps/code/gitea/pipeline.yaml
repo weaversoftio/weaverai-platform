@@ -1,0 +1,130 @@
+description: "Gitea is a painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry, and CI/CD."
+
+app_name: "Gitea"
+
+version: "12.5.3"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Gitea"
+    default: "gitea"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Gitea will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname for Gitea web UI"
+    default: "gitea.example.com"
+    required: true
+  GATEWAY_SCHEME:
+    description: "http or https — must match Gateway TLS (used for ROOT_URL and OIDC discovery URL)"
+    default: "https"
+    required: true
+  GATEWAY_LB_IP:
+    description: "Gateway LoadBalancer IP for pod hostAliases (optional; auto-filled from cluster Gateway when empty)"
+    default: ""
+    required: false
+  KEYCLOAK_AUTH_HOSTNAME:
+    description: "Keycloak public hostname (host only, no scheme). Leave empty to skip SSO."
+    default: ""
+    required: false
+  KEYCLOAK_REALM:
+    description: "Keycloak realm name (e.g. weaverai from core install)"
+    default: "weaverai"
+    required: false
+  GITEA_ADMIN_PASSWORD:
+    description: "Gitea admin (gitea_admin) password. Set your own value; code-server/dev-mcp must use the same one."
+    default: "CHANGE_ME_GITEA_ADMIN_PASSWORD"
+    required: true
+    sensitive: true
+
+install:
+  - task: keycloak_register_client
+    client_id: gitea
+    redirect_uris:
+      - "https://$HTTPROUTE_HOSTNAME/user/oauth2/keycloak/callback"
+    keycloak_external_url: "https://$KEYCLOAK_AUTH_HOSTNAME"
+    realm: $KEYCLOAK_REALM
+    secret_name: gitea-oidc-sso
+    namespace: $NAMESPACE
+    release: $RELEASE_NAME
+
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: exec_command
+    script: |
+      set -e
+      # VALUES_FILE is already variable-substituted by the install engine; only legacy
+      # AUTO_REPLACE_* tokens in the chart values need a final hostname pass here.
+      sed -i "s/AUTO_REPLACE_HOSTNAME/$HTTPROUTE_HOSTNAME/g" "$VALUES_FILE"
+      CLIENT_ID=$(kubectl get secret gitea-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_ID}' 2>/dev/null | base64 -d || echo "")
+      CLIENT_SECRET=$(kubectl get secret gitea-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_SECRET}' 2>/dev/null | base64 -d || echo "")
+      if [ -n "$CLIENT_SECRET" ] && [ -n "$CLIENT_ID" ]; then
+        kubectl create secret generic gitea-oauth-keycloak -n "$NAMESPACE" \
+          --from-literal=key="$CLIENT_ID" \
+          --from-literal=secret="$CLIENT_SECRET" \
+          --dry-run=client -o yaml | kubectl apply -f -
+        echo "Keycloak OAuth secret gitea-oauth-keycloak ready for Helm chart"
+      else
+        echo "Keycloak SSO not configured — pruning oauth block from values"
+        python3 -c "import re, os; p=os.environ['VALUES_FILE']; t=open(p,encoding='utf-8').read(); open(p,'w',encoding='utf-8').write(re.sub(r'\n  oauth:\n(?:    .*\n)*','\n',t))"
+      fi
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 15m
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+  # Actions is enabled in values.yaml, but a workflow run still needs a
+  # runner to claim it -- without this, CI queues forever and agent-built
+  # apps can never build/deploy. This provisions the runner's registration
+  # token and applies act-runner.yaml (see that file for the DNS caveat).
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      REGISTRY_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+      TOKEN=$(kubectl exec -n "$NAMESPACE" "deploy/$RELEASE_NAME" -- gitea actions generate-runner-token)
+      kubectl create secret generic act-runner-token -n "$NAMESPACE" \
+        --from-literal=token="$TOKEN" --dry-run=client -o yaml | kubectl apply -f -
+      sed \
+        -e "s/AUTO_REPLACE_REGISTRY_IP/${REGISTRY_IP}/g" \
+        -e "s/AUTO_REPLACE_NAMESPACE/${NAMESPACE}/g" \
+        -e "s/AUTO_REPLACE_RELEASE_NAME/${RELEASE_NAME}/g" \
+        act-runner.yaml | kubectl apply -n "$NAMESPACE" -f -
+
+uninstall:
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      set -e
+      kubectl delete deployment/act-runner configmap/act-runner-config \
+        pvc/act-runner-docker-data secret/act-runner-token \
+        -n "$NAMESPACE" --ignore-not-found
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

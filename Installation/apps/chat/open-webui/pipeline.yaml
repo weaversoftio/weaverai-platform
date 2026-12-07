@@ -1,0 +1,141 @@
+description: "Open WebUI is an extensible, feature-rich, and user-friendly self-hosted WebUI designed to operate entirely offline. It supports various LLM runners."
+
+app_name: "Open WebUI"
+
+version: "14.6.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Open WebUI"
+    default: "open-webui"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Open WebUI will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Public hostname for Open WebUI (Gateway HTTPRoute); auto-generated from Gateway when UI install runs"
+    default: "open-webui.example.com"
+    required: true
+  GATEWAY_SCHEME:
+    description: "http or https — must match Gateway TLS (used for WEBUI_URL)"
+    default: "https"
+    required: true
+  WEBUI_SECRET_KEY:
+    description: "Session secret (random string). Required when auth is enabled; generate e.g. openssl rand -hex 32"
+    default: ""
+    required: false
+  GATEWAY_LB_IP:
+    description: "Gateway LoadBalancer IP for pod hostAliases (optional; auto-filled from cluster Gateway when empty)"
+    default: ""
+    required: false
+  KEYCLOAK_AUTH_HOSTNAME:
+    description: "Keycloak public hostname (host only, no scheme). Leave empty for built-in login only."
+    default: ""
+    required: false
+  KEYCLOAK_REALM:
+    description: "Keycloak realm name (e.g. weaverai from core install)"
+    default: "weaverai"
+    required: false
+  OAUTH_CLIENT_ID:
+    description: "OIDC client id (must match client created in Keycloak admin)"
+    default: "open-webui"
+    required: false
+  OAUTH_CLIENT_SECRET:
+    description: "OIDC client secret from Keycloak admin. Leave empty for built-in login only."
+    default: ""
+    required: false
+  DATABASE_URL_SECRET_NAME:
+    description: "Name of a Kubernetes Secret holding a Postgres connection-string key (see DATABASE_URL_SECRET_KEY). Leave empty to use the default SQLite database."
+    default: ""
+    required: false
+  DATABASE_URL_SECRET_KEY:
+    description: "Key within DATABASE_URL_SECRET_NAME holding the full postgresql:// connection string"
+    default: "uri"
+    required: false
+
+install:
+  - task: keycloak_register_client
+    client_id: weaverai-open-webui
+    redirect_uris:
+      - "http://$HTTPROUTE_HOSTNAME/oauth/oidc/callback"
+    keycloak_external_url: "http://keycloak.$BASE_DOMAIN"
+    secret_name: open-webui-oidc-sso
+    namespace: $NAMESPACE
+
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    # First boot downloads the RAG embedding model from HuggingFace; allow well
+    # beyond the default 5m so a slow link doesn't fail the install (matches the
+    # startupProbe budget in values.yaml: 30s + 60 × 10s).
+    timeout: 15m
+
+  - task: rollout
+    statefulset: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 600s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      CLIENT_ID=$(kubectl get secret open-webui-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_ID}' 2>/dev/null | base64 -d || echo "")
+      CLIENT_SECRET=$(kubectl get secret open-webui-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.OAUTH_CLIENT_SECRET}' 2>/dev/null | base64 -d || echo "")
+      REALM_URL=$(kubectl get secret open-webui-oidc-sso -n "$NAMESPACE" \
+        -o jsonpath='{.data.KEYCLOAK_REALM_URL}' 2>/dev/null | base64 -d || echo "")
+      if [ -z "$CLIENT_SECRET" ] || [ -z "$REALM_URL" ]; then
+        echo "Keycloak SSO not configured, skipping"
+        exit 0
+      fi
+      echo "Configuring Keycloak SSO for Open WebUI..."
+      kubectl create secret generic open-webui-oidc \
+        --from-literal=OAUTH_CLIENT_ID="$CLIENT_ID" \
+        --from-literal=OAUTH_CLIENT_SECRET="$CLIENT_SECRET" \
+        -n "$NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
+      kubectl set env statefulset/"$RELEASE_NAME" \
+        WEBUI_AUTH=True \
+        OAUTH_PROVIDER_NAME=Keycloak \
+        OPENID_PROVIDER_URL="$REALM_URL" \
+        OAUTH_SCOPES="openid profile email" \
+        ENABLE_OAUTH_SIGNUP=True \
+        OAUTH_ROLES_CLAIM=roles \
+        OAUTH_ADMIN_ROLES=weaverai-admin \
+        OAUTH_ALLOWED_ROLES="weaverai-admin,weaverai-viewer" \
+        -n "$NAMESPACE"
+      kubectl set env statefulset/"$RELEASE_NAME" \
+        --from=secret/open-webui-oidc \
+        -n "$NAMESPACE"
+      kubectl rollout restart statefulset/"$RELEASE_NAME" -n "$NAMESPACE"
+      kubectl rollout status statefulset/"$RELEASE_NAME" -n "$NAMESPACE" --timeout=120s
+      echo "SSO configuration applied successfully"
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: exec_command
+    namespace: $NAMESPACE
+    script: |
+      kubectl delete secret open-webui-oidc-sso -n "$NAMESPACE" --ignore-not-found=true
+      kubectl delete secret open-webui-oidc -n "$NAMESPACE" --ignore-not-found=true
+      echo "OIDC secrets cleaned up"
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

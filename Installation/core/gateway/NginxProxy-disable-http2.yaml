@@ -1,0 +1,10 @@
+# Mitigates HTTP/2 "421 Misdirected Request" when multiple HTTPRoutes (weaverai.io,
+# auth.weaverai.io, api-weaverai.io, …) share one Gateway LB IP and a wildcard cert.
+# Browsers reuse TLS connections across hosts; nginx-gateway-fabric rejects mismatched SNI/Host.
+# Attach via GatewayClass spec.parametersRef (NGF 1.5.x; cluster-scoped resource).
+apiVersion: gateway.nginx.org/v1alpha1
+kind: NginxProxy
+metadata:
+  name: weaverai-gateway-disable-http2
+spec:
+  disableHTTP2: true

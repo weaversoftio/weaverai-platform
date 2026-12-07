@@ -1,0 +1,89 @@
+# Least-privilege RBAC for users/agents that must work in-cluster without the
+# ability to delete core platform workloads, Helm release secrets, or PVCs.
+#
+# Bind a subject with:
+#   kubectl create clusterrolebinding <name> \
+#     --clusterrole=weaverai-agent-no-delete \
+#     --serviceaccount=<ns>:<sa>
+#
+# Break-glass SAs (exempt from ValidatingAdmissionPolicy by username):
+#   platform/weaverai-breakglass is cluster-admin.
+#   Only use them for intentional platform teardown.
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: weaverai-agent-no-delete
+  labels:
+    app.kubernetes.io/name: protect-platform
+    app.kubernetes.io/part-of: weaverai-platform
+rules:
+  # Read-mostly across the cluster.
+  - apiGroups: [""]
+    resources:
+      - pods
+      - pods/log
+      - pods/status
+      - services
+      - endpoints
+      - configmaps
+      - events
+      - namespaces
+      - nodes
+      - persistentvolumeclaims
+      - persistentvolumes
+      - secrets
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - statefulsets
+      - daemonsets
+      - replicasets
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies", "ingresses"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["gateway.networking.k8s.io"]
+    resources: ["gateways", "httproutes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list"]
+
+  # Create/update allowed; delete of deployments/secrets/PVCs intentionally omitted.
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps", "events"]
+    verbs: ["create", "update", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "replicasets"]
+    verbs: ["create", "update", "patch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["create", "update", "patch"]
+
+  - apiGroups: [""]
+    resources: ["pods/exec", "pods/attach", "pods/portforward"]
+    verbs: ["create", "get"]
+
+---
+# Break-glass SAs are created by install.sh only in namespaces that exist
+# (platform). Binding subjects are patched there.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: weaverai-protect-breakglass
+  labels:
+    app.kubernetes.io/name: protect-platform
+    app.kubernetes.io/part-of: weaverai-platform
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: weaverai-breakglass
+    namespace: platform

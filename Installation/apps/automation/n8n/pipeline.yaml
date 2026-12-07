@@ -1,0 +1,68 @@
+description: "n8n is a powerful workflow automation tool that lets you connect various services and automate tasks with a visual, node-based interface."
+
+app_name: "n8n"
+
+version: "1.16.24"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for n8n"
+    default: "n8n"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where n8n will be installed"
+    default: "platform"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by n8n HTTPRoute"
+    default: "n8n.example.com"
+    required: true
+  N8N_ENCRYPTION_KEY:
+    description: "n8n data encryption key. Keep it stable across re-installs. Generate with: openssl rand -hex 16"
+    default: "CHANGE_ME_N8N_ENCRYPTION_KEY"
+    required: true
+    sensitive: true
+  N8N_POSTGRES_PASSWORD:
+    description: "n8n PostgreSQL admin password. Keep it stable across re-installs (the data PVC survives uninstall). Generate with: openssl rand -hex 32"
+    default: "CHANGE_ME_N8N_POSTGRES_PASSWORD"
+    required: true
+    sensitive: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  - task: exec_command
+    script: |
+      set -e
+      sed -i "s/AUTO_REPLACE_NAMESPACE/$NAMESPACE/g" "$VALUES_FILE"
+      sed -i "s/AUTO_REPLACE_HTTPROUTE_HOSTNAME/$HTTPROUTE_HOSTNAME/g" "$VALUES_FILE"
+      sed -i "s/AUTO_REPLACE_BASE_DOMAIN/$BASE_DOMAIN/g" "$VALUES_FILE"
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

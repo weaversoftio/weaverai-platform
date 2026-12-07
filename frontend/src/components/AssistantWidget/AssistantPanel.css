@@ -1,0 +1,424 @@
+.assistant-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  max-height: calc(100vh - 120px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2210;
+}
+
+.assistant-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.assistant-switcher-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  min-width: 0;
+}
+
+.assistant-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assistant-switcher-caret {
+  font-size: 10px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.assistant-new-conversation {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.assistant-new-conversation:hover {
+  background: var(--bg-hover);
+}
+
+.assistant-settings-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.assistant-settings-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.assistant-switcher-list {
+  border-bottom: 1px solid var(--border);
+  max-height: 200px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.assistant-switcher-empty {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.assistant-switcher-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.assistant-switcher-item:hover,
+.assistant-switcher-item.active {
+  background: var(--bg-hover);
+}
+
+.assistant-switcher-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assistant-switcher-item-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.assistant-switcher-item-delete:hover {
+  color: var(--danger-fg);
+}
+
+.assistant-transcript {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assistant-transcript-status {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.assistant-transcript-status.assistant-error {
+  color: var(--danger-fg);
+}
+
+.assistant-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 6px 8px;
+  text-align: center;
+  margin: auto 0;
+}
+
+.assistant-empty-state-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.assistant-empty-state-subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.assistant-example-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.assistant-example-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.assistant-example-chip:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.assistant-example-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.assistant-transcript-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.assistant-typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  align-self: flex-start;
+}
+
+.assistant-typing-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: assistant-typing-bounce 1.2s infinite ease-in-out;
+}
+
+.assistant-typing-indicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.assistant-typing-indicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes assistant-typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.assistant-connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.assistant-connection-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.assistant-connection-reconnecting {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-fg);
+}
+
+.assistant-connection-reconnecting .assistant-connection-dot {
+  background: var(--warning-fg);
+  animation: assistant-connection-pulse 1s infinite ease-in-out;
+}
+
+.assistant-connection-broken {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-fg);
+}
+
+.assistant-connection-broken .assistant-connection-dot {
+  background: var(--danger-fg);
+}
+
+.assistant-connection-text {
+  flex: 1;
+}
+
+.assistant-connection-retry {
+  background: transparent;
+  border: 1px solid var(--danger-border);
+  color: var(--danger-fg);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.assistant-connection-retry:hover {
+  background: var(--danger-bg);
+}
+
+@keyframes assistant-connection-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.assistant-composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.assistant-composer-pending-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--warning-fg);
+  background: var(--warning-bg);
+}
+
+.assistant-composer-jump {
+  background: transparent;
+  border: 1px solid var(--warning-border);
+  color: var(--warning-fg);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.assistant-composer-jump:hover {
+  background: var(--warning-border);
+}
+
+.assistant-composer-input {
+  flex: 1;
+  resize: none;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 8px 10px;
+  font-family: inherit;
+  outline: none;
+}
+
+.assistant-composer-input:focus {
+  border-color: var(--accent);
+}
+
+.assistant-composer-send {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.assistant-composer-send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.assistant-composer-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.assistant-composer-stop {
+  background: var(--danger-fg);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.assistant-composer-stop:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.assistant-composer-stop:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.assistant-panel[data-side='left'] {
+  right: auto;
+  left: 24px; /* rtl-ok: panel opens above the launcher, which is on the left in Hebrew */
+}

@@ -1,0 +1,47 @@
+description: "kube-prometheus-stack bundles the Prometheus Operator, Prometheus, node-exporter (per-node CPU/memory/disk/network metrics), kube-state-metrics, and Grafana in one combined Helm chart. The Assistant's cluster-monitoring tools query Prometheus's HTTP API directly for CPU, memory, disk, and network usage/throughput history; Grafana is bundled only as an optional dashboard UI for humans."
+
+app_name: "kube-prometheus-stack"
+
+version: "88.5.0"
+
+has_ui: true
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for kube-prometheus-stack"
+    default: "kube-prometheus-stack"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where the monitoring stack will be installed"
+    default: "monitoring"
+    required: true
+  HTTPROUTE_HOSTNAME:
+    description: "Hostname used by the optional Grafana HTTPRoute"
+    default: "grafana.example.com"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+    timeout: 10m
+
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+
+uninstall:
+  - task: apply_yaml
+    file: "httproute.yaml"
+    namespace: $NAMESPACE
+    delete: true
+
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

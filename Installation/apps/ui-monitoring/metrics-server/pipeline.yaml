@@ -1,0 +1,42 @@
+description: "Metrics Server aggregates CPU/memory usage from the kubelet Summary API and exposes it via the metrics.k8s.io API, powering `kubectl top` and Horizontal Pod Autoscaling. Pure infrastructure — no web UI; the Assistant's cluster-monitoring tools query the installed Prometheus stack instead, since metrics.k8s.io has no history/network/disk signal."
+
+app_name: "Metrics Server"
+
+version: "3.14.0"
+
+has_ui: false
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Metrics Server"
+    default: "metrics-server"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where Metrics Server will be installed (upstream convention: kube-system)"
+    default: "kube-system"
+    required: true
+  KUBELET_INSECURE_TLS:
+    description: "Skip TLS verification of each kubelet's serving certificate ('true'/'false'). Needed on self-managed/kubeadm clusters (this platform's own install-k8s.sh included) whose kubelet serving certs are self-signed and not CA-trusted out of the box — without this, Metrics Server fails every scrape with 'x509: certificate signed by unknown authority' and reports no metrics. Set to 'false' only if the target cluster's kubelets have properly CA-signed serving certs (e.g. a managed cluster with serverTLSBootstrap enabled)."
+    default: "true"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: $CHART_PATH
+    namespace: $NAMESPACE
+    values_file: $VALUES_FILE
+    wait: true
+
+  - task: rollout
+    deployment: $RELEASE_NAME
+    namespace: $NAMESPACE
+    timeout: 300s
+
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

@@ -1,0 +1,28 @@
+description: "Percona Distribution for PostgreSQL Operator manages PostgreSQL clusters on Kubernetes."
+app_name: "Percona Operator"
+
+vars:
+  RELEASE_NAME:
+    description: "Helm release name for Percona Operator"
+    default: "percona-operator"
+    required: true
+  NAMESPACE:
+    description: "Kubernetes namespace where the operator will be installed"
+    default: "platform"
+    required: true
+
+install:
+  - task: ensure_namespace
+    namespace: $NAMESPACE
+  
+  - task: apply_chart
+    release_name: $RELEASE_NAME
+    chart: chart-2.7.0.tgz
+    namespace: $NAMESPACE
+    values_file: values-operator.yaml
+    wait: true
+
+uninstall:
+  - task: delete_release
+    release_name: $RELEASE_NAME
+    namespace: $NAMESPACE

@@ -1,0 +1,65 @@
+# Minimal values for garage-ui
+
+replicaCount: 1
+
+image:
+  repository: weaverai-registry.local/noooste/garage-ui
+  pullPolicy: IfNotPresent
+  tag: v0.12.0
+
+config:
+  server:
+    host: "0.0.0.0"
+    port: 8080
+    environment: "production"
+    # Must match GARAGE_UI_HOSTNAME / Gateway listener or uploads and redirects break (502).
+    root_url: "$GATEWAY_SCHEME://$GARAGE_UI_HOSTNAME"
+
+  garage:
+    # Connection to Garage Backend
+    endpoint: "http://garage:3900" 
+    region: "garage"
+    admin_endpoint: "http://garage-metrics:3903"
+    
+    # REQUIRED: You must set a token here.
+    # This token allows the UI to talk to the Garage Backend.
+    # Set via the GARAGE_ADMIN_TOKEN pipeline variable (shared with the Garage backend).
+    admin_token: "$GARAGE_ADMIN_TOKEN"
+
+  auth:
+    # If left empty, the chart will auto-generate a JWT key
+    jwt_private_key: ""
+    
+    # Disable Admin/OIDC login for now to keep it simple
+    admin:
+      enabled: false
+    oidc:
+      enabled: false
+
+  # Basic settings
+  logging:
+    level: "info"
+    format: "json"
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations:
+    expose: "true"
+
+ingress:
+  enabled: false
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+probes:
+  liveness:
+    enabled: true
+  readiness:
+    enabled: true

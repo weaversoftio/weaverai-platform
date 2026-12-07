@@ -1,0 +1,165 @@
+.yaml-editor {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-surface);
+  box-shadow: 0 1px 3px var(--shadow-sm);
+  overflow: hidden;
+}
+
+.yaml-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  background-color: var(--bg-sunken);
+  border-bottom: 1px solid var(--border);
+}
+
+.yaml-editor-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: none;
+}
+
+.yaml-editor-tab {
+  background: transparent;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.yaml-editor-tab:hover:not(:disabled) {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.yaml-editor-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+  background-color: var(--bg-surface);
+}
+
+.yaml-editor-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.yaml-editor-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.yaml-editor-toggle-btn {
+  background-color: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yaml-editor-toggle-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.yaml-editor-error {
+  color: var(--danger-fg);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yaml-editor-changed {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yaml-editor-content {
+  padding: 0;
+  min-height: 300px;
+  max-height: 600px;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+}
+
+.yaml-editor-content.required-not-reviewed {
+  border: 2px solid var(--danger-fg);
+  border-radius: 0 0 6px 6px;
+}
+
+.yaml-form-container {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--bg-surface);
+}
+
+.yaml-editor-textarea {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 0;
+  font-size: 13px;
+  font-family:
+    'SFMono-Regular', 'Consolas', 'Liberation Mono', 'Menlo', 'Monaco',
+    'Courier New', monospace;
+  resize: none;
+  box-sizing: border-box;
+  background-color: var(--input-bg);
+  line-height: 1.6;
+  color: var(--text-primary);
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+.yaml-editor-textarea:focus {
+  outline: none;
+  background-color: var(--input-bg);
+}
+
+.yaml-editor-textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.yaml-editor-error-message {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.yaml-editor-error-message p {
+  margin: 0 0 16px 0;
+  color: var(--danger-fg);
+  font-size: 14px;
+}
+
+.yaml-editor-error-banner {
+  padding: 12px 16px;
+  background-color: var(--danger-bg);
+  border-top: 1px solid var(--danger-border);
+  color: var(--danger-fg);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

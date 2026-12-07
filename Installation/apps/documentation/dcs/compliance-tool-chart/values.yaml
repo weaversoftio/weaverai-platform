@@ -1,0 +1,110 @@
+image:
+  repository: "weaverai-registry.local/weaversoftio/compliance-tool"
+  tag: "dev"
+  pullPolicy: Always
+  pullSecrets: []
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8000
+  annotations: {}
+
+podAnnotations: {}
+podLabels: {}
+
+resources:
+  requests:
+    cpu: "1"
+    memory: "2Gi"
+  limits:
+    cpu: "1"
+    memory: "2Gi"
+
+securityContext:
+  enabled: true
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+
+containerSecurityContext:
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+affinity: {}
+tolerations: []
+
+env:
+  config:
+    APPEND_SLASH: True
+    PYTHONUNBUFFERED: 1
+    BFF_HOST: "http://localhost:65115"
+  secrets:
+    OPENAI_API_KEY: ''
+    SERVICE_NAME: "compliance-tool"
+    SERVICE_JWT: ""
+    MODE: "server"
+
+envFrom: []
+
+config:
+  enabled: false
+  data: {}
+
+serviceAccount:
+  name: ""
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: 8000
+    httpHeaders:
+      - name: Host
+        value: localhost
+  initialDelaySeconds: 20
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+readinessProbe: {}
+startupProbe: {}
+
+lifecycle: {}
+
+celery:
+  enabled: true
+  replicaCount: 1
+  command: ["/bin/sh", "-c"]
+  args: ["./scripts/start.sh celery"]
+  resources: {}
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+
+celeryBeat:
+  enabled: true
+  replicaCount: 1
+  command: ["/bin/sh", "-c"]
+  args: ["./scripts/start.sh celery-beat"]
+  resources: {}
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+
+initContainers: []
+
+extraVolumes:
+  - name: tmp
+    emptyDir: {}
+  - name: mc
+    emptyDir: {}
+
+extraVolumeMounts:
+  - name: tmp
+    mountPath: /tmp
+  - name: mc
+    mountPath: /.mc

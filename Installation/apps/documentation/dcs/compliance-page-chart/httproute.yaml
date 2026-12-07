@@ -1,0 +1,26 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app: dcs
+    component: dcs
+    managed-by: weaverai-platform
+  name: dcs-route
+spec:
+    hostnames:
+    - $DCS_UI_HOSTNAME
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: weaverai-gateway-fabric
+    rules:
+    - backendRefs:
+      - group: ""
+        kind: Service
+        name: dcs
+        port: 3000
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /

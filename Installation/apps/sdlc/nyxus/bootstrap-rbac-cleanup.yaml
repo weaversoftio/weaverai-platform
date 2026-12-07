@@ -1,0 +1,72 @@
+# Leftovers of the chart's OpenShell bootstrap hooks (templates/openshell-bootstrap.yaml), deleted by name on uninstall
+# (`apply_yaml ... delete: true`, i.e. `kubectl delete --ignore-not-found`). Helm removes these hook objects itself
+# when a hook succeeds or fails; they survive only when the helm client died in the middle of a hook (ADR-024,
+# "Hook lifecycle"). Names = <namespace>-<release>-openshell-bootstrap[-suffix], as the chart's nyxus.bootstrapName
+# (truncation only matters beyond 62 characters). Namespaces `openshell` and `platform` are the catalog values'
+# gatewayNamespace and keycloak.namespace. Block style on purpose: the WAIP installer reads a pipeline variable followed by
+# a closing brace as the braced form and swallows the brace, which breaks a flow map.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap
+  namespace: $NAMESPACE
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap
+  namespace: $NAMESPACE
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-uninstall
+  namespace: $NAMESPACE
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-release
+  namespace: $NAMESPACE
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-release
+  namespace: $NAMESPACE
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-sandbox
+  namespace: $SANDBOX_NAMESPACE
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-sandbox
+  namespace: $SANDBOX_NAMESPACE
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-gateway
+  namespace: openshell
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-gateway
+  namespace: openshell
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-keycloak
+  namespace: platform
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: $NAMESPACE-$RELEASE_NAME-openshell-bootstrap-keycloak
+  namespace: platform

@@ -1,0 +1,160 @@
+labels:
+  managedBy: "weaversoft-platform"
+  owner: "default"
+
+imagePullSecrets: []
+
+persistence:
+  enabled: true
+  data:
+    accessMode: ReadWriteOnce
+    size: 10Gi
+    storageClassName: ""
+  qdrant:
+    accessMode: ReadWriteOnce
+    size: 10Gi
+    storageClassName: ""
+
+services:
+  ui:
+    port: 3000
+    annotations:
+      expose: "false"
+  aiService:
+    port: 5555
+  engine:
+    port: 8080
+    sqlPort: 7432
+  ibis:
+    port: 8000
+  qdrant:
+    port: 6333
+    grpcPort: 6334
+
+runtime:
+  telemetryEnabled: "true"
+  generationModel: "gpt-4o-mini"
+  userUuid: ""
+  posthogHost: "https://app.posthog.com"
+  posthogApiKey: ""
+  experimentalEngineRustVersion: "false"
+  langfuseHost: "https://cloud.langfuse.com"
+  langfuseEnable: true
+
+llm:
+  provider: "litellm_llm"
+  apiBase: "https://api.openai.com/v1"
+  model: "openai/gpt-4o-mini"
+  alias: "default"
+  timeout: 600
+  kwargs:
+    n: 1
+    temperature: 0
+
+embedder:
+  provider: "litellm_embedder"
+  apiBase: "https://api.openai.com/v1"
+  model: "openai/text-embedding-3-small"
+  alias: "default"
+  timeout: 600
+
+documentStore:
+  embeddingModelDim: 1536
+  timeout: 120
+  recreateIndex: true
+  externalUrl: ""
+
+pipelineSettings:
+  engineTimeout: 30
+  columnIndexingBatchSize: 50
+  tableRetrievalSize: 10
+  tableColumnRetrievalSize: 100
+  allowIntentClassification: true
+  allowSqlGenerationReasoning: true
+  allowSqlFunctionsRetrieval: true
+  enableColumnPruning: false
+  maxSqlCorrectionRetries: 3
+  queryCacheMaxsize: 1000
+  queryCacheTtl: 3600
+  loggingLevel: "INFO"
+  development: false
+  historicalQuestionRetrievalSimilarityThreshold: 0.9
+  sqlPairsSimilarityThreshold: 0.7
+  sqlPairsRetrievalMaxSize: 10
+  instructionsSimilarityThreshold: 0.7
+  instructionsTopK: 10
+
+secrets:
+  openaiApiKey: ""
+  langfuseSecretKey: ""
+  langfusePublicKey: ""
+
+bootstrap:
+  enabled: true
+  image:
+    repository: weaverai-registry.local/canner/wren-bootstrap
+    tag: "0.1.5"
+    pullPolicy: IfNotPresent
+  restartPolicy: OnFailure
+  command:
+    - /bin/sh
+    - /app/init.sh
+  resources: {}
+
+wrenEngine:
+  enabled: true
+  image:
+    repository: weaverai-registry.local/canner/wren-engine
+    tag: "0.22.0"
+    pullPolicy: IfNotPresent
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+ibisServer:
+  enabled: true
+  image:
+    repository: weaverai-registry.local/canner/wren-engine-ibis
+    tag: "0.22.0"
+    pullPolicy: IfNotPresent
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+wrenAiService:
+  enabled: true
+  image:
+    repository: weaverai-registry.local/canner/wren-ai-service
+    tag: "0.29.0"
+    pullPolicy: IfNotPresent
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  pythonUnbuffered: "1"
+
+wrenUi:
+  enabled: true
+  image:
+    repository: weaverai-registry.local/canner/wren-ui
+    tag: "0.32.2"
+    pullPolicy: IfNotPresent
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  sqliteFile: "/app/data/db.sqlite3"
+  dbType: "sqlite"
+
+qdrant:
+  enabled: true
+  image:
+    repository: weaverai-registry.local/qdrant/qdrant
+    tag: "v1.11.0"
+    pullPolicy: IfNotPresent
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}

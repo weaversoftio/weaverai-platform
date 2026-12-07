@@ -1,0 +1,160 @@
+{
+  "common": {
+    "language": "Language"
+  },
+  "auth": {
+    "login": {
+      "title": "WeaverAI Login",
+      "docTitle": "WeaverAI Login",
+      "loadingOptions": "Loading sign-in options...",
+      "signInWithSso": "Sign in with SSO",
+      "orLocalAccount": "or use local account",
+      "username": "Username",
+      "password": "Password",
+      "signingIn": "Signing in...",
+      "signIn": "Sign in",
+      "signInLocally": "Sign in locally",
+      "failed": "Login failed",
+      "noMethods": "No sign-in methods are configured.",
+      "localHint": "Local login uses the bootstrap admin account (or other users in the platform database). Refresh tokens are cached for up to 24 hours.",
+      "or": "or",
+      "logoAlt": "WAIP WeaverAI Platform",
+      "byline": "by Weaversoft"
+    }
+  },
+  "shell": {
+    "sidebar": {
+      "searchPlaceholder": "Search apps...",
+      "searchLabel": "Search apps",
+      "sections": {
+        "cluster": "Cluster",
+        "serving": "Serving",
+        "apps": "Apps",
+        "skills": "Skills"
+      },
+      "overview": "Overview",
+      "sectionOverviewTitle": "{{section}} overview",
+      "monitoring": "Monitoring",
+      "modelMonitoringTitle": "Model monitoring",
+      "modelGallery": "Model Gallery",
+      "models": "Models",
+      "huggingFace": "HuggingFace",
+      "operator": "Operator",
+      "liteLlm": "LiteLLM",
+      "installed": "Installed",
+      "marketplace": "Marketplace",
+      "sources": "Sources",
+      "accessUi": "Access {{name}} UI",
+      "collapseSection": "Collapse {{section}}",
+      "expandSection": "Expand {{section}}",
+      "collapseSidebar": "Collapse sidebar",
+      "expandSidebar": "Expand sidebar",
+      "collapse": "Collapse",
+      "noApps": "No apps found"
+    },
+    "topbar": {
+      "logoAlt": "WeaverAI Logo",
+      "search": "Search",
+      "searchTitle": "Search (Ctrl/Cmd+F)",
+      "openInNewTab": "Open in new tab",
+      "headerSearchPlaceholder": "Search apps, pods, models, skills…"
+    },
+    "account": {
+      "roleAdmin": "Admin",
+      "roleViewer": "Viewer",
+      "menuLabel": "Account menu, signed in as {{name}} ({{role}})",
+      "menuTitle": "{{name}} ({{role}})",
+      "theme": "Theme",
+      "themeSystem": "System",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "design": "Design",
+      "sendFeedback": "Send feedback",
+      "management": "Management",
+      "logOut": "Log out",
+      "whatsNew": "What's new",
+      "newBadge": "New"
+    },
+    "logout": {
+      "title": "Log out?",
+      "message": "You'll need to sign in again to access the platform.",
+      "confirm": "Log out",
+      "cancel": "Cancel"
+    },
+    "uiVersion": {
+      "classicTitle": "Classic design (V1)",
+      "modernTitle": "New design (V2)",
+      "groupLabel": "Design version"
+    },
+    "operations": {
+      "uploading": "Uploading",
+      "extracting": "Extracting",
+      "verifying": "Verifying",
+      "finalizing": "Finalizing",
+      "hide": "Hide this notice",
+      "failedImport": "Failed import {{model}}",
+      "failedImportWithError": "Failed import <model/> — <error/>",
+      "progress": "{{phase}} model {{model}}",
+      "progressWithSize": "{{phase}} model {{model}} ({{size}} MiB)",
+      "more": "{{count}} more"
+    },
+    "feedback": {
+      "title": "Send feedback",
+      "lead": "Tell us what to fix or build next.",
+      "type": "Type",
+      "types": {
+        "bug": "Bug",
+        "idea": "Idea",
+        "question": "Question"
+      },
+      "message": "Message",
+      "messagePlaceholder": "What happened, or what would you like to see?",
+      "replyEmail": "Reply email",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "Enter a valid email address.",
+      "emailHint": "We'll reply to this address.",
+      "includeContext": "Include page, version and browser",
+      "includeContextHint": "Sends the page path, platform version and your browser.",
+      "close": "Close",
+      "cancel": "Cancel",
+      "send": "Send",
+      "sending": "Sending...",
+      "sendDisabledTitle": "Write a message and a valid email",
+      "errors": {
+        "rateLimit": "Too much feedback sent recently. Please try again later.",
+        "validation": "Please check the message and the email address.",
+        "server": "The server could not save your feedback. Please try again.",
+        "network": "Could not reach the server. Your text is kept; please try again."
+      },
+      "thanks": "Thanks!",
+      "sentConfirmation": "We got your feedback and will get back to you at <strong>{{email}}</strong>."
+    },
+    "search": {
+      "placeholder": "Search clusters, services, databases, models...",
+      "noMatches": "No matches",
+      "types": {
+        "cluster": "Cluster",
+        "database": "Database",
+        "service": "Service",
+        "modelDeployment": "Model deployment",
+        "serving": "Serving",
+        "category": "Category",
+        "component": "Component",
+        "skill": "Skill"
+      }
+    },
+    "attention": {
+      "none": "Nothing needs attention",
+      "summary_one": "1 item needs attention",
+      "summary_other": "{{count}} items need attention",
+      "heading": "Needs attention",
+      "empty": "All good, nothing needs attention.",
+      "ask": "Ask",
+      "askTitle": "Ask Assistant",
+      "askAbout": "Ask the assistant about {{title}}",
+      "view": "View",
+      "viewItem": "View {{title}}",
+      "openOverview": "Open Overview"
+    }
+  }
+}

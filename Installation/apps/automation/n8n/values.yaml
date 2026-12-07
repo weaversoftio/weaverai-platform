@@ -1,0 +1,74 @@
+# Pinned n8n encryption key — keeps the key stable across re-installs so the
+# persisted/DB-encrypted data never mismatches a freshly-generated key (503/CrashLoop).
+encryptionKey: "$N8N_ENCRYPTION_KEY"
+
+global:
+  imageRegistry: ""
+  security:
+    allowInsecureImages: true
+
+# n8n main image (Specify full registry path here because the chart doesn't prepend it for the main image)
+image:
+  repository: docker.io/n8nio/n8n
+  tag: "2.4.4"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 5678
+  annotations:
+    expose: "true"
+
+log:
+  level: warn
+
+db:
+  type: postgresdb
+
+main:
+  extraEnvVars:
+    EXECUTIONS_MODE: "regular"
+    N8N_LISTEN_ADDRESS: "0.0.0.0"
+    N8N_HOST: "AUTO_REPLACE_HTTPROUTE_HOSTNAME"
+    N8N_EDITOR_BASE_URL: "http://AUTO_REPLACE_HTTPROUTE_HOSTNAME"
+    WEBHOOK_URL: "http://n8n-webhook.AUTO_REPLACE_BASE_DOMAIN"
+    N8N_PROTOCOL: "http"
+    N8N_SECURE_COOKIE: "false"
+    N8N_CONTENT_SECURITY_POLICY: '{"default-src": ["''self''"], "script-src": ["''self''", "''unsafe-inline''", "''unsafe-eval''"], "style-src": ["''self''", "''unsafe-inline''"], "frame-ancestors": ["''self''", "http://*.AUTO_REPLACE_BASE_DOMAIN", "https://*.AUTO_REPLACE_BASE_DOMAIN"]}'
+
+  persistence:
+    enabled: true
+    accessMode: ReadWriteOnce
+    size: 10Gi
+    mountPath: "/home/node/.n8n"
+
+postgresql:
+  enabled: true
+  # Pinned postgres admin password — same reasoning as encryptionKey above.
+  # helm uninstall deletes the n8n-postgresql secret but not its data PVC; without
+  # a fixed value the subchart regenerates a random password on reinstall that no
+  # longer matches the password baked into the surviving data dir ("password
+  # authentication failed for user postgres" -> CrashLoop -> 503). n8n connects as
+  # the postgres admin user (auth.username empty -> key postgres-password).
+  auth:
+    postgresPassword: "$N8N_POSTGRES_PASSWORD"
+  image:
+    repository: bitnamilegacy/postgresql
+    tag: "16.4.0"
+  primary:
+    persistence:
+      enabled: true
+      size: 10Gi
+
+# Regular (single-instance) mode: no redis/queue, executions run in main.
+redis:
+  enabled: false
+
+worker:
+  mode: regular
+
+webhook:
+  mode: regular
+
+ingress:
+  enabled: false
